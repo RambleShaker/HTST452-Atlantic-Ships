@@ -10,15 +10,19 @@ const { chapter } = Astro.props;
 const { data } = chapter;
 const { Content } = await render(chapter);
 const id = `chapter-${data.anchor}`;
+const sticky = data.layout === 'sticky' && data.figure?.kind === 'historical';
 ---
 
-<article id={id} class:list={['chapter', { 'chapter-with-figure': data.figure }]} aria-labelledby={`${id}-title`}>
-  <p class="eyebrow chapter-number">Chapter {String(data.order).padStart(2, '0')}</p>
-  <div class="chapter-copy">
-    {data.status === 'placeholder' && <p class="status">Placeholder chapter</p>}
-    <h3 id={`${id}-title`}>{data.title}</h3>
-    <div class="prose"><Content /></div>
-    {data.citations.length > 0 && <a class="text-link" href={`#sources-${data.anchor}`}>Chapter sources <span aria-hidden="true">↓</span></a>}
+<article id={id} class:list={['chapter', { 'chapter-sticky': sticky }]} aria-labelledby={`${id}-title`}>
+  <div class="wrap chapter-inner">
+    <div class="chapter-copy">
+      <header class="chapter-heading reveal">
+        {data.status === 'placeholder' && <p class="placeholder-label">Research placeholder</p>}
+        <h2 id={`${id}-title`}>{data.title}</h2>
+        <p class="chapter-lede">{data.summary}</p>
+      </header>
+      <div class="prose"><Content /></div>
+    </div>
+    {data.figure && <ArtifactFigure figure={data.figure} anchor={data.anchor} />}
   </div>
-  {data.figure && <ArtifactFigure figure={data.figure} anchor={data.anchor} />}
 </article>

@@ -36,6 +36,7 @@ const chapter = z.object({
   summary: text,
   status: z.enum(['placeholder', 'researched']),
   figure: figure.optional(),
+  layout: z.enum(['inline', 'sticky']).default('inline'),
   citations: z.array(citation).default([]),
 }).superRefine(({ status, citations, figure }, ctx) => {
   const ids = new Set<string>();

@@ -1,10 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import Chapter from '../components/Chapter.astro';
-import ChapterIndex from '../components/ChapterIndex.astro';
 import Hero from '../components/Hero.astro';
 import SourceNotes from '../components/SourceNotes.astro';
-import { exhibition } from '../config/exhibition';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order - b.data.order);
@@ -21,33 +19,11 @@ for (const { data } of chapters) {
 ---
 
 <BaseLayout>
-  <Hero />
+  <Hero prototype={chapters.some(({ data }) => data.status === 'placeholder')} />
 
-  <section id="overview" class="overview" aria-labelledby="overview-title">
-    <div class="wrap">
-      <div class="overview-intro">
-        <div>
-          <p class="eyebrow section-label"><span aria-hidden="true">01</span> Exhibition guide</p>
-          <h2 id="overview-title">Inside the exhibition</h2>
-        </div>
-        <div class="overview-note">
-          {chapters.some(({ data }) => data.status === 'placeholder') && (
-            <p class="status">Prototype · Includes placeholder chapters</p>
-          )}
-          <p>{exhibition.introduction}</p>
-        </div>
-      </div>
-      <ChapterIndex chapters={chapters} />
-    </div>
-  </section>
-
-  <section id="chapters" class="chapters" aria-labelledby="chapters-title">
-    <div class="wrap">
-      <p class="eyebrow section-label"><span aria-hidden="true">02</span> Exhibition narrative</p>
-      <h2 id="chapters-title">The chapters</h2>
-      {chapters.map((chapter) => <Chapter chapter={chapter} />)}
-    </div>
-  </section>
+  <div id="chapters">
+    {chapters.map((chapter) => <Chapter chapter={chapter} />)}
+  </div>
 
   <SourceNotes chapters={chapters} />
 </BaseLayout>

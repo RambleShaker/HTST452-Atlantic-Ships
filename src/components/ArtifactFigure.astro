@@ -10,22 +10,15 @@ const { figure, anchor } = Astro.props;
 ---
 
 <figure class="artifact">
-  {figure.kind === 'placeholder' ? (
-    <div class="artifact-placeholder">
-      <svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-        <path d="M24 12h22l12 12v44H24zM46 12v13h12M32 37h18m-18 8h18m-18 8h12" stroke="currentColor" stroke-width="1.5" />
-        <path d="M17 20v54h33" stroke="currentColor" stroke-width="1.5" opacity=".5" />
-      </svg>
-      <span class="eyebrow">Image placeholder</span>
-    </div>
-  ) : (
+  {figure.kind === 'historical' && (
     <img src={figure.image} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" decoding="async" />
   )}
   <figcaption>
+    {figure.kind === 'placeholder' && <strong>Image placeholder. </strong>}
     {figure.caption}
     {figure.kind === 'historical' && (
       <span class="figure-credit">
-        {figure.credit} · {figure.rights} · <a href={`#source-${anchor}--${figure.sourceId}`}>Source record</a>
+        {figure.credit} · {figure.rights} · <a href={`#source-${anchor}--${figure.sourceId}`}>Source note</a>
       </span>
     )}
   </figcaption>

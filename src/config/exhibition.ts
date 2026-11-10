@@ -12,13 +12,9 @@ interface Exhibition {
   name: string;
   lang: string;
   series: string;
-  number: number;
-  seriesSize: number;
   description: string;
-  introduction: string;
   hero: {
     title: string;
-    accent: string;
     summary: string;
     image: HeroImage;
   };
@@ -29,26 +25,23 @@ export const exhibition: Exhibition = {
   name: 'The History Room',
   lang: 'en',
   series: 'University history series',
-  number: 1,
-  seriesSize: 3,
-  description: 'A digital history exhibition prototype with space for narrative, artifacts, and sources.',
-  introduction: 'Follow the exhibition from historical context to primary evidence and interpretation. The subject, artifacts, and citations will be added as research is verified.',
+  description: 'A prototype for a continuous, source-led digital history exhibition.',
   hero: {
-    title: 'The History',
-    accent: 'Room',
-    summary: 'A digital exhibition about the past and the traces it leaves behind.',
+    title: 'The History Room',
+    summary: 'A place to follow a historical argument from its opening question to the evidence behind it.',
     image: {
-      kind: 'illustrative',
-      src: '/images/archive-study.jpg',
-      width: 1774,
-      height: 887,
-      alt: '',
-      caption: 'AI-generated illustration · Placeholder image',
+      kind: 'historical',
+      src: '/images/nypl-reading-room.jpg',
+      width: 1910,
+      height: 1480,
+      alt: 'Rows of tables and lamps stretch toward the arched windows of a reading room.',
+      caption: 'Main reading room, the New York Public Library, 1910–1920',
+      credit: 'Detroit Publishing Co., publisher · Library of Congress',
+      rights: 'No known restrictions on publication',
+      sourceUrl: 'https://www.loc.gov/pictures/item/2016812243/',
     },
   },
   navigation: [
-    { label: 'Overview', href: '#overview' },
-    { label: 'Chapters', href: '#chapters' },
-    { label: 'Sources', href: '#sources' },
+    { label: 'Bibliography', href: '#sources' },
   ],
 };

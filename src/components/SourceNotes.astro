@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { exhibition } from '../config/exhibition';
 
 interface Props {
   chapters: CollectionEntry<'chapters'>[];
@@ -7,34 +8,32 @@ interface Props {
 
 const { chapters } = Astro.props;
 const citedChapters = chapters.filter(({ data }) => data.citations.length > 0);
+const { image } = exhibition.hero;
 ---
 
 <section id="sources" class="sources" aria-labelledby="sources-title">
-  <div class="wrap sources-inner">
-    <div>
-      <p class="eyebrow">The research record</p>
-      <h2 id="sources-title">Sources &amp; credits</h2>
-    </div>
-    <div class="source-list">
-      {citedChapters.length === 0 ? (
-        <p class="source-empty">
-          Historical sources will appear here by chapter, with links to records and page or item references where available.
-        </p>
-      ) : (
-        citedChapters.map(({ data }) => (
-          <div id={`sources-${data.anchor}`} class="source-group">
-            <h3>{data.title}</h3>
-            <ol>
-              {data.citations.map(({ id, reference, locator, url }) => (
-                <li id={`source-${data.anchor}--${id}`}>
-                  {reference}{locator && <> · {locator}</>}
-                  {url && <a class="text-link" href={url}>View source record <span aria-hidden="true">↗</span></a>}
-                </li>
-              ))}
-            </ol>
-          </div>
-        ))
-      )}
-    </div>
+  <div class="reading">
+    <h2 id="sources-title">Bibliography</h2>
+    {chapters.some(({ data }) => data.status === 'placeholder') && (
+      <p class="bibliography-note">References for the placeholder passages will be added as research is verified.</p>
+    )}
+    {image.kind === 'historical' && (
+      <div id="source-cover" class="source-group">
+        <h3>Cover photograph</h3>
+        <p><a href={image.sourceUrl}>{image.caption}</a>. {image.credit}. {image.rights}.</p>
+      </div>
+    )}
+    {citedChapters.map(({ data }) => (
+      <div id={`sources-${data.anchor}`} class="source-group">
+        <h3>{data.title}</h3>
+        <ul>
+          {data.citations.map(({ id, reference, locator, url }) => (
+            <li id={`source-${data.anchor}--${id}`}>
+              {url ? <a href={url}>{reference}</a> : reference}{locator && <> · {locator}</>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
   </div>
 </section>
