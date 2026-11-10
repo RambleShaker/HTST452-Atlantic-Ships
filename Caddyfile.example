@@ -1,0 +1,5 @@
+history.example.org {
+	root * /srv/history-room
+	encode zstd gzip
+	file_server
+}
