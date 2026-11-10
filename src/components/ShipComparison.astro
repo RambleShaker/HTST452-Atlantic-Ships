@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { comparisonMetrics, ships } from '../config/comparison';
+
+interface Props {
+  comparison: NonNullable<CollectionEntry<'chapters'>['data']['comparison']>;
+  anchor: string;
+}
+
+const { comparison, anchor } = Astro.props;
+const metrics = Object.keys(comparisonMetrics) as (keyof typeof comparisonMetrics)[];
+const vessels = Object.keys(ships) as (keyof typeof ships)[];
+---
+
+<table class="ship-comparison">
+  <caption>Caravel, carrack, and galleon compared across six criteria</caption>
+  <thead>
+    <tr>
+      {vessels.map((ship) => <th scope="col" id={`${anchor}-ship-${ship}`}>{ships[ship]}</th>)}
+    </tr>
+  </thead>
+  {metrics.map((metric) => (
+    <tbody>
+      <tr><th colspan="3" scope="rowgroup" id={`${anchor}-metric-${metric}`}>{comparisonMetrics[metric]}</th></tr>
+      <tr>
+        {vessels.map((ship) => {
+          const cell = comparison[metric][ship];
+          return (
+            <td headers={`${anchor}-ship-${ship} ${anchor}-metric-${metric}`}>
+              {cell ? <a href={`#source-${anchor}--${cell.sourceId}`}>{cell.text}</a> : <span>Evidence pending</span>}
+            </td>
+          );
+        })}
+      </tr>
+    </tbody>
+  ))}
+</table>

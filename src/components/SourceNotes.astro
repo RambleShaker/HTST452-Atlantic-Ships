@@ -1,39 +1,55 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import { render, type CollectionEntry } from 'astro:content';
 import { exhibition } from '../config/exhibition';
 
 interface Props {
   chapters: CollectionEntry<'chapters'>[];
+  bibliography?: CollectionEntry<'chapters'>;
 }
 
-const { chapters } = Astro.props;
-const citedChapters = chapters.filter(({ data }) => data.citations.length > 0);
+const { chapters, bibliography } = Astro.props;
 const { image } = exhibition.hero;
+const BibliographyContent = bibliography ? (await render(bibliography)).Content : undefined;
+const references = chapters.flatMap(({ data }) => data.citations.map((citation) => ({
+  ...citation,
+  anchor: `source-${data.anchor}--${citation.id}`,
+})));
+const groups = [
+  { key: 'primary', title: 'Primary sources', pending: 'Archival records, editions, and source excerpts pending.' },
+  { key: 'secondary', title: 'Secondary sources', pending: 'Scholarship on the vessels, navigation, trade, and raiding pending.' },
+  { key: 'image', title: 'Image attribution', pending: 'Catalog records, credits, and rights information pending.' },
+] as const;
+const sourceGroups = references.some(({ category }) => !category)
+  ? [...groups, { key: undefined, title: 'Other sources', pending: '' }]
+  : groups;
 ---
 
 <section id="sources" class="sources" aria-labelledby="sources-title">
   <div class="reading">
-    <h2 id="sources-title">Bibliography</h2>
-    {chapters.some(({ data }) => data.status === 'placeholder') && (
-      <p class="bibliography-note">References for the placeholder passages will be added as research is verified.</p>
-    )}
-    {image.kind === 'historical' && (
-      <div id="source-cover" class="source-group">
-        <h3>Cover photograph</h3>
-        <p><a href={image.sourceUrl}>{image.caption}</a>. {image.credit}. {image.locator && <>{image.locator}. </>}{image.rights}.</p>
-      </div>
-    )}
-    {citedChapters.map(({ data }) => (
-      <div id={`sources-${data.anchor}`} class="source-group">
-        <h3>{data.title}</h3>
-        <ul>
-          {data.citations.map(({ id, reference, locator, url }) => (
-            <li id={`source-${data.anchor}--${id}`}>
-              {url ? <a href={url}>{reference}</a> : reference}{locator && <> · {locator}</>}
-            </li>
-          ))}
-        </ul>
-      </div>
-    ))}
+    <h2 id="sources-title">{bibliography?.data.title ?? 'Bibliography'}</h2>
+    {BibliographyContent && <div class="bibliography-note"><BibliographyContent /></div>}
+    {sourceGroups.map(({ key, title, pending }) => {
+      const sources = references.filter(({ category }) => category === key);
+      const cover = key === 'image' && image?.kind === 'historical' ? image : undefined;
+      return (
+        <div class="source-group">
+          <h3>{title}</h3>
+          {sources.length || cover ? (
+            <ul>
+              {cover && (
+                <li id="source-cover">
+                  <a href={cover.sourceUrl}>{cover.caption}</a>. {cover.credit}. {cover.locator && <>{cover.locator}. </>}{cover.rights}.
+                </li>
+              )}
+              {sources.map(({ anchor, reference, locator, url }) => (
+                <li id={anchor}>
+                  {url ? <a href={url}>{reference}</a> : reference}{locator && <> · {locator}</>}
+                </li>
+              ))}
+            </ul>
+          ) : <p class="source-pending">{pending}</p>}
+        </div>
+      );
+    })}
   </div>
 </section>

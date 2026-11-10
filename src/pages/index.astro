@@ -1,29 +1,48 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import Chapter from '../components/Chapter.astro';
 import Hero from '../components/Hero.astro';
 import SourceNotes from '../components/SourceNotes.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const chapters = (await getCollection('chapters')).sort((a, b) => a.data.order - b.data.order);
+const entries = (await getCollection('chapters')).sort((a, b) => a.data.order - b.data.order);
+const chapters = entries.filter(({ data }) => data.role === 'narrative');
+const sections = chapters.filter(({ data }) => !data.parent);
+const bibliographies = entries.filter(({ data }) => data.role === 'bibliography');
 const anchors = new Set<string>();
 const orders = new Set<number>();
+const children = new Map<string, CollectionEntry<'chapters'>[]>();
 
-for (const { data } of chapters) {
+if (bibliographies.length > 1) throw new Error('Use a single bibliography Markdown file.');
+
+for (const entry of entries) {
+  const { data } = entry;
   if (anchors.has(data.anchor) || orders.has(data.order)) {
     throw new Error(`Duplicate chapter anchor or order in "${data.title}".`);
   }
   anchors.add(data.anchor);
   orders.add(data.order);
+
+  if (data.parent) {
+    const parent = sections.find(({ data: section }) => section.anchor === data.parent);
+    if (!parent || data.order <= parent.data.order || data.role === 'bibliography') {
+      throw new Error(`"${data.title}" must follow a valid top-level narrative parent.`);
+    }
+    children.set(data.parent, [...(children.get(data.parent) ?? []), entry]);
+  }
 }
 ---
 
 <BaseLayout>
-  <Hero prototype={chapters.some(({ data }) => data.status === 'placeholder')} />
+  <Hero prototype={entries.some(({ data }) => data.status === 'placeholder')} />
 
   <div id="chapters">
-    {chapters.map((chapter) => <Chapter chapter={chapter} />)}
+    {sections.map((chapter) => (
+      <Chapter chapter={chapter}>
+        {children.get(chapter.data.anchor)?.map((child) => <Chapter chapter={child} nested />)}
+      </Chapter>
+    ))}
   </div>
 
-  <SourceNotes chapters={chapters} />
+  <SourceNotes chapters={entries} bibliography={bibliographies[0]} />
 </BaseLayout>

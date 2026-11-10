@@ -10,37 +10,31 @@ export type HeroImage = {
 
 interface Exhibition {
   name: string;
+  shortName?: string;
   lang: string;
   series: string;
   description: string;
   hero: {
     title: string;
     summary: string;
-    image: HeroImage;
+    image?: HeroImage;
+    imagePlaceholder?: string;
   };
   navigation: readonly { label: string; href: `#${string}` }[];
 }
 
+const title = 'Sails, Trade, and Plunder: Ships of the Sixteenth-Century Atlantic';
+
 export const exhibition: Exhibition = {
-  name: 'The History Room',
+  name: title,
+  shortName: 'Sails, Trade, and Plunder',
   lang: 'en',
-  series: 'University history series',
-  description: 'A prototype for a continuous, source-led digital history exhibition.',
+  series: 'HTST 452',
+  description: 'An HTST 452 research exhibition on the caravel, carrack, and galleon in the sixteenth-century Atlantic.',
   hero: {
-    title: 'The History Room',
-    summary: 'A place to follow a historical argument from its opening question to the evidence behind it.',
-    image: {
-      kind: 'historical',
-      src: '/images/nypl-reading-room.jpg',
-      width: 1910,
-      height: 1480,
-      alt: 'Rows of tables and lamps stretch toward the arched windows of a reading room.',
-      caption: 'Main reading room, the New York Public Library, ca. 1910–1920',
-      credit: 'Detroit Publishing Co., publisher · Library of Congress',
-      rights: 'No known restrictions on publication',
-      locator: 'LC-DIG-det-4a24347',
-      sourceUrl: 'https://www.loc.gov/pictures/item/2016812243/',
-    },
+    title,
+    imagePlaceholder: 'Verified sixteenth-century Atlantic imagery',
+    summary: 'How did technological advancements in shipbuilding and navigation shape Atlantic trade networks during the sixteenth century?',
   },
   navigation: [
     { label: 'Bibliography', href: '#sources' },

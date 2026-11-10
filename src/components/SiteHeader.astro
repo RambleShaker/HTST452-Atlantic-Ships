@@ -4,7 +4,7 @@ import { exhibition } from '../config/exhibition';
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top">{exhibition.name}</a>
+    <a class="brand" href="#top">{exhibition.shortName ?? exhibition.name}</a>
     <nav aria-label="Exhibition">
       <ul>
         {exhibition.navigation.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}

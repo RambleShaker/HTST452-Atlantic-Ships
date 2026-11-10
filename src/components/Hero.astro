@@ -6,16 +6,16 @@ interface Props {
 }
 
 const { prototype } = Astro.props;
-const { title, summary, image } = exhibition.hero;
+const { title, summary, image, imagePlaceholder } = exhibition.hero;
 ---
 
-<section class="hero" aria-labelledby="exhibition-title">
+<section class:list={['hero', { 'hero-awaiting-image': !image }]} aria-labelledby="exhibition-title">
   <div class="wrap hero-copy">
-    {prototype && <p class="placeholder-label">Research prototype</p>}
+    {prototype && <p class="placeholder-label">{exhibition.series} · Research in progress</p>}
     <h1 id="exhibition-title">{title}</h1>
     <p class="hero-summary">{summary}</p>
   </div>
-  <figure class="hero-media">
+  {image ? <figure class="hero-media">
     <img src={image.src} alt={image.alt} width={image.width} height={image.height} fetchpriority="high" />
     <figcaption class="wrap">
       {image.caption}
@@ -23,5 +23,7 @@ const { title, summary, image } = exhibition.hero;
         <> · {image.credit} · <a href="#source-cover">Image credit</a></>
       )}
     </figcaption>
-  </figure>
+  </figure> : (
+    <p class="wrap hero-placeholder">Cover image pending{imagePlaceholder && <> · {imagePlaceholder}</>}</p>
+  )}
 </section>

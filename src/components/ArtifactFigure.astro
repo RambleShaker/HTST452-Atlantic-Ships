@@ -10,8 +10,10 @@ const { figure, anchor } = Astro.props;
 ---
 
 <figure class="artifact">
-  {figure.kind === 'historical' && (
+  {figure.kind === 'historical' ? (
     <img src={figure.image} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" decoding="async" />
+  ) : (
+    <div class="artifact-reserve" aria-hidden="true"></div>
   )}
   <figcaption>
     {figure.kind === 'placeholder' && <strong>Image placeholder. </strong>}

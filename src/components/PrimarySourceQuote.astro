@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type ChapterData = CollectionEntry<'chapters'>['data'];
+
+interface Props {
+  quote: NonNullable<ChapterData['quote']>;
+  anchor: string;
+  citations: ChapterData['citations'];
+}
+
+const { quote, anchor, citations } = Astro.props;
+const locator = quote.kind === 'historical'
+  ? citations.find(({ id }) => id === quote.sourceId)?.locator
+  : undefined;
+---
+
+{quote.kind === 'placeholder' ? (
+  <p class="quote-placeholder"><strong>Primary-source excerpt pending.</strong> {quote.prompt}</p>
+) : (
+  <figure class="primary-quote">
+    <blockquote><p>{quote.excerpt}</p></blockquote>
+    <figcaption>
+      <a href={`#source-${anchor}--${quote.sourceId}`}>{quote.attribution}</a>
+      {locator && <> · {locator}</>}
+    </figcaption>
+  </figure>
+)}
