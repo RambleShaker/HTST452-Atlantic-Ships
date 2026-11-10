@@ -20,7 +20,7 @@ const { image } = exhibition.hero;
     {image.kind === 'historical' && (
       <div id="source-cover" class="source-group">
         <h3>Cover photograph</h3>
-        <p><a href={image.sourceUrl}>{image.caption}</a>. {image.credit}. {image.rights}.</p>
+        <p><a href={image.sourceUrl}>{image.caption}</a>. {image.credit}. {image.locator && <>{image.locator}. </>}{image.rights}.</p>
       </div>
     )}
     {citedChapters.map(({ data }) => (

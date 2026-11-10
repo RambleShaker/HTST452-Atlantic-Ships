@@ -15,14 +15,12 @@ const sticky = data.layout === 'sticky' && data.figure?.kind === 'historical';
 
 <article id={id} class:list={['chapter', { 'chapter-sticky': sticky }]} aria-labelledby={`${id}-title`}>
   <div class="wrap chapter-inner">
-    <div class="chapter-copy">
-      <header class="chapter-heading reveal">
-        {data.status === 'placeholder' && <p class="placeholder-label">Research placeholder</p>}
-        <h2 id={`${id}-title`}>{data.title}</h2>
-        <p class="chapter-lede">{data.summary}</p>
-      </header>
-      <div class="prose"><Content /></div>
-    </div>
+    <header class="chapter-heading reveal">
+      {data.status === 'placeholder' && <p class="placeholder-label">Research placeholder</p>}
+      <h2 id={`${id}-title`}>{data.title}</h2>
+      <p class="chapter-lede">{data.summary}</p>
+    </header>
     {data.figure && <ArtifactFigure figure={data.figure} anchor={data.anchor} />}
+    <div class="prose"><Content /></div>
   </div>
 </article>

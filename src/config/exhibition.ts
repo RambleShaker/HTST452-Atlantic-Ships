@@ -5,7 +5,7 @@ export type HeroImage = {
   caption: string;
 } & (
   | { kind: 'illustrative'; alt: '' }
-  | { kind: 'historical'; alt: string; credit: string; rights: string; sourceUrl: `http${'' | 's'}://${string}` }
+  | { kind: 'historical'; alt: string; credit: string; rights: string; locator?: string; sourceUrl: `http${'' | 's'}://${string}` }
 );
 
 interface Exhibition {
@@ -35,9 +35,10 @@ export const exhibition: Exhibition = {
       width: 1910,
       height: 1480,
       alt: 'Rows of tables and lamps stretch toward the arched windows of a reading room.',
-      caption: 'Main reading room, the New York Public Library, 1910–1920',
+      caption: 'Main reading room, the New York Public Library, ca. 1910–1920',
       credit: 'Detroit Publishing Co., publisher · Library of Congress',
       rights: 'No known restrictions on publication',
+      locator: 'LC-DIG-det-4a24347',
       sourceUrl: 'https://www.loc.gov/pictures/item/2016812243/',
     },
   },
