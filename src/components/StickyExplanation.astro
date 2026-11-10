@@ -1,0 +1,89 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ArtifactFigure from './ArtifactFigure.astro';
+import AtlanticMap from './AtlanticMap.astro';
+import VisualPins from './VisualPins.astro';
+
+type Data = CollectionEntry<'chapters'>['data'];
+interface Props {
+  story: NonNullable<Data['visualStory']>;
+  figure: NonNullable<Data['figure']>;
+  anchor: string;
+}
+const { story, figure, anchor } = Astro.props;
+const isMap = story.kind === 'map';
+const ratio = figure.kind === 'historical' ? figure.width / figure.height : 1.85;
+---
+
+<section
+  class:list={['visual-story', { 'visual-story-map': isMap }]}
+  aria-labelledby={`${anchor}-visual-title`}
+  data-visual-story
+  style={{ '--visual-ratio': ratio }}
+>
+  <header class="visual-story-heading">
+    <p>{isMap ? 'Across the Atlantic' : 'A closer look'}</p>
+    <h3 id={`${anchor}-visual-title`}>{isMap ? 'Routes, winds, and navigation' : 'Anatomy of a sailing ship'}</h3>
+  </header>
+  <div class="visual-story-layout">
+    <div class="visual-stage">
+      <ArtifactFigure figure={figure} anchor={anchor}>
+        {isMap
+          ? <AtlanticMap steps={story.steps} anchor={anchor} placeholder={figure.kind === 'placeholder'} />
+          : <VisualPins steps={story.steps} />}
+      </ArtifactFigure>
+      <p class="visual-stage-label" aria-hidden="true" data-stage-label></p>
+    </div>
+    <ol class="visual-steps">
+      {story.steps.map(({ label, description, sourceId }, index) => (
+        <li id={`${anchor}-step-${index + 1}`} class="visual-step" data-visual-step>
+          <h4>{label}</h4>
+          <p>{description}</p>
+          {sourceId && <a href={`#source-${anchor}--${sourceId}`}>Source for {label.toLowerCase()}</a>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<script>
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const wide = matchMedia('(min-width: 64rem) and (min-height: 44rem)');
+
+  if ('IntersectionObserver' in window) {
+    document.querySelectorAll<HTMLElement>('[data-visual-story]').forEach((story) => {
+      const steps = Array.from(story.querySelectorAll<HTMLElement>('[data-visual-step]'));
+      const label = story.querySelector<HTMLElement>('[data-stage-label]');
+      const overlays = story.querySelectorAll<HTMLElement | SVGElement>('[data-overlay-step]');
+      let current = -1;
+
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const index = steps.indexOf(entry.target as HTMLElement);
+          if (index === current) continue;
+          current = index;
+          story.dataset.enhanced = '';
+          if (label) label.textContent = steps[index].querySelector('h4')?.textContent ?? '';
+          steps.forEach((step, position) => step.classList.toggle('is-current', position === index));
+          overlays.forEach((overlay) => {
+            const position = Number(overlay.dataset.overlayStep);
+            overlay.classList.toggle('is-reached', position <= index);
+            overlay.classList.toggle('is-current', position === index);
+          });
+        }
+      }, { rootMargin: '-28% 0px -38% 0px' });
+
+      function sync() {
+        observer.disconnect();
+        current = -1;
+        delete story.dataset.enhanced;
+        if (motion.matches && wide.matches) steps.forEach((step) => observer.observe(step));
+      }
+
+      motion.addEventListener('change', sync);
+      wide.addEventListener('change', sync);
+      sync();
+    });
+  }
+</script>

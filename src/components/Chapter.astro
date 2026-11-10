@@ -3,6 +3,9 @@ import { render, type CollectionEntry } from 'astro:content';
 import ArtifactFigure from './ArtifactFigure.astro';
 import PrimarySourceQuote from './PrimarySourceQuote.astro';
 import ShipComparison from './ShipComparison.astro';
+import ShipIntroduction from './ShipIntroduction.astro';
+import StickyExplanation from './StickyExplanation.astro';
+import '../styles/scrollytelling.css';
 
 interface Props {
   nested?: boolean;
@@ -13,22 +16,33 @@ const { chapter, nested = false } = Astro.props;
 const { data } = chapter;
 const { Content } = await render(chapter);
 const id = `chapter-${data.anchor}`;
-const sticky = data.layout === 'sticky' && Boolean(data.figure);
+const intro = data.presentation === 'ship-intro' ? data.figure : undefined;
+const story = data.visualStory;
+const sticky = data.layout === 'sticky' && Boolean(data.figure) && !intro && !story;
 const Heading = nested ? 'h3' : 'h2';
 ---
 
-<article id={id} class:list={['chapter', { 'chapter-sticky': sticky, 'chapter-nested': nested }]} aria-labelledby={`${id}-title`}>
+<article id={id} class:list={['chapter', { 'chapter-sticky': sticky, 'chapter-nested': nested, 'chapter-ship-intro': intro }]} aria-labelledby={`${id}-title`}>
   <div class="wrap chapter-inner">
-    <header class="chapter-heading reveal">
-      {data.status === 'placeholder' && <p class="placeholder-label">Research placeholder</p>}
-      <Heading id={`${id}-title`}>{data.title}</Heading>
-      <p class="chapter-lede">{data.summary}</p>
-    </header>
-    {data.figure && <ArtifactFigure figure={data.figure} anchor={data.anchor} />}
+    {intro ? (
+      <ShipIntroduction figure={intro} anchor={data.anchor}>
+        {data.status === 'placeholder' && <p class="placeholder-label">Research placeholder</p>}
+        <Heading id={`${id}-title`}>{data.title}</Heading>
+        <p class="chapter-lede">{data.summary}</p>
+      </ShipIntroduction>
+    ) : (
+      <header class="chapter-heading reveal">
+        {data.status === 'placeholder' && <p class="placeholder-label">Research placeholder</p>}
+        <Heading id={`${id}-title`}>{data.title}</Heading>
+        <p class="chapter-lede">{data.summary}</p>
+      </header>
+    )}
+    {data.figure && !intro && !story && <ArtifactFigure figure={data.figure} anchor={data.anchor} />}
     <div class="prose">
       {data.quote && <PrimarySourceQuote quote={data.quote} anchor={data.anchor} citations={data.citations} />}
       <Content />
     </div>
+    {story && data.figure && <StickyExplanation story={story} figure={data.figure} anchor={data.anchor} />}
     {data.comparison && <ShipComparison comparison={data.comparison} anchor={data.anchor} />}
   </div>
   <slot />

@@ -1,0 +1,167 @@
+/* Visuals are complete in the document. Motion adds emphasis to the reading sequence. */
+.artifact-media { position: relative; }
+.artifact-media > img { width: 100%; height: auto; }
+
+.chapter-ship-intro > .chapter-inner { width: 100%; max-width: none; }
+.chapter-ship-intro { padding-block: 0 !important; }
+.chapter-ship-intro > .chapter-inner > .prose {
+  width: min(100% - 2 * var(--gutter), 48rem);
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  margin-block: 0;
+}
+.ship-intro {
+  position: relative;
+  display: grid;
+  align-items: end;
+  isolation: isolate;
+  min-height: calc(100svh - var(--header-height));
+  overflow: clip;
+  color: var(--white);
+  background: #111b20;
+}
+.ship-intro-art { position: absolute; inset: 0; z-index: -1; }
+.ship-intro-art .artifact { width: 100%; height: 100%; margin: 0; }
+.ship-intro-art .artifact-media { height: 100%; }
+.ship-intro-art img, .ship-intro-art .artifact-reserve { width: 100%; height: 100%; object-fit: cover; }
+.ship-intro-art .artifact-reserve {
+  border: 0;
+  background:
+    linear-gradient(124deg, transparent 36%, #a6c3cc1c 36.1%, transparent 58%),
+    radial-gradient(ellipse at 75% 12%, #527581 0%, #253a44 27%, #10171b 70%);
+}
+.ship-intro-art::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(0deg, #0b1014 0%, #0b1014eb 19%, #0b10144d 65%, #0b101410);
+}
+.ship-intro .ship-intro-art figcaption {
+  position: absolute;
+  z-index: 1;
+  inset: auto var(--gutter) 1.4rem;
+  max-width: 65ch;
+  color: #d4dfe4;
+  font-size: .8rem;
+}
+.ship-intro-copy { padding-block: clamp(8rem, 32svh, 23rem) 8rem; }
+.ship-intro-copy :is(h2, h3) {
+  font-size: clamp(4.3rem, 14.5vw, 14rem);
+  line-height: .9;
+  letter-spacing: -.075em;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.ship-intro-copy .chapter-lede { max-width: 29ch; color: #dfe7eb; }
+.ship-intro-copy .placeholder-label { color: var(--silver); }
+
+.visual-story {
+  margin-block-start: clamp(3rem, 8vw, 7rem);
+  padding: clamp(1.5rem, 4vw, 4rem);
+  color: var(--white);
+  background: #10191f;
+  overflow-wrap: anywhere;
+}
+.visual-story-heading { max-width: 48rem; margin-block-end: 2.5rem; }
+.visual-story-heading > p { font-size: .85rem; color: #c1d3de; margin-block-end: .65rem; }
+.visual-story-heading h3 { font-size: clamp(2rem, 4vw, 4rem); line-height: 1.05; letter-spacing: -.05em; }
+.visual-story-layout { min-width: 0; }
+.visual-stage { align-self: start; min-width: 0; }
+.visual-stage .artifact { margin: 0; width: 100%; }
+.visual-stage .artifact-media {
+  width: min(100%, calc(52svh * var(--visual-ratio)));
+  aspect-ratio: var(--visual-ratio);
+  margin-inline: auto;
+  overflow: clip;
+}
+.visual-stage .artifact-media > :is(img, .artifact-reserve) {
+  width: 100%;
+  height: 100%;
+}
+.visual-stage .artifact-reserve {
+  min-height: 0;
+  border: 1px solid #466575;
+  background:
+    radial-gradient(ellipse at 52% 40%, #324f5c, transparent 70%),
+    linear-gradient(160deg, #172b34, #0c151c);
+}
+.visual-story .visual-stage figcaption { color: #cfdae1; }
+.visual-stage-label {
+  display: none;
+  margin-block-start: 1.2rem;
+  color: #d3eaf9;
+  font-size: clamp(1.2rem, 2.5vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+.visual-steps { margin: 2.5rem 0 0; padding-inline-start: 1.4rem; }
+.visual-step { padding: 1.5rem 0 2.5rem .5rem; border-block-start: 1px solid #50606a; }
+.visual-step::marker { color: #d4e5ee; font-size: .85rem; }
+.visual-step h4 { margin: 0 0 .7rem; font-size: clamp(1.5rem, 3vw, 2.5rem); line-height: 1.05; letter-spacing: -.04em; }
+.visual-step p { font: clamp(1.1rem, 1.7vw, 1.3rem)/1.65 var(--reading); color: #dde4e9; }
+.visual-step a { display: inline-block; margin-block-start: .7rem; color: #dde4e9; font-size: .9rem; }
+
+.map-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: end;
+  padding: clamp(.8rem, 2vw, 2rem);
+  background-image:
+    linear-gradient(#c2deed18 1px, transparent 1px),
+    linear-gradient(90deg, #c2deed18 1px, transparent 1px);
+  background-size: 12.5% 20%;
+  color: #d1e0e8;
+  font-size: clamp(.78rem, 1.7vw, 1rem);
+}
+.map-grid::before { content: ""; position: absolute; inset: 12%; border: 1px dashed #adc5d74d; border-radius: 50%; }
+.map-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-path { fill: none; stroke: #f7d49a; stroke-width: 3px; }
+.map-path-wind { stroke: #a3d9fc; stroke-dasharray: 6 5; }
+.visual-pin {
+  position: absolute;
+  inset-inline-start: var(--x);
+  inset-block-start: var(--y);
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  transform: translate(-50%, -50%);
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  background: #102a39;
+  color: #ffffff;
+  font: 600 .8rem var(--display);
+}
+
+@media (min-width: 64rem) and (min-height: 44rem) {
+  .visual-story-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 6rem); }
+  .visual-stage { position: sticky; top: calc(var(--header-height) + 1.5rem); }
+  .visual-steps { margin-block: 0; }
+  .visual-step { min-height: 58svh; display: list-item; padding-block: 2.5rem; }
+  .visual-step:last-child { min-height: 38svh; }
+  [data-enhanced] .visual-stage-label { display: block; }
+  [data-enhanced] .visual-step.is-current h4 { color: #bde6ff; }
+  [data-enhanced] [data-overlay-step] { opacity: .12; }
+  [data-enhanced] .is-reached { opacity: .65; }
+  [data-enhanced] [data-overlay-step].is-current { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .visual-pin, .map-path, .visual-step h4 { transition: opacity .5s ease, color .4s ease; }
+  @supports (animation-timeline: view()) {
+    .ship-intro-art .artifact-media {
+      animation-name: ship-drift;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visual-stage { position: static; }
+  .visual-step { min-height: 0; }
+}
+@keyframes ship-drift {
+  from { transform: scale(1.015); }
+  to { transform: scale(1.065); }
+}

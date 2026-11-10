@@ -4,17 +4,21 @@ import type { CollectionEntry } from 'astro:content';
 interface Props {
   figure: NonNullable<CollectionEntry<'chapters'>['data']['figure']>;
   anchor: string;
+  eager?: boolean;
 }
 
-const { figure, anchor } = Astro.props;
+const { figure, anchor, eager = false } = Astro.props;
 ---
 
 <figure class="artifact">
-  {figure.kind === 'historical' ? (
-    <img src={figure.image} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" decoding="async" />
-  ) : (
-    <div class="artifact-reserve" aria-hidden="true"></div>
-  )}
+  <div class="artifact-media">
+    {figure.kind === 'historical' ? (
+      <img src={figure.image} alt={figure.alt} width={figure.width} height={figure.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    ) : (
+      <div class="artifact-reserve" aria-hidden="true"></div>
+    )}
+    <slot />
+  </div>
   <figcaption>
     {figure.kind === 'placeholder' && <strong>Image placeholder. </strong>}
     {figure.caption}

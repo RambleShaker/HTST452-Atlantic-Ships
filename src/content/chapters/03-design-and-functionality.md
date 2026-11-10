@@ -7,6 +7,17 @@ status: placeholder
 figure:
   kind: placeholder
   caption: Side-by-side vessel profiles pending. Supply verified hull and sail-plan references for all three ships and document the scale of the comparison.
+visualStory:
+  kind: design
+  steps:
+    - label: Sails
+      description: Evidence pending. Supply a verified sail-plan illustration and explain its relationship to handling.
+    - label: Hull
+      description: Evidence pending. Identify the vessel and variant before explaining its hull design.
+    - label: Cargo capacity
+      description: Evidence pending. Add a sourced example with date, units, and context for the comparison.
+    - label: Armament
+      description: Evidence pending. Link a documented arrangement to the selected vessel and explain its relevance to commerce or raiding.
 citations: []
 ---
 

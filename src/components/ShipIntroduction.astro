@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ArtifactFigure from './ArtifactFigure.astro';
+
+interface Props {
+  figure: NonNullable<CollectionEntry<'chapters'>['data']['figure']>;
+  anchor: string;
+}
+
+const { figure, anchor } = Astro.props;
+---
+
+<div class="ship-intro">
+  <div class="ship-intro-art">
+    <ArtifactFigure figure={figure} anchor={anchor} />
+  </div>
+  <div class="wrap ship-intro-copy"><slot /></div>
+</div>

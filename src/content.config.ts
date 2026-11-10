@@ -49,6 +49,23 @@ const comparison = z.record(
   z.record(z.enum(Object.keys(ships) as (keyof typeof ships)[]), z.object({ text, sourceId: key }).nullable()),
 );
 
+const point = z.tuple([z.number().min(0).max(100), z.number().min(0).max(100)]);
+const line = z.array(point).min(2);
+
+const visualStory = z.object({
+  kind: z.enum(['design', 'map']),
+  steps: z.array(z.object({
+    label: text,
+    description: text,
+    sourceId: key.optional(),
+    overlay: z.discriminatedUnion('kind', [
+      z.object({ kind: z.literal('pin'), point }),
+      z.object({ kind: z.literal('route'), points: line }),
+      z.object({ kind: z.literal('wind'), points: line }),
+    ]).optional(),
+  })).min(2),
+});
+
 const chapter = z.object({
   anchor: key,
   order: z.number().int().positive(),
@@ -58,11 +75,13 @@ const chapter = z.object({
   summary: text,
   status: z.enum(['placeholder', 'researched']),
   figure: figure.optional(),
+  presentation: z.enum(['article', 'ship-intro']).default('article'),
+  visualStory: visualStory.optional(),
   quote: quote.optional(),
   comparison: comparison.optional(),
   layout: z.enum(['inline', 'sticky']).default('inline'),
   citations: z.array(citation).default([]),
-}).superRefine(({ role, status, citations, figure, quote, comparison }, ctx) => {
+}).superRefine(({ role, status, citations, figure, quote, comparison, presentation, visualStory }, ctx) => {
   const ids = new Set<string>();
   citations.forEach(({ id }, index) => {
     if (ids.has(id)) {
@@ -93,6 +112,26 @@ const chapter = z.object({
       }
     }
   }
+
+  if ((presentation === 'ship-intro' || visualStory) && !figure) {
+    ctx.addIssue({ code: 'custom', path: ['figure'], message: 'Visual chapters require a figure or a labeled placeholder.' });
+  }
+
+  if (presentation === 'ship-intro' && visualStory) {
+    ctx.addIssue({ code: 'custom', path: ['visualStory'], message: 'Place the scrolling visual in a separate chapter from the ship introduction.' });
+  }
+
+  visualStory?.steps.forEach(({ sourceId, overlay }, index) => {
+    if ((status === 'researched' || overlay || sourceId) && (!sourceId || !ids.has(sourceId))) {
+      ctx.addIssue({ code: 'custom', path: ['visualStory', 'steps', index, 'sourceId'], message: 'Cite the source for this visual step in the same chapter.' });
+    }
+    if (overlay && figure?.kind !== 'historical') {
+      ctx.addIssue({ code: 'custom', path: ['visualStory', 'steps', index, 'overlay'], message: 'Add a sourced base image before plotting positions or paths.' });
+    }
+    if (visualStory.kind === 'design' && overlay && overlay.kind !== 'pin') {
+      ctx.addIssue({ code: 'custom', path: ['visualStory', 'steps', index, 'overlay'], message: 'Use a pin to label a design feature.' });
+    }
+  });
 
   if (status === 'researched' && (quote?.kind === 'placeholder' || figure?.kind === 'placeholder')) {
     ctx.addIssue({ code: 'custom', path: ['status'], message: 'Replace placeholder figures and quotations before marking this chapter researched.' });

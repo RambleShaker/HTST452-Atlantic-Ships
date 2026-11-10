@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type Steps = NonNullable<CollectionEntry<'chapters'>['data']['visualStory']>['steps'];
+interface Props { steps: Steps }
+
+const { steps } = Astro.props;
+---
+
+{steps.map(({ overlay }, index) => overlay?.kind === 'pin' && (
+  <span
+    class="visual-pin"
+    data-overlay-step={index}
+    aria-hidden="true"
+    style={{ '--x': `${overlay.point[0]}%`, '--y': `${overlay.point[1]}%` }}
+  >{index + 1}</span>
+))}
