@@ -32,7 +32,7 @@ Open [the production preview](http://127.0.0.1:4324/). Stop the production previ
 5. Add `layout: sticky` to a chapter with a historical figure when the image should stay beside several paragraphs of analysis. At smaller viewport sizes, the image appears between the chapter introduction and body. The default `inline` layout keeps the image in the reading flow at every size.
 6. Run the type check and build before committing a milestone. See [AGENTS.md](AGENTS.md) for repository guidance.
 
-`src/content.config.ts` defines the content contract. `src/pages/index.astro` assembles the homepage from ordered chapters. Shared sections live in `src/components/`, the page shell in `src/layouts/`, and the design tokens in `src/styles/global.css`. The entire narrative is rendered in document order. CSS handles the optional scroll effects and respects reduced motion. [Astro content collections](https://docs.astro.build/en/guides/content-collections/)
+`src/content.config.ts` defines the content contract. `src/pages/index.astro` assembles the homepage from ordered chapters. Shared sections live in `src/components/`, the page shell in `src/layouts/`, and the design tokens in `src/styles/global.css`. The entire narrative is rendered in document order. CSS and a small optional scroll observer add visual emphasis while respecting reduced motion. The complete step text is present in the generated HTML. [Astro content collections](https://docs.astro.build/en/guides/content-collections/)
 
 ### Cite claims in Markdown
 

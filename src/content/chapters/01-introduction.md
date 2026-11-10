@@ -6,7 +6,16 @@ summary: The sixteenth-century Atlantic is the setting for a question about ship
 status: placeholder
 figure:
   kind: placeholder
-  caption: Atlantic route and wind map pending. Confirm routes, dates, wind patterns, and map attribution.
+  caption: Illustrative map placeholder. The base map, routes, dates, wind patterns, and sources are pending.
+visualStory:
+  kind: map
+  steps:
+    - label: Trade routes
+      description: Illustrative placeholder. Verified routes, ports, dates, and supporting records are pending.
+    - label: Wind patterns
+      description: Illustrative placeholder. Wind direction and seasonal context will be added from verified evidence.
+    - label: Navigation
+      description: Illustrative placeholder. Add documented navigation context and explain how it relates to the selected routes.
 citations: []
 ---
 

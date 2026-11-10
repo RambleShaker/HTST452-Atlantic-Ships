@@ -4,16 +4,15 @@ import type { CollectionEntry } from 'astro:content';
 interface Props {
   figure: NonNullable<CollectionEntry<'chapters'>['data']['figure']>;
   anchor: string;
-  eager?: boolean;
 }
 
-const { figure, anchor, eager = false } = Astro.props;
+const { figure, anchor } = Astro.props;
 ---
 
 <figure class="artifact">
   <div class="artifact-media">
     {figure.kind === 'historical' ? (
-      <img src={figure.image} alt={figure.alt} width={figure.width} height={figure.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      <img src={figure.image} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" decoding="async" />
     ) : (
       <div class="artifact-reserve" aria-hidden="true"></div>
     )}

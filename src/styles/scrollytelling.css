@@ -44,7 +44,7 @@
   font-size: .8rem;
 }
 .ship-intro-copy { padding-block: clamp(8rem, 32svh, 23rem) 8rem; }
-.ship-intro-copy :is(h2, h3) {
+.ship-intro .ship-intro-copy :is(h2, h3) {
   font-size: clamp(4.3rem, 14.5vw, 14rem);
   line-height: .9;
   letter-spacing: -.075em;
@@ -115,7 +115,7 @@
 }
 .map-grid::before { content: ""; position: absolute; inset: 12%; border: 1px dashed #adc5d74d; border-radius: 50%; }
 .map-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
-.map-path { fill: none; stroke: #f7d49a; stroke-width: 3px; }
+.map-path { filter: drop-shadow(0 0 1px #0b1520); fill: none; stroke: #f7d49a; stroke-width: 3px; }
 .map-path-wind { stroke: #a3d9fc; stroke-dasharray: 6 5; }
 .visual-pin {
   position: absolute;
@@ -164,4 +164,10 @@
 @keyframes ship-drift {
   from { transform: scale(1.015); }
   to { transform: scale(1.065); }
+}
+
+.chapter-ship-intro:nth-of-type(even) .ship-intro-art .artifact-reserve {
+  background:
+    linear-gradient(56deg, transparent 44%, #b2cbd81a 44.1%, transparent 69%),
+    radial-gradient(ellipse at 32% 12%, #516a7a, #1c2b38 38%, #10171b 74%);
 }

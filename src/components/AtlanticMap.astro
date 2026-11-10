@@ -13,16 +13,18 @@ const { steps, anchor, placeholder } = Astro.props;
   <>
     <svg class="map-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       <defs>
-        <marker id={`${anchor}-arrow`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto">
-          <path d="M 0 0 L 10 5 L 0 10 Z" fill="context-stroke" />
-        </marker>
+        {(['route', 'wind'] as const).map((kind) => (
+          <marker id={`${anchor}-arrow-${kind}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 Z" fill={kind === 'wind' ? '#a3d9fc' : '#f7d49a'} />
+          </marker>
+        ))}
       </defs>
       {steps.map(({ overlay }, index) => overlay && overlay.kind !== 'pin' && (
         <polyline
           class:list={['map-path', `map-path-${overlay.kind}`]}
           data-overlay-step={index}
           points={overlay.points.map(([x, y]) => `${x},${y}`).join(' ')}
-          marker-end={`url(#${anchor}-arrow)`}
+          marker-end={`url(#${anchor}-arrow-${overlay.kind})`}
           vector-effect="non-scaling-stroke"
         />
       ))}

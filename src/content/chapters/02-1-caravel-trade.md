@@ -8,7 +8,7 @@ parent: ships-and-atlantic-trade
 presentation: ship-intro
 figure:
   kind: placeholder
-  caption: Caravel image pending. Grace will supply a verified historical image and its attribution.
+  caption: Caravel image pending. A verified historical image and its attribution are required.
 citations: []
 ---
 

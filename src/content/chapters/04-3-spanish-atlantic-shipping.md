@@ -8,10 +8,19 @@ parent: historical-significance
 layout: sticky
 figure:
   kind: placeholder
-  caption: A cataloged image, chart, or record of the selected vessel, voyage, or fleet.
+  caption: Illustrative map placeholder for the selected Spanish Atlantic case. Geographic positions and route evidence are pending.
 quote:
   kind: placeholder
   prompt: Select a verified passage that bears on trade, protection, or a documented encounter.
+visualStory:
+  kind: map
+  steps:
+    - label: The selected voyage
+      description: Evidence pending. Identify a documented voyage, its dates, and a verified route before plotting the map.
+    - label: Conditions at sea
+      description: Evidence pending. Introduce sourced wind or navigation context for this case.
+    - label: Trade and protection
+      description: Evidence pending. Relate documented evidence about protection or raiding to the selected voyage.
 citations: []
 ---
 

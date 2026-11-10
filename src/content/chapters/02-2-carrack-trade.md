@@ -5,6 +5,10 @@ title: Carrack
 summary: Commercial role of the carrack.
 status: placeholder
 parent: ships-and-atlantic-trade
+presentation: ship-intro
+figure:
+  kind: placeholder
+  caption: Carrack image pending. A verified historical image and its attribution are required.
 citations: []
 ---
 
