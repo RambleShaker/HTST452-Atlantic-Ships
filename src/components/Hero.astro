@@ -1,0 +1,25 @@
+---
+import { exhibition } from '../config/exhibition';
+
+const { hero, number, seriesSize } = exhibition;
+const { image } = hero;
+const edition = (value: number) => String(value).padStart(2, '0');
+---
+
+<section class="hero" aria-labelledby="exhibition-title">
+  <figure class="hero-art">
+    <img src={image.src} alt={image.alt} width={image.width} height={image.height} fetchpriority="high" />
+    <figcaption>
+      {image.caption}
+      {image.kind === 'historical' && (
+        <> · {image.credit} · {image.rights} · <a href={image.sourceUrl}>Source record</a></>
+      )}
+    </figcaption>
+  </figure>
+  <div class="wrap hero-content">
+    <p class="eyebrow hero-edition"><span aria-hidden="true"></span> Exhibition {edition(number)} / {edition(seriesSize)}</p>
+    <h1 id="exhibition-title">{hero.title}<br /><em>{hero.accent}</em></h1>
+    <p class="hero-summary">{hero.summary}</p>
+    <a class="hero-link" href="#overview">Enter the exhibition <span aria-hidden="true">↓</span></a>
+  </div>
+</section>

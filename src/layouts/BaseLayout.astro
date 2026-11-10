@@ -1,0 +1,31 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import { exhibition } from '../config/exhibition';
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang={exhibition.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={exhibition.description} />
+    <meta name="theme-color" content="#16120f" />
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <title>{exhibition.name}</title>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader />
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div>
+          <p class="footer-title">{exhibition.name}</p>
+          <p class="eyebrow">{exhibition.series}</p>
+        </div>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
+  </body>
+</html>

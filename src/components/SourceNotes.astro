@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  chapters: CollectionEntry<'chapters'>[];
+}
+
+const { chapters } = Astro.props;
+const citedChapters = chapters.filter(({ data }) => data.citations.length > 0);
+---
+
+<section id="sources" class="sources" aria-labelledby="sources-title">
+  <div class="wrap sources-inner">
+    <div>
+      <p class="eyebrow">The research record</p>
+      <h2 id="sources-title">Sources &amp; credits</h2>
+    </div>
+    <div class="source-list">
+      {citedChapters.length === 0 ? (
+        <p class="source-empty">
+          Historical sources will appear here by chapter, with links to records and page or item references where available.
+        </p>
+      ) : (
+        citedChapters.map(({ data }) => (
+          <div id={`sources-${data.anchor}`} class="source-group">
+            <h3>{data.title}</h3>
+            <ol>
+              {data.citations.map(({ id, reference, locator, url }) => (
+                <li id={`source-${data.anchor}--${id}`}>
+                  {reference}{locator && <> · {locator}</>}
+                  {url && <a class="text-link" href={url}>View source record <span aria-hidden="true">↗</span></a>}
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))
+      )}
+    </div>
+  </div>
+</section>
