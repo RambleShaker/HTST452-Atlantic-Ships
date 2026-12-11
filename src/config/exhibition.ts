@@ -14,6 +14,7 @@ interface Exhibition {
   shortName?: string;
   lang: string;
   series: string;
+  authors: readonly string[];
   description: string;
   hero: {
     title: string;
@@ -31,6 +32,7 @@ export const exhibition: Exhibition = {
   shortName: 'Sails, Trade, and Plunder',
   lang: 'en',
   series: 'HTST 452',
+  authors: ['Gavin Graham', 'Grace Faucer'],
   description: 'An HTST 452 research exhibition on the caravel, carrack, and galleon in the sixteenth-century Atlantic.',
   hero: {
     title,

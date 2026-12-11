@@ -23,19 +23,21 @@ figure:
 citations:
   - id: patch-4-1
     reference: "E. G. Ravenstein, ed. and trans., *A Journal of the First Voyage of Vasco da Gama,
-      1497–1499* (London: Hakluyt Society, 1898), 157–58, appendix D (editorial commentary)."
+      1497–1499* (London: Hakluyt Society, 1898; digitized Burt Franklin reprint, Project
+      Gutenberg), 157–58, appendix D (editorial commentary)."
     category: secondary
+    noteNumber: 26
     url: https://www.gutenberg.org/files/46440/46440-h/46440-h.htm
-    noteNumber: 25
   - id: patch-5-1
     reference: "Anonymous, *A Journal of the First Voyage of Vasco da Gama, 1497–1499*, ed. and trans.
-      E. G. Ravenstein (London: Hakluyt Society, 1898), 19, entry for January 25, 1498."
-    category: primary
-    noteNumber: 26
-  - id: patch-5-2
-    reference: "*Journal of the First Voyage*, 19, January 25, 1498."
+      E. G. Ravenstein (London: Hakluyt Society, 1898; digitized Burt Franklin reprint, Project
+      Gutenberg), 19, entry for January 25, 1498."
     category: primary
     noteNumber: 27
+  - id: patch-5-2
+    reference: "*Journal of the First Voyage*, 19, entry for January 25, 1498."
+    category: primary
+    noteNumber: 28
   - id: collection-roteiro
     category: image
     reference: "Anonymous manuscript copyist; reproduced in E. G. Ravenstein’s edition. Facsimile of the
@@ -50,10 +52,10 @@ reviewTasks: []
 
 ### The Berrio and Portuguese oceanic exploration, 1497–1499
 
-Vasco da Gama's first expedition to India departed Portugal in 1497 under his overall command. Nicolau Coelho commanded the *Berrio*, one of its four vessels. The expedition sought access to the spice trade by sailing around Africa. The editor of the surviving voyage journal, E. G. Ravenstein, identifies the *Berrio* as a relatively small, lateen-rigged vessel and records a reported burden of 50 tons. This is a figure for one vessel rather than a universal specification for caravels.<sup><a id="ref-portuguese-exploration-patch-4-1" href="#source-portuguese-exploration--patch-4-1" aria-label="Footnote 25">25</a></sup>
+Vasco da Gama's first expedition to India departed Portugal in 1497 under his overall command. Nicolau Coelho commanded the *Berrio*, one of its four vessels. The expedition sought access to the spice trade by sailing around Africa. The editor of the surviving voyage journal, E. G. Ravenstein, identifies the *Berrio* as a relatively small, lateen-rigged vessel and records a reported burden of 50 tons. This is a figure for one vessel rather than a universal specification for caravels.<sup><a id="ref-portuguese-exploration-patch-4-1" href="#source-portuguese-exploration--patch-4-1" aria-label="Footnote 26">26</a></sup>
 
-The journal's account of January 1498 describes the fleet reaching a river on the southeastern African coast. Its author notes that the *Berrio* had entered the river before the other ships.<sup><a id="ref-portuguese-exploration-patch-5-1" href="#source-portuguese-exploration--patch-5-1" aria-label="Footnote 26">26</a></sup> This episode illustrates how vessels with different characteristics could work within a single expedition. The voyage provides a late-fifteenth-century antecedent to the sixteenth-century commercial route that connected Portugal, the Atlantic and the Indian Ocean. It also demonstrates the exploratory and logistical activities that preceded sustained overseas trade.
+The journal's account of January 1498 describes the fleet reaching a river on the southeastern African coast. Its author notes that the *Berrio* had entered the river before the other ships.<sup><a id="ref-portuguese-exploration-patch-5-1" href="#source-portuguese-exploration--patch-5-1" aria-label="Footnote 27">27</a></sup> This episode illustrates how vessels with different characteristics could work within a single expedition. The voyage provides a late-fifteenth-century antecedent to the sixteenth-century commercial route that connected Portugal, the Atlantic and the Indian Ocean. It also demonstrates the exploratory and logistical activities that preceded sustained overseas trade.
 
-> “The Berrio was already there, having entered the night before”<sup><a id="ref-portuguese-exploration-patch-5-2" href="#source-portuguese-exploration--patch-5-2" aria-label="Footnote 27">27</a></sup>
+> “The Berrio was already there, having entered the night before …”<sup><a id="ref-portuguese-exploration-patch-5-2" href="#source-portuguese-exploration--patch-5-2" aria-label="Footnote 28">28</a></sup>
 
- The journal records earlier arrival, not a controlled measurement of speed or proof of why the vessel arrived first. Ravenstein's description of the vessel is editorial commentary rather than the contemporary journal’s description.
+The journal records earlier arrival, not a controlled measurement of speed or proof of why the vessel arrived first. Ravenstein's description of the vessel is editorial commentary rather than the contemporary journal’s description.

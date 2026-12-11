@@ -73,14 +73,14 @@
   a, .visual-step a { color: #111 !important; text-decoration: underline; }
   sup { font-size: .7em; line-height: 0; vertical-align: super; }
   sup a, .visual-step sup a { display: inline !important; margin: 0 !important; padding: 0 !important; font: inherit !important; text-decoration: none; }
-  .sources a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 7.5pt; overflow-wrap: anywhere; }
+  .sources a.source-record[href^="http"]::after { content: " (" attr(href) ")"; font-size: 7.5pt; overflow-wrap: anywhere; }
   .sources a { overflow-wrap: anywhere; }
 }
 
 @media print {
   .chapter-heading { break-after: avoid !important; }
   .ship-intro { break-inside: avoid; }
-  .prose p { break-inside: avoid; }
+  .prose p { break-inside: auto; orphans: 3; widows: 3; }
   .chapter-sticky .artifact { position: static !important; inset: auto !important; }
   .chapter-sticky .prose > * + * { margin-block-start: 3mm !important; }
 }
@@ -94,4 +94,28 @@
   #chapter-comparison { break-before: page; }
   .ship-comparison caption, .ship-comparison thead { break-after: avoid; }
   .source-group { break-inside: avoid; }
+}
+
+@media print {
+  h1, h2, h3, h4 { color: #111 !important; }
+  .hero { break-after: page; margin-bottom: 0 !important; }
+  .hero h1 { font-size: 30pt !important; line-height: 1.13 !important; }
+  .hero-authors { font-size: 12pt; margin: 4mm 0 !important; }
+  .hero-summary { margin-top: 5mm; }
+  .hero-media { margin-top: 8mm; }
+  .hero-media img { max-height: 110mm; }
+  .hero figcaption { margin-top: 4mm; border-color: #bbb; }
+  .footnotes { margin-bottom: 6mm; }
+  .footnotes ol { margin-top: 3mm; }
+  .bibliography-note { margin-top: 3mm; }
+  .bibliography-note h3 { margin: 4mm 0 2mm; }
+  .bibliography-note a::after { content: none !important; }
+  .source-group { break-inside: auto; }
+  .source-group h3 { break-after: avoid; }
+}
+@media print {
+  .visual-story-heading { break-inside: avoid; break-after: avoid; }
+  .visual-story .visual-static svg, .visual-story-map .visual-static svg { height: 74mm !important; max-height: 74mm !important; }
+  .narrative-svg text, .narrative-svg .vessel-subtitle { font-size: 22px; }
+  .narrative-svg .vessel-name { font-size: 28px; }
 }

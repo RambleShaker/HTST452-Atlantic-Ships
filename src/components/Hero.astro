@@ -8,6 +8,7 @@ const { title, summary, image, imagePlaceholder } = exhibition.hero;
   <div class="wrap hero-copy">
     <p class="placeholder-label">{exhibition.series}</p>
     <h1 id="exhibition-title">{title}</h1>
+    <p class="hero-authors">By {exhibition.authors.join(' and ')}</p>
     <p class="hero-summary">{summary}</p>
   </div>
   {image ? <figure class="hero-media">

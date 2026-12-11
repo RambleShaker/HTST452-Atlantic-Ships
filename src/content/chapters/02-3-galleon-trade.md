@@ -21,10 +21,11 @@ figure:
   sourceId: collection-galleon
 citations:
   - id: n13
-    noteNumber: 15
-    reference: The Mariners’ Museum and Park, “Galleon,,” *Ages of Exploration*.
+    noteNumber: 16
+    reference: Casabán Banaclocha, “Twelve Apostles,” 353; The Mariners’ Museum and Park, “Galleon,”
+      *Ages of Exploration*, overview, paragraphs 1–2.
     category: secondary
-    url: https://exploration.marinersmuseum.org/watercraft/galleon/
+    url: https://hdl.handle.net/1969.1/173235
   - id: collection-galleon
     category: image
     reference: "Frans Huys, after Pieter Bruegel the Elder; published by Hieronymus Cock. Armed
@@ -33,21 +34,18 @@ citations:
       Met Open Access. Rights record: https://www.metmuseum.org/policies/image-resources"
     url: https://www.metmuseum.org/art/collection/search/383047
   - id: fleet
-    reference: "José Luis Casabán Banaclocha, “The Twelve Apostles: Design, Construction, and Function
-      of Late 16th-Century Spanish Galleons” (PhD diss., Texas A&M University, 2017), ii, abstract."
+    reference: Casabán Banaclocha, “Twelve Apostles,” 350.
     category: secondary
-    url: https://hdl.handle.net/1969.1/173235
-    noteNumber: 16
-  - id: variation
     noteNumber: 17
-    reference: Mariners’ Museum and Park, “Galleon,.”
+  - id: variation
+    noteNumber: 18
+    reference: Casabán Banaclocha, “Twelve Apostles,” 351–52.
     category: secondary
-reviewTasks:
-  - Review the museum overview against ship-specific scholarly evidence; Ramsey quotation removed.
+reviewTasks: []
 ---
 
-Galleons connected ocean-going sailing with the demands of artillery warfare. Their hulls incorporated the structural strength required for gunfire, while a more elongated form and lower forecastle helped distinguish them from earlier high-sided designs. Square sails on the foremast and mainmast, together with lateen sails aft, provided a mixed rig. Surviving descriptions encompass regional variations, so a single silhouette cannot represent every galleon.<sup><a id="ref-galleon-trade-n13" href="#source-galleon-trade--n13" aria-label="Footnote 15">15</a></sup>
+Galleons connected ocean-going sailing with the demands of artillery warfare. Gunport height and loaded draught were critical design constraints: ports near the waterline could become unusable in rough seas. Square sails on the foremast and mainmast, together with lateen sails aft, provided a mixed rig. Surviving descriptions encompass regional variations, so a single silhouette cannot represent every galleon.<sup><a id="ref-galleon-trade-n13" href="#source-galleon-trade--n13" aria-label="Footnote 16">16</a></sup>
 
-These vessels were important to the protection of commercial connections. Spain’s Twelve Apostles programme linked the construction of specialized armed ships to coastal defence and the escort of overseas fleets. Protecting merchant shipping required investment in vessels capable of carrying artillery while operating over ocean routes.<sup><a id="ref-galleon-trade-fleet" href="#source-galleon-trade--fleet" aria-label="Footnote 16">16</a></sup>
+These vessels were important to the protection of commercial connections. Spain’s Twelve Apostles programme linked the construction of specialized armed ships to coastal defence and the escort of overseas fleets. Protecting merchant shipping required investment in vessels capable of carrying artillery while operating over ocean routes.<sup><a id="ref-galleon-trade-fleet" href="#source-galleon-trade--fleet" aria-label="Footnote 17">17</a></sup>
 
-Commercial and military uses nevertheless overlapped. Cargo, destination and the requirements of a commissioning power shaped particular designs. A galleon’s armed role therefore does not establish a universal cargo capacity or gun count.<sup><a id="ref-galleon-trade-variation" href="#source-galleon-trade--variation" aria-label="Footnote 17">17</a></sup> Its historical significance lies in the relationship between construction and protection: the wealth moving through maritime networks created incentives for raiding, while the need to defend those networks helped sustain armed shipbuilding. Fleet protection became part of the infrastructure through which overseas commerce operated.
+The Spanish vessels studied by Casabán were designed primarily as warships. He places the shift towards multipurpose Spanish galleons in the seventeenth century, cautioning against projecting that later pattern onto the Twelve Apostles.<sup><a id="ref-galleon-trade-variation" href="#source-galleon-trade--variation" aria-label="Footnote 18">18</a></sup> Its historical significance lies in the relationship between construction and protection: the wealth moving through maritime networks created incentives for raiding, while the need to defend those networks helped sustain armed shipbuilding. Fleet protection became part of the infrastructure through which overseas commerce operated.

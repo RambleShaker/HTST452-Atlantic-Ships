@@ -30,12 +30,14 @@ comparison:
         - maneuverability-caravel
       review: false
     carrack:
-      text: Broad hulls and high castles imposed handling demands on a heavily provisioned merchant ship.
+      text: The bulky merchant hull prioritized carrying space; mixed sails also helped crews manoeuvre
+        under different winds.
       sourceIds:
         - maneuverability-carrack
       review: false
     galleon:
-      text: An elongated hull and lower forecastle accommodated sailing and fighting requirements.
+      text: Shallow draught was sought for river bars and Caribbean harbours, alongside ocean-going
+        military capability.
       sourceIds:
         - maneuverability-galleon
       review: false
@@ -53,8 +55,8 @@ comparison:
         - cargo-capacity-carrack
       review: false
     galleon:
-      text: Space and construction reflected destination, cargo and military purpose; a fixed type-wide
-        carrying capacity is inappropriate.
+      text: Specialized Spanish galleons needed room for sailors, soldiers and equipment; their commercial
+        contribution centred on protection.
       sourceIds:
         - cargo-capacity-galleon
       review: false
@@ -72,8 +74,8 @@ comparison:
         - armament-carrack
       review: false
     galleon:
-      text: Hull construction accommodated gunfire, making artillery an integral consideration in an armed
-        vessel’s design.
+      text: Gunports needed clearance above the loaded waterline so artillery could operate without
+        admitting water.
       sourceIds:
         - armament-galleon
       review: false
@@ -114,81 +116,80 @@ comparison:
       review: false
 citations:
   - id: rigging-caravel
-    noteNumber: 35
-    reference: Mariners’ Museum and Park, “Caravel,.”
+    noteNumber: 36
+    reference: Schwarz, “History and Development of Caravels,” 83–84.
     category: secondary
   - id: rigging-carrack
-    noteNumber: 36
-    reference: Mariners’ Museum and Park, “Carrack (Nao),.”
+    noteNumber: 37
+    reference: Law, “Methods of Long Distance Control,” online version, 3–4.
     category: secondary
   - id: rigging-galleon
-    noteNumber: 37
-    reference: Mariners’ Museum and Park, “Galleon,.”
+    noteNumber: 38
+    reference: Mariners’ Museum and Park, “Galleon,” overview, paragraph 2.
     category: secondary
   - id: maneuverability-caravel
-    noteNumber: 38
-    reference: Domingues, “Caravel.”
+    noteNumber: 39
+    reference: Schwarz, “History and Development of Caravels,” 51–52.
     category: secondary
   - id: maneuverability-carrack
-    noteNumber: 39
-    reference: Cartwright, “Carrack,” “Design.”
+    noteNumber: 40
+    reference: Law, “Methods of Long Distance Control,” online version, 3–4.
     category: secondary
   - id: maneuverability-galleon
-    noteNumber: 40
-    reference: Mariners’ Museum and Park, “Galleon,.”
+    noteNumber: 41
+    reference: Casabán Banaclocha, “Twelve Apostles,” 353.
     category: secondary
   - id: cargo-capacity-caravel
-    noteNumber: 41
-    reference: Mariners’ Museum and Park, “Caravel,.”
+    noteNumber: 42
+    reference: Schwarz, “History and Development of Caravels,” 52–55.
     category: secondary
   - id: cargo-capacity-carrack
-    noteNumber: 42
+    noteNumber: 43
     reference: Van Kessel, “Inventories of the Madre de Deus,” accepted manuscript, 11.
     category: secondary
   - id: cargo-capacity-galleon
-    noteNumber: 43
-    reference: Mariners’ Museum and Park, “Galleon,.”
+    noteNumber: 44
+    reference: Casabán Banaclocha, “Twelve Apostles,” 352–54.
     category: secondary
   - id: armament-caravel
-    noteNumber: 44
-    reference: Domingues, “Caravel.”
-    category: secondary
-  - id: armament-carrack
     noteNumber: 45
-    reference: Mariners’ Museum and Park, “Carrack (Nao),.”
+    reference: Domingues, “Caravel,” final three paragraphs.
+    category: secondary
+    url: https://eve.fcsh.unl.pt/en/themes-and-facts/caravel
+  - id: armament-carrack
+    noteNumber: 46
+    reference: Law, “Methods of Long Distance Control,” online version, 4–5; Van Kessel, “Inventories of
+      the Madre de Deus,” accepted manuscript, 7.
     category: secondary
   - id: armament-galleon
-    noteNumber: 46
-    reference: Mariners’ Museum and Park, “Galleon,.”
+    noteNumber: 47
+    reference: Casabán Banaclocha, “Twelve Apostles,” 352–53.
     category: secondary
   - id: trade-suitability-caravel
-    noteNumber: 47
-    reference: Mariners’ Museum and Park, “Caravel,.”
+    noteNumber: 48
+    reference: Schwarz, “History and Development of Caravels,” 83–84.
     category: secondary
   - id: trade-suitability-carrack
-    noteNumber: 48
-    reference: Mariners’ Museum and Park, “Carrack (Nao),.”
+    noteNumber: 49
+    reference: Law, “Methods of Long Distance Control,” online version, 3–4.
     category: secondary
   - id: trade-suitability-galleon
-    reference: Casabán Banaclocha, “Twelve Apostles,” ii, abstract.
+    reference: Casabán Banaclocha, “Twelve Apostles,” 350.
     category: secondary
-    noteNumber: 49
-  - id: maritime-raiding-caravel
-    reference: Hortop, *Travailes*, opening narrative of the 1567 expedition, “After which” and “In our
-      course thither.”
-    category: primary
     noteNumber: 50
-  - id: maritime-raiding-carrack
+  - id: maritime-raiding-caravel
+    reference: Hortop, *Travailes*, opening 1567 narrative, “After which” and “In our course thither.”
+    category: primary
     noteNumber: 51
-    reference: Van Kessel, “Inventories of the Madre de Deus,” accepted manuscript, 11.
+  - id: maritime-raiding-carrack
+    noteNumber: 52
+    reference: Van Kessel, “Inventories of the Madre de Deus,” accepted manuscript, 6–7.
     category: secondary
   - id: maritime-raiding-galleon
-    reference: Casabán Banaclocha, “Twelve Apostles,” ii, abstract.
+    reference: Casabán Banaclocha, “Twelve Apostles,” 350.
     category: secondary
-    noteNumber: 52
-reviewTasks:
-  - Verify detailed qualitative claims against source-specific sections in the final audit. Preserve
-    the distinction between historical burden, toneladas and modern cargo weight.
+    noteNumber: 53
+reviewTasks: []
 ---
 
 The comparison concerns recurring design choices and documented uses. Vessel names covered changing forms, and performance depended on rigging, loading and conditions. No comparable type-wide speed measurements are established here. Historical burden and *toneladas* figures describe particular vessels or programmes and cannot be treated as equivalent modern cargo weights.

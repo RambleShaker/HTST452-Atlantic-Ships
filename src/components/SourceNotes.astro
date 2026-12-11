@@ -36,7 +36,7 @@ const sourceGroups = groups.filter(({ key }) => key === 'image' || bibliographyR
           {notes.map(({ anchor, noteNumber, reference, locator, url }) => (
             <li id={anchor} value={noteNumber}>
               <span set:html={formatReference(reference)} />{locator && <>, {locator}</>}
-              {url && <> <a href={url}>Source record</a>.</>}
+              {url && <> <a class="source-record" href={url}>Source record</a>.</>}
               {' '}<a class="note-backlink" href={`#ref-${anchor.replace('source-', '').replace('--', '-')}`} aria-label={`Return to footnote ${noteNumber}`}>↩</a>
             </li>
           ))}
@@ -56,12 +56,13 @@ const sourceGroups = groups.filter(({ key }) => key === 'image' || bibliographyR
             <ul>
               {cover && (
                 <li id="source-cover">
-                  <a href={cover.sourceUrl}>{sentence(cover.caption)}</a> {sentence(cover.credit)} {cover.locator && <>{sentence(cover.locator)} </>}{sentence(cover.rights)}
+                  {sentence(cover.caption)} {sentence(cover.credit)} {cover.locator && <>{sentence(cover.locator)} </>}{sentence(cover.rights)} <a class="source-record" href={cover.sourceUrl}>Collection record</a>.
                 </li>
               )}
               {sources.map(({ anchor, reference, locator, url }) => (
                 <li id={anchor}>
-                  {url ? <a href={url}>{reference}</a> : reference}{locator && <> · {locator}</>}
+                  <span set:html={formatReference(reference)} />{locator && <>, {locator}</>}
+                  {url && <> <a class="source-record" href={url}>Source record</a>.</>}
                 </li>
               ))}
             </ul>

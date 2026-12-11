@@ -15,7 +15,8 @@ try {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.emulateMedia({ media: 'print', reducedMotion: 'reduce' });
-  await page.goto(url, { waitUntil: 'networkidle' });
+  const response = await page.goto(url, { waitUntil: 'networkidle' });
+  if (!response?.ok()) throw Error(`Preview returned ${response?.status()}`);
   await page.evaluate(async () => {
     await Promise.all(Array.from(document.images).map(async image => {
       image.loading = 'eager';
@@ -26,6 +27,10 @@ try {
   const checks = await page.evaluate(() => {
     const ids = Array.from(document.querySelectorAll('[id]'), el => el.id);
     const refs = Array.from(document.querySelectorAll('sup a'));
+    const notes = Array.from(document.querySelectorAll('.footnotes li'));
+    const targets = new Set(refs.map(a => a.hash.slice(1)));
+    const duplicatedPrintUrls = Array.from(document.querySelectorAll('.sources a[href^="http"]')).filter(a =>
+      a.textContent.includes(a.href) && getComputedStyle(a, '::after').content.includes(a.href));
     return {
       images: document.images.length,
       brokenImages: Array.from(document.images).filter(i => !i.naturalWidth).length,
@@ -36,9 +41,17 @@ try {
       brokenReferences: refs.filter(a => !document.getElementById(a.hash.slice(1))).length,
       duplicateIds: ids.filter((id, i) => ids.indexOf(id) !== i),
       printControl: Boolean(document.querySelector('[data-publication-print]')),
+      authors: document.querySelector('meta[name="author"]')?.getAttribute('content'),
+      authorsVisible: (document.querySelector('meta[name="author"]')?.getAttribute('content') ?? '').split(',').every(name => name.trim() && document.querySelector('.hero-authors')?.textContent.includes(name.trim())),
+      noteSequenceValid: notes.every((note, index) => note.value === index + 1),
+      incorrectReferenceNumbers: refs.filter(a => Number(a.textContent) !== document.getElementById(a.hash.slice(1))?.value).length,
+      unreferencedNotes: notes.filter(note => !targets.has(note.id)).length,
+      nonSuperscriptReferences: refs.filter(a => getComputedStyle(a.parentElement).verticalAlign !== 'super').length,
+      duplicatedPrintUrls: duplicatedPrintUrls.length,
+      brokenInternalLinks: Array.from(document.querySelectorAll('a[href^="#"]')).filter(a => !document.getElementById(a.hash.slice(1))).length,
     };
   });
-  if (errors.length || checks.brokenImages || checks.brokenReferences || checks.duplicateIds.length || checks.visibleStaticFrames !== 7) throw Error(JSON.stringify({ errors, checks }));
+  if (errors.length || checks.brokenImages || checks.brokenReferences || checks.duplicateIds.length || checks.visibleStaticFrames !== 7 || !checks.noteSequenceValid || checks.incorrectReferenceNumbers || checks.unreferencedNotes || checks.nonSuperscriptReferences || checks.duplicatedPrintUrls || checks.brokenInternalLinks || !checks.authorsVisible) throw Error(JSON.stringify({ errors, checks }));
   await page.pdf({
     path: output, preferCSSPageSize: true, printBackground: true, displayHeaderFooter: true,
     headerTemplate: '<span></span>',
