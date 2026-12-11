@@ -1,0 +1,97 @@
+/* Print reading architecture adapted from ERTH 308's submission stylesheet.
+   Every scroll state is a static figure. Screen presentation remains untouched. */
+@page { size: A4; margin: 16mm 16mm 19mm; }
+@media print {
+  :root { color-scheme: light; --white: #111; --ink: #111; --muted: #444; --silver: #444; --paper: #fff; --gutter: 0px; }
+  *, *::before, *::after { animation: none !important; transition: none !important; text-shadow: none !important; box-shadow: none !important; }
+  html, body { background: #fff !important; color: #111 !important; font-size: 11pt; }
+  body { margin: 0; }
+  .site-header, .skip-link, .site-footer, .hero-placeholder, .note-backlink { display: none !important; }
+  .wrap, .reading, main, .chapter-inner { width: 100% !important; max-width: none !important; margin-inline: 0 !important; }
+  .hero, .chapter, .sources, .visual-story, .ship-intro { background: #fff !important; color: #111 !important; }
+  .hero, .chapter, .chapter-inner, .ship-intro, .ship-intro-copy, .hero-copy, .prose, .visual-story, .visual-story-layout, .visual-step, .pin-spacer {
+    position: static !important; min-height: 0 !important; height: auto !important; max-height: none !important;
+    transform: none !important; overflow: visible !important; padding: 0 !important;
+  }
+  .hero, .chapter, .chapter-inner, .visual-story-layout { display: block !important; }
+  .hero { margin: 0 0 7mm !important; }
+  .hero-copy { max-width: none; margin: 0 0 4mm; }
+  .hero :is(h1, p), .chapter :is(h2, h3, h4, p), .sources :is(h2, h3, p) { color: #111 !important; }
+  h1, h2, h3, h4 { break-inside: avoid; break-after: avoid; page-break-after: avoid; overflow-wrap: normal !important; word-break: normal !important; hyphens: none !important; letter-spacing: -.025em !important; }
+  .hero h1 { max-width: none; font-size: 27pt !important; line-height: 1.12 !important; margin: 0 0 4mm; }
+  .hero-summary { max-width: none; font-size: 12pt !important; line-height: 1.45; }
+  .placeholder-label { font-size: 9pt; margin-bottom: 3mm; }
+  .hero-media, .hero-media img, .hero-media figcaption { position: static !important; inset: auto !important; transform: none !important; opacity: 1 !important; filter: none !important; }
+  .hero-media { margin: 4mm 0 0; width: 100%; }
+  .hero-media img { display: block; width: 100%; height: auto !important; max-height: 55mm; object-fit: contain; }
+  .hero::after, .hero-media::after, .ship-intro-art::after { display: none !important; }
+  .hero figcaption, figcaption, .figure-credit { color: #333 !important; font-size: 8pt !important; line-height: 1.35; }
+  .hero figcaption { margin-top: 2mm; padding: 0 !important; }
+  .chapter { margin: 6mm 0 0 !important; }
+  .chapter-heading { margin: 0 0 3mm !important; }
+  .chapter h2, .sources h2 { font-size: 19pt !important; line-height: 1.15 !important; margin: 0 0 3mm; }
+  .chapter h3, .sources h3 { font-size: 15pt !important; line-height: 1.2 !important; margin: 4mm 0 2mm; }
+  .chapter h4 { font-size: 12pt !important; line-height: 1.25 !important; }
+  .chapter-lede { max-width: none !important; font: 10pt/1.4 var(--display) !important; margin: 0 0 3mm !important; }
+  .prose { width: 100% !important; max-width: none !important; margin: 3mm 0 !important; font: 11pt/1.48 var(--reading) !important; }
+  .prose p { font: inherit; margin: 0 0 3mm; orphans: 3; widows: 3; }
+  blockquote, .primary-quote { padding: 2mm 0 2mm 4mm !important; margin: 3mm 0 !important; border-left: 1px solid #888; font: 11pt/1.4 var(--reading) !important; }
+  blockquote p { font: inherit !important; }
+  .ship-intro { display: flex !important; flex-direction: column; isolation: auto; margin: 6mm 0 3mm; }
+  .ship-intro-copy { order: 0; width: 100%; }
+  .ship-intro .ship-intro-copy :is(h2,h3) { font-size: 20pt !important; line-height: 1.15 !important; margin: 0 0 2mm; }
+  .ship-intro-art { order: 1; position: static !important; z-index: auto; }
+  .ship-intro-art .artifact, .artifact { height: auto !important; margin: 3mm 0 !important; break-inside: avoid; }
+  .artifact-media, .ship-intro-art .artifact-media { height: auto !important; transform: none !important; opacity: 1 !important; }
+  .artifact-media img, .ship-intro-art .artifact-media img { width: 100%; height: auto !important; max-height: 65mm; object-fit: contain !important; filter: none; }
+  .ship-intro .ship-intro-art figcaption { position: static !important; max-width: none; margin-top: 2mm; }
+  .figure-credit { display: block; }
+  .reveal { transform: none !important; opacity: 1 !important; visibility: visible !important; }
+  .visual-story { margin: 5mm 0 !important; }
+  .visual-story-heading { margin: 0 0 3mm !important; max-width: none; }
+  .visual-story-heading > p { color: #444 !important; font-size: 9pt; }
+  .visual-stage { display: none !important; }
+  .visual-steps { padding: 0 !important; margin: 0 !important; list-style: none; }
+  .visual-story .visual-step { display: block !important; min-height: 0 !important; margin: 0 0 4mm !important; padding: 3mm 0 0 !important; break-inside: avoid; border-color: #ccc; opacity: 1 !important; }
+  .visual-step h4 { margin: 0 0 2mm; }
+  .visual-static { display: block !important; transform: none !important; opacity: 1 !important; margin: 0 0 2mm !important; }
+  .visual-story .visual-static svg { display: block; width: 100% !important; height: 80mm !important; max-height: 80mm !important; margin: 0 auto; }
+  .visual-story-map .visual-static svg { height: 80mm !important; max-height: 80mm !important; }
+  .visual-step p { font: 10pt/1.4 var(--reading) !important; margin: 0 0 2mm; }
+  .visual-step .visual-step-caption, .visual-provenance { color: #333 !important; font: 8pt/1.35 var(--display) !important; margin: 1mm 0; }
+  .ship-comparison { width: 100%; table-layout: fixed; border-collapse: collapse; font: 9pt/1.35 var(--reading); margin: 4mm 0; }
+  .ship-comparison caption { font: 10pt/1.4 var(--display); margin-bottom: 3mm; color: #111; }
+  .ship-comparison thead { display: table-header-group; }
+  .ship-comparison tbody { break-inside: avoid; }
+  .ship-comparison th, .ship-comparison td { color: #111 !important; background: #fff !important; border-color: #bbb; padding: 2mm !important; overflow-wrap: normal; }
+  .ship-comparison th { font-size: 9pt; }
+  .sources { margin: 8mm 0 0 !important; padding: 0 !important; }
+  .sources li, .bibliography-note p { font: 9pt/1.4 var(--reading); margin: 0 0 2.5mm; break-inside: avoid; }
+  .sources ol, .sources ul { padding-left: 6mm; }
+  .source-group { margin: 5mm 0; }
+  .bibliography-note p { padding-left: 5mm; text-indent: -5mm; }
+  a, .visual-step a { color: #111 !important; text-decoration: underline; }
+  sup { font-size: .7em; line-height: 0; vertical-align: super; }
+  sup a, .visual-step sup a { display: inline !important; margin: 0 !important; padding: 0 !important; font: inherit !important; text-decoration: none; }
+  .sources a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 7.5pt; overflow-wrap: anywhere; }
+  .sources a { overflow-wrap: anywhere; }
+}
+
+@media print {
+  .chapter-heading { break-after: avoid !important; }
+  .ship-intro { break-inside: avoid; }
+  .prose p { break-inside: avoid; }
+  .chapter-sticky .artifact { position: static !important; inset: auto !important; }
+  .chapter-sticky .prose > * + * { margin-block-start: 3mm !important; }
+}
+
+@media print {
+  .narrative-svg text { font-size: 20px; }
+  .narrative-svg .vessel-subtitle { font-size: 20px; }
+}
+@media print {
+  /* Keep the comparison title, context and first table rows in one reading sequence. */
+  #chapter-comparison { break-before: page; }
+  .ship-comparison caption, .ship-comparison thead { break-after: avoid; }
+  .source-group { break-inside: avoid; }
+}

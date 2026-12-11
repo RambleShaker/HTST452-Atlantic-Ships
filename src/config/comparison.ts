@@ -5,7 +5,7 @@ export const ships = {
 } as const;
 
 export const comparisonMetrics = {
-  speed: 'Speed',
+  rigging: 'Rigging',
   maneuverability: 'Maneuverability',
   'cargo-capacity': 'Cargo capacity',
   armament: 'Armament',

@@ -8,7 +8,26 @@ import { exhibition } from '../config/exhibition';
     <nav aria-label="Exhibition">
       <ul>
         {exhibition.navigation.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+        <li><button type="button" data-publication-print hidden>Print Publication</button></li>
       </ul>
     </nav>
   </div>
 </header>
+
+<script>
+  const printButton = document.querySelector<HTMLButtonElement>('[data-publication-print]');
+  if (printButton) {
+    printButton.hidden = false;
+    printButton.addEventListener('click', async () => {
+      printButton.disabled = true;
+      try {
+        await Promise.all(Array.from(document.images).map(async image => {
+          image.loading = 'eager';
+          await image.decode().catch(() => undefined);
+        }));
+        await document.fonts.ready;
+        window.print();
+      } finally { printButton.disabled = false; }
+    });
+  }
+</script>

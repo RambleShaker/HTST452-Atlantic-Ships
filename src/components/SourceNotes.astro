@@ -22,6 +22,8 @@ const groups = [
   { key: 'image', title: 'Image attribution', pending: 'Catalog records, credits, and rights information pending.' },
 ] as const;
 const sentence = (value: string) => /[.!?]$/.test(value.trim()) ? value.trim() : `${value.trim()}.`;
+// Only italic markers are accepted; escape all HTML before formatting source titles.
+const formatReference = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\*([^*]+)\*/g, '<em>$1</em>');
 const sourceGroups = groups.filter(({ key }) => key === 'image' || bibliographyReferences.some(({ category }) => category === key));
 ---
 
@@ -33,7 +35,7 @@ const sourceGroups = groups.filter(({ key }) => key === 'image' || bibliographyR
         <ol>
           {notes.map(({ anchor, noteNumber, reference, locator, url }) => (
             <li id={anchor} value={noteNumber}>
-              {reference}{locator && <> · {locator}</>}
+              <span set:html={formatReference(reference)} />{locator && <>, {locator}</>}
               {url && <> <a href={url}>Source record</a>.</>}
               {' '}<a class="note-backlink" href={`#ref-${anchor.replace('source-', '').replace('--', '-')}`} aria-label={`Return to footnote ${noteNumber}`}>↩</a>
             </li>

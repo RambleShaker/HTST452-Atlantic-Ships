@@ -2,7 +2,7 @@
 anchor: design-and-functionality
 order: 30
 title: Design and Functionality
-summary: Compare what each vessel could do and how those capabilities mattered at sea.
+summary: Rigging, enclosed storage and artillery tied a ship’s form to its work at sea.
 status: draft
 figure:
   kind: schematic
@@ -11,7 +11,7 @@ figure:
     tonnages, or universal specifications.
   credit: Original comparative SVG, HTST 452 project; informed by Schwarz, museum ship iconography,
     van Kessel, and Casabán.
-  rights: Original schematic; no unidentified workbook artwork reproduced.
+  rights: Original schematic; no unidentified historical artwork reproduced.
   sourceId: ship-schematic
 visualStory:
   kind: design
@@ -20,7 +20,7 @@ visualStory:
       description: Caravel rigging varied, including lateen configurations and combinations of square and
         lateen sails. Rigging should be understood in relation to particular vessels and uses,
         rather than a fixed mast count.
-      sourceId: rigging
+      sourceId: rigging-visual
       caption: "Gold: example sails, masts, and yards. Lateen and mixed configurations varied between
         vessels."
     - label: Hull
@@ -45,48 +45,20 @@ visualStory:
       caption: "Gold: symbolic artillery positions. Construction, cargo, and commercial protection were
         linked."
 citations:
-  - id: patch-11-1
-    reference: "Job Hortop, The Travailes of an English Man (London: William Wright, 1591), digital
-      transcription, University of Chicago, https://penelope.uchicago.edu/hortop/hortop.html,
-      opening narrative of the 1567 expedition, paragraphs beginning “After which” and “In our
-      course thither.”"
-    category: primary
-    url: https://penelope.uchicago.edu/hortop/hortop.html
-    noteNumber: 18
   - id: patch-6-1
-    reference: "Elsje van Kessel, “The Inventories of the Madre de Deus: Tracing Asian Material Culture
-      in Early Modern England,” Journal of the History of Collections 32, no. 2 (2020): 207,
-      abstract, https://doi.org/10.1093/jhc/fhz015. Repository record:
-      https://research-portal.st-andrews.ac.uk/en/publications/the-inventories-of-the-imadre-de-deu\
-      si-tracing-asian-material-cul/. The abstract supports the stated cargo and capture context."
+    reference: Van Kessel, “Inventories of the Madre de Deus,” 207, abstract.
     category: secondary
-    url: https://doi.org/10.1093/jhc/fhz015
     noteNumber: 19
-  - id: patch-8-1
-    reference: Van Kessel, “Inventories of the Madre de Deus,” accepted manuscript, 9.
+  - id: patch-9-1
+    reference: Casabán Banaclocha, “Twelve Apostles,” ii, abstract.
     category: secondary
     noteNumber: 20
-  - id: patch-9-1
-    reference: "José Luis Casabán Banaclocha, “The Twelve Apostles: Design, Construction, and Function
-      of Late 16th-Century Spanish Galleons” (PhD diss., Texas A&M University, 2017), ii, abstract,
-      https://hdl.handle.net/1969.1/173235."
-    category: secondary
-    url: https://hdl.handle.net/1969.1/173235
-    noteNumber: 21
-  - id: patch-10-1
-    reference: "José Luis Casabán, “The Twelve Apostles: Reconstruction, Outfitting, and History of Late
-      16th-Century Spanish Galleons,” Institute of Nautical Archaeology,
-      https://nauticalarch.org/twelve-apostles-2/the-twelve-apostles-reconstruction-outfitting-and-\
-      history-of-late-sixteenth-century-spanish-galleons/. Project summary, first paragraph."
-    category: secondary
-    url: https://nauticalarch.org/twelve-apostles-2/the-twelve-apostles-reconstruction-outfitting-and-history-of-late-sixteenth-century-spanish-galleons/
-    noteNumber: 22
   - id: rigging
-    reference: George Robert Schwarz, “The History and Development of Caravels” (master's thesis, Texas
-      A&M University, 2008), repository abstract,
-      https://oaktrust.library.tamu.edu/items/06ee01e4-7779-4795-aa1c-6f93a918d190.
+    reference: George Robert Schwarz, “The History and Development of Caravels” (master’s thesis, Texas
+      A&M University, 2008), repository abstract.
     category: secondary
-    noteNumber: 23
+    noteNumber: 18
+    url: https://oaktrust.library.tamu.edu/items/06ee01e4-7779-4795-aa1c-6f93a918d190
   - id: ship-schematic
     category: image
     reference: "HTST 452 project, reconstructed comparative ship diagram, 2026. Rigging examples:
@@ -116,14 +88,15 @@ citations:
       paragraph. Period armament iconography: The Met 28.4(3). Symbols are not gun counts, calibres,
       or evidence that every caravel carried the illustrated weapon."
     url: https://hdl.handle.net/1969.1/173235
+  - id: rigging-visual
+    reference: Schwarz, “History and Development of Caravels,” repository abstract.
+    category: secondary
+    noteNumber: 21
 reviewTasks:
   - Add a scholarly citation for a legal distinction between state-authorized privateering and
     unauthorized piracy, acknowledging contested classifications.
 ---
 
+A ship’s commercial function emerged from the interaction of its parts. Sail arrangements affected how crews worked with coastal and ocean winds, while hull form allocated space to goods and provisions. Caravel rigging varied with the demands of particular voyages.<sup><a id="ref-design-and-functionality-rigging" href="#source-design-and-functionality--rigging" aria-label="Footnote 18">18</a></sup>
 
-Captured vessels could be repurposed for commercial and raiding activity. Hortop’s retrospective account of Hawkins’s 1567 expedition records the seizure of Portuguese caravels, including a vessel carrying fish. His account also describes the taking of people in West Africa: this expedition belonged to the Atlantic slave trade. <sup><a id="ref-design-and-functionality-patch-11-1" href="#source-design-and-functionality--patch-11-1" aria-label="Footnote 18">18</a></sup>
-
-Carracks concentrated valuable merchandise in large ocean-going vessels, making them lucrative prizes. The capture of the *Madre de Deus* illustrates the connection between commerce, violence, and commercial intelligence. <sup><a id="ref-design-and-functionality-patch-6-1" href="#source-design-and-functionality--patch-6-1" aria-label="Footnote 19">19</a></sup><sup><a id="ref-design-and-functionality-patch-8-1" href="#source-design-and-functionality--patch-8-1" aria-label="Footnote 20">20</a></sup>
-
-Spanish investment in purpose-built galleons connected naval design to coastal defence and protection of overseas fleets. <sup><a id="ref-design-and-functionality-patch-9-1" href="#source-design-and-functionality--patch-9-1" aria-label="Footnote 21">21</a></sup><sup><a id="ref-design-and-functionality-patch-10-1" href="#source-design-and-functionality--patch-10-1" aria-label="Footnote 22">22</a></sup>
+Cargo also required protection. Carracks carrying valuable merchandise could become privateering prizes; the *Madre de Deus* shows how capture transferred both goods and knowledge of trade.<sup><a id="ref-design-and-functionality-patch-6-1" href="#source-design-and-functionality--patch-6-1" aria-label="Footnote 19">19</a></sup> Spanish investment in specialized galleons connected naval construction to the defence of shipping.<sup><a id="ref-design-and-functionality-patch-9-1" href="#source-design-and-functionality--patch-9-1" aria-label="Footnote 20">20</a></sup> The comparative diagrams isolate these relationships without assigning standard dimensions, capacities or gun counts to entire vessel types.

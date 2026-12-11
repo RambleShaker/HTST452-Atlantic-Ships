@@ -25,8 +25,7 @@ const Diagram = isMap ? AtlanticMap : ShipAnatomy;
         <li id={`${anchor}-step-${index+1}`} class="visual-step" data-visual-step data-caption={caption}>
           <h4>{label}</h4>
           <div class="visual-static"><Diagram state={index} uid={`${anchor}-static-${index}`} /></div>
-          <p>{description}</p>
-          {sourceId && (citations.find(c=>c.id===sourceId)?.noteNumber ? <FootnoteLink anchor={anchor} citation={citations.find(c=>c.id===sourceId)!} /> : <a href={`#source-${anchor}--${sourceId}`}>Visual evidence for {label.toLowerCase()}</a>)}
+          <p>{description}{sourceId && (citations.find(c=>c.id===sourceId)?.noteNumber ? <FootnoteLink anchor={anchor} citation={citations.find(c=>c.id===sourceId)!} /> : <a href={`#source-${anchor}--${sourceId}`}>Visual evidence for {label.toLowerCase()}</a>)}</p>
           {caption && <p class="visual-step-caption">{caption}</p>}
         </li>
       ))}
@@ -38,41 +37,46 @@ const Diagram = isMap ? AtlanticMap : ShipAnatomy;
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   gsap.registerPlugin(ScrollTrigger);
-  const media = gsap.matchMedia();
-  document.querySelectorAll<HTMLElement>('[data-visual-story]').forEach(story=>{
-    media.add('(min-width: 960px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)',()=>{
-      const steps=Array.from(story.querySelectorAll<HTMLElement>('[data-visual-step]'));
-      const stage=story.querySelector<HTMLElement>('.visual-stage')!;
-      const diagram=stage.querySelector<SVGElement>('[data-diagram]')!;
-      const label=stage.querySelector<HTMLElement>('[data-stage-label]')!;
-      const caption=stage.querySelector<HTMLElement>('[data-stage-caption]')!;
-      const scenes=Array.from(diagram.querySelectorAll<SVGElement>('[data-scene]'));
-      const features=Array.from(diagram.querySelectorAll<SVGElement>('[data-feature]'));
-      let active=-1;
-      story.dataset.enhanced='';
-      function select(index:number){
-        if(active===index)return; active=index; diagram.dataset.state=String(index);
-        label.textContent=steps[index].querySelector('h4')?.textContent??'';
-        caption.textContent=steps[index].dataset.caption??'';
-        steps.forEach((step,i)=>step.classList.toggle('is-current',i===index));
-        scenes.forEach(scene=>{const selected=Number(scene.dataset.scene)===index;gsap.to(scene,{opacity:selected?1:0,duration:.35,overwrite:true});});
-        features.forEach(feature=>gsap.to(feature,{opacity:Number(feature.dataset.feature)===index?1:.14,duration:.35,overwrite:true}));
-        const selectedPaths=diagram.querySelectorAll<SVGPathElement>(`[data-scene="${index}"] [data-draw]`);
-        selectedPaths.forEach(path=>{const length=path.getTotalLength();gsap.fromTo(path,{strokeDasharray:length,strokeDashoffset:length},{strokeDashoffset:0,duration:.85,ease:'power1.out',overwrite:true});});
-      }
-      select(0);
-      const triggers=steps.map((step,index)=>ScrollTrigger.create({trigger:step,start:'top 55%',end:'bottom 55%',onEnter:()=>select(index),onEnterBack:()=>select(index),invalidateOnRefresh:true}));
-      const windPaths=diagram.querySelectorAll('[data-wind]');
-      const winds=windPaths.length ? gsap.to(windPaths,{strokeDashoffset:-36,duration:1.6,ease:'none',repeat:-1,paused:true}) : undefined;
-      const windTrigger=winds ? ScrollTrigger.create({trigger:steps[1],start:'top 65%',end:'bottom 25%',onToggle:self=>{if(self.isActive)winds?.play();else winds?.pause();}}) : undefined;
-      return ()=>{triggers.forEach(t=>t.kill());windTrigger?.kill();winds?.kill();gsap.killTweensOf([...scenes,...features]);diagram.querySelectorAll('[data-draw]').forEach(path=>gsap.killTweensOf(path));delete story.dataset.enhanced;steps.forEach(s=>s.classList.remove('is-current'));};
+  function activateStories() {
+    const media = gsap.matchMedia();
+    document.querySelectorAll<HTMLElement>('[data-visual-story]').forEach(story=>{
+      media.add('(min-width: 960px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)',()=>{
+        const steps=Array.from(story.querySelectorAll<HTMLElement>('[data-visual-step]'));
+        const stage=story.querySelector<HTMLElement>('.visual-stage')!;
+        const diagram=stage.querySelector<SVGElement>('[data-diagram]')!;
+        const label=stage.querySelector<HTMLElement>('[data-stage-label]')!;
+        const caption=stage.querySelector<HTMLElement>('[data-stage-caption]')!;
+        const scenes=Array.from(diagram.querySelectorAll<SVGElement>('[data-scene]'));
+        const features=Array.from(diagram.querySelectorAll<SVGElement>('[data-feature]'));
+        let active=-1;
+        story.dataset.enhanced='';
+        function select(index:number){
+          if(active===index)return; active=index; diagram.dataset.state=String(index);
+          label.textContent=steps[index].querySelector('h4')?.textContent??'';
+          caption.textContent=steps[index].dataset.caption??'';
+          steps.forEach((step,i)=>step.classList.toggle('is-current',i===index));
+          scenes.forEach(scene=>{const selected=Number(scene.dataset.scene)===index;gsap.to(scene,{opacity:selected?1:0,duration:.35,overwrite:true});});
+          features.forEach(feature=>gsap.to(feature,{opacity:Number(feature.dataset.feature)===index?1:.14,duration:.35,overwrite:true}));
+          const selectedPaths=diagram.querySelectorAll<SVGPathElement>(`[data-scene="${index}"] [data-draw]`);
+          selectedPaths.forEach(path=>{const length=path.getTotalLength();gsap.fromTo(path,{strokeDasharray:length,strokeDashoffset:length},{strokeDashoffset:0,duration:.85,ease:'power1.out',overwrite:true});});
+        }
+        select(0);
+        const triggers=steps.map((step,index)=>ScrollTrigger.create({trigger:step,start:'top 55%',end:'bottom 55%',onEnter:()=>select(index),onEnterBack:()=>select(index),invalidateOnRefresh:true}));
+        const windPaths=diagram.querySelectorAll('[data-wind]');
+        const winds=windPaths.length ? gsap.to(windPaths,{strokeDashoffset:-36,duration:1.6,ease:'none',repeat:-1,paused:true}) : undefined;
+        const windTrigger=winds ? ScrollTrigger.create({trigger:steps[1],start:'top 65%',end:'bottom 25%',onToggle:self=>{if(self.isActive)winds?.play();else winds?.pause();}}) : undefined;
+        return ()=>{triggers.forEach(t=>t.kill());windTrigger?.kill();winds?.kill();gsap.killTweensOf([...scenes,...features]);diagram.querySelectorAll('[data-draw]').forEach(path=>gsap.killTweensOf(path));delete story.dataset.enhanced;steps.forEach(s=>s.classList.remove('is-current'));};
+      });
+      // Mobile uses complete local frames; animate only the current frame, never hide its content.
+      media.add('(max-width: 959px) and (prefers-reduced-motion: no-preference)',()=>{
+        const tweens=Array.from(story.querySelectorAll<HTMLElement>('.visual-static')).map(frame=>gsap.fromTo(frame,{opacity:.82},{opacity:1,duration:.5,scrollTrigger:{trigger:frame,start:'top 85%',toggleActions:'play none none reverse'}}));
+        return ()=>tweens.forEach(t=>{t.scrollTrigger?.kill();t.revert();});
+      });
     });
-    // Mobile uses complete local frames; animate only the current frame, never hide its content.
-    media.add('(max-width: 959px) and (prefers-reduced-motion: no-preference)',()=>{
-      const tweens=Array.from(story.querySelectorAll<HTMLElement>('.visual-static')).map(frame=>gsap.fromTo(frame,{opacity:.82},{opacity:1,duration:.5,scrollTrigger:{trigger:frame,start:'top 85%',toggleActions:'play none none reverse'}}));
-      return ()=>tweens.forEach(t=>{t.scrollTrigger?.kill();t.revert();});
-    });
-  });
-  // Print CSS uses the complete static frames, independent of ScrollTrigger's active state.
-  window.addEventListener('afterprint',()=>ScrollTrigger.refresh());
+  return media;
+  }
+  // Adapted from ERTH 308: release scroll effects for print and restore them afterwards.
+  let media = activateStories();
+  window.addEventListener('beforeprint', () => media.revert());
+  window.addEventListener('afterprint', () => { media = activateStories(); ScrollTrigger.refresh(); });
 </script>

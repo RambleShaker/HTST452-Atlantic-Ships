@@ -23,61 +23,50 @@ visualStory:
         a principle, not a single fixed itinerary.
     - label: Navigation
       description: Mariners used astrolabes and quadrants to observe celestial altitude. Observations and
-        reference tables helped pilots estimate latitude beyond sight of land. These instruments
-        did not provide accurate longitude.
+        reference tables helped pilots estimate latitude beyond sight of land. These instruments did
+        not provide accurate longitude.
       sourceId: latitude-context
       caption: "An example latitude parallel and a schematic observation: measured celestial altitude must
         be interpreted with tables. No accurate longitude is implied."
 citations:
   - id: patch-1-1
     reference: "A. Teixeira da Mota, “Atlantic Winds and Ocean Currents in Portuguese Nautical Documents
-      of the Sixteenth Century,” Proceedings of the Royal Society of Edinburgh, Section B:
-      Biological Sciences 73 (1972): 59–67, synopsis, https://doi.org/10.1017/S0080455X00002125."
+      of the Sixteenth Century,” *Proceedings of the Royal Society of Edinburgh, Section B:
+      Biological Sciences* 73 (1972): 59–67, synopsis."
     category: secondary
     url: https://doi.org/10.1017/S0080455X00002125
     noteNumber: 1
   - id: patch-2-1
     reference: "Greg Bankoff, “Aeolian Empires: The Influence of Winds and Currents on European Maritime
-      Expansion in the Days of Sail,” Environment and History 23, no. 2 (2017): 171–72,
-      https://doi.org/10.3197/096734017X14900292921734."
+      Expansion in the Days of Sail,” *Environment and History* 23, no. 2 (2017): 171–72."
     category: secondary
     url: https://doi.org/10.3197/096734017X14900292921734
     noteNumber: 2
   - id: patch-3-1
-    reference: "John Law, “On the Methods of Long Distance Control: Vessels, Navigation, and the
-      Portuguese Route to India,” in Power, Action and Belief: A New Sociology of Knowledge?, ed.
-      John Law (London: Routledge & Kegan Paul, 1986), Lancaster University online version, 9,
-      https://www.lancaster.ac.uk/fass/resources/sociology-online-papers/papers/law-methods-of-long\
-      -distance-control.pdf."
+    reference: "John Law, “On the Methods of Long-Distance Control: Vessels, Navigation and the
+      Portuguese Route to India,” in *Power, Action and Belief: A New Sociology of Knowledge?*, ed.
+      John Law (London: Routledge & Kegan Paul, 1986), Lancaster University online version, 9."
     category: secondary
     url: https://www.lancaster.ac.uk/fass/resources/sociology-online-papers/papers/law-methods-of-long-distance-control.pdf
     noteNumber: 3
   - id: route-context
-    reference: "Greg Bankoff, “Aeolian Empires: The Influence of Winds and Currents on European Maritime
-      Expansion in the Days of Sail,” Environment and History 23, no. 2 (2017): 171–72,
-      https://doi.org/10.3197/096734017X14900292921734."
+    reference: Bankoff, “Aeolian Empires,” 171–72.
     category: secondary
     noteNumber: 4
   - id: wind-context
-    reference: "A. Teixeira da Mota, “Atlantic Winds and Ocean Currents in Portuguese Nautical Documents
-      of the Sixteenth Century,” Proceedings of the Royal Society of Edinburgh, Section B:
-      Biological Sciences 73 (1972): 59–67, synopsis, https://doi.org/10.1017/S0080455X00002125."
+    reference: Mota, “Atlantic Winds,” synopsis.
     category: secondary
     noteNumber: 5
   - id: latitude-context
-    reference: "John Law, “On the Methods of Long Distance Control: Vessels, Navigation, and the
-      Portuguese Route to India,” in Power, Action and Belief: A New Sociology of Knowledge?, ed.
-      John Law (London: Routledge & Kegan Paul, 1986), Lancaster University online version, 9,
-      https://www.lancaster.ac.uk/fass/resources/sociology-online-papers/papers/law-methods-of-long\
-      -distance-control.pdf."
+    reference: Law, “Methods of Long-Distance Control,” online version, 9.
     category: secondary
     noteNumber: 6
   - id: atlantic-geography
     category: image
     reference: "Natural Earth, 1:110m land polygons, public domain. Plate carrée projection, clipped to
       110°W–35°E and 45°S–65°N. Modern coastlines provide geographic context, not reconstructed
-      sixteenth-century shorelines. Geographic source: Natural Earth land polygons. Routes
-      are generalized from Bankoff, “Aeolian Empires,” 171–72; Mota, “Atlantic Winds,” synopsis;
+      sixteenth-century shorelines. Geographic source: Natural Earth land polygons. Routes are
+      generalized from Bankoff, “Aeolian Empires,” 171–72; Mota, “Atlantic Winds,” synopsis;
       celestial navigation from Law, online version, 9. Ports are located geographically; no exact
       voyage is claimed."
     url: https://www.naturalearthdata.com/about/terms-of-use/
@@ -95,13 +84,12 @@ figure:
   sourceId: atlantic-geography
 ---
 
-
-Developments in shipbuilding and navigation shaped the sixteenth-century Atlantic economy by expanding the geographical reach, carrying capacity and military protection of maritime commerce. Caravels supported exploration and coastal connections; carracks carried merchandise across long ocean routes; and galleons helped protect shipping and extend naval power. Knowledge of winds, currents and latitude enabled these vessels to operate across increasingly regular routes. As commercial networks expanded, valuable cargoes created incentives for maritime raiding and encouraged investment in armed shipping. The three vessel types had overlapping functions, and their designs evolved in response to changing commercial and military demands.
+Developments in shipbuilding and navigation shaped the sixteenth-century Atlantic economy by expanding the geographical reach, carrying capacity and military protection of maritime commerce. Caravels supported exploration and coastal connections; carracks carried merchandise across long ocean routes; and galleons helped protect shipping and extend naval power. Knowledge of winds, currents and latitude enabled these vessels to operate across increasingly regular routes. As commercial networks expanded, valuable cargoes created incentives for piracy and privateering and encouraged investment in armed shipping. The three vessel types had overlapping functions, and their designs evolved in response to changing commercial and military demands.
 
 ### Navigation and winds
 
-Portuguese mariners had accumulated knowledge of the Atlantic's prevailing winds and currents by the end of the fifteenth century. During the following century, sailing directions, known as rutters, incorporated information about latitude, currents and wind conditions. These records helped pilots select routes suited to oceanic travel. <sup><a id="ref-introduction-patch-1-1" href="#source-introduction--patch-1-1" aria-label="Footnote 1">1</a></sup>
+Portuguese mariners had accumulated knowledge of the Atlantic's prevailing winds and currents by the end of the fifteenth century. During the following century, sailing directions, known as rutters, incorporated information about latitude, currents and wind conditions. These records helped pilots select routes suited to oceanic travel.<sup><a id="ref-introduction-patch-1-1" href="#source-introduction--patch-1-1" aria-label="Footnote 1">1</a></sup>
 
-The Atlantic wind system shaped the organization of commerce. Northeasterly trade winds facilitated voyages towards the Americas, while the higher-latitude westerlies helped ships return to Europe. Portuguese pilots used looping ocean routes, including the *volta do mar*, to exploit favourable winds on return passages. The route to India also depended on Atlantic circulation: ships sailed through the South Atlantic before rounding southern Africa. This connected Portuguese trade in Asia to the Atlantic shipping network. <sup><a id="ref-introduction-patch-2-1" href="#source-introduction--patch-2-1" aria-label="Footnote 2">2</a></sup>
+The Atlantic wind system shaped the organization of commerce. Northeasterly trade winds facilitated voyages towards the Americas, while the higher-latitude westerlies helped ships return to Europe. Portuguese pilots used looping ocean routes, including the *volta do mar*, to exploit favourable winds on return passages. The route to India also depended on Atlantic circulation: ships sailed through the South Atlantic before rounding southern Africa. This connected Portuguese trade in Asia to the Atlantic shipping network.<sup><a id="ref-introduction-patch-2-1" href="#source-introduction--patch-2-1" aria-label="Footnote 2">2</a></sup>
 
-Navigational instruments complemented this knowledge. The mariner's astrolabe and quadrant measured the altitude of celestial bodies; astronomical tables and practical instructions allowed pilots to estimate latitude. These techniques helped crews navigate beyond sight of the coast and made repeated ocean crossings more practicable. <sup><a id="ref-introduction-patch-3-1" href="#source-introduction--patch-3-1" aria-label="Footnote 3">3</a></sup>
+Navigational instruments complemented this knowledge. The mariner's astrolabe and quadrant measured the altitude of celestial bodies; astronomical tables and practical instructions allowed pilots to estimate latitude. These techniques helped crews navigate beyond sight of the coast and made repeated ocean crossings more practicable.<sup><a id="ref-introduction-patch-3-1" href="#source-introduction--patch-3-1" aria-label="Footnote 3">3</a></sup>

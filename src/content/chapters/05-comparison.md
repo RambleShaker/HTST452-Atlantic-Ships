@@ -2,229 +2,193 @@
 anchor: comparison
 order: 50
 title: Comparison and Conclusion
-summary: The three vessels are compared using the same six criteria.
+summary: Different combinations of sails, storage and weapons served overlapping commercial demands.
 status: draft
 comparison:
-  speed:
+  rigging:
     caravel:
-      text: Caravel performance depended on rigging, loading, and sailing conditions; the sources do not
-        establish a comparable type-wide speed.
-      sourceIds: []
-      review: true
+      text: Lateen, square and mixed rigs adapted caravels to coastal work and ocean passages.
+      sourceIds:
+        - rigging-caravel
+      review: false
     carrack:
-      text: Carrack performance depended on rigging, loading, and sailing conditions; the sources do not
-        establish a comparable type-wide speed.
-      sourceIds: []
-      review: true
+      text: Square fore and main sails combined with a lateen mizzen on a substantial merchant vessel.
+      sourceIds:
+        - rigging-carrack
+      review: false
     galleon:
-      text: Galleon performance depended on rigging, loading, and sailing conditions; the sources do not
-        establish a comparable type-wide speed.
-      sourceIds: []
-      review: true
+      text: Square sails forward and lateen sails aft served armed ocean-going ships; arrangements varied
+        regionally.
+      sourceIds:
+        - rigging-galleon
+      review: false
   maneuverability:
     caravel:
-      text: Lightweight, narrow caravels could navigate shallow coastal waters. The workbook emphasizes
-        their ability to change direction and explore unfamiliar coastlines.
-      sourceId: n39
+      text: Compact vessels suited the investigation of coastlines and access to coastal trading
+        connections.
       sourceIds:
-        - n39
+        - maneuverability-caravel
       review: false
     carrack:
-      text: Broad, heavy hulls, crews, and provisions made carracks difficult to maneuver. Their high
-        castles increased wind resistance and made turning more difficult.
-      sourceId: n40
+      text: Broad hulls and high castles imposed handling demands on a heavily provisioned merchant ship.
       sourceIds:
-        - n40
+        - maneuverability-carrack
       review: false
     galleon:
-      text: Galleon designs combined sailing and military requirements; the Twelve Apostles programme
-        provides a specific example.
-      sourceId: galleon-design
+      text: An elongated hull and lower forecastle accommodated sailing and fighting requirements.
       sourceIds:
-        - galleon-design
+        - maneuverability-galleon
       review: false
   cargo-capacity:
     caravel:
-      text: Cargo capacity varied with vessel, period, and measurement. The Berrio’s reported burden and
-        the Twelve Apostles size categories are specific examples, not equivalent cargo-weight
-        measurements.
-      sourceIds: []
-      review: true
-    carrack:
-      text: Cargo capacity varied with vessel, period, and measurement. The Berrio’s reported burden and
-        the Twelve Apostles size categories are specific examples, not equivalent cargo-weight
-        measurements.
-      sourceIds: []
-      review: true
-    galleon:
-      text: Cargo capacity varied with vessel, period, and measurement. The Berrio’s reported burden and
-        the Twelve Apostles size categories are specific examples, not equivalent cargo-weight
-        measurements.
-      sourceIds: []
-      review: true
-  armament:
-    caravel:
-      text: Armament varied with vessel and purpose. The supplied research does not establish a universal
-        caravel armament specification.
-      sourceIds: []
-      review: true
-    carrack:
-      text: Valuable cargo made armament important to carracks. Artillery positioned on their decks and
-        their size helped them resist raids. They were “difficult prizes,” but a successful capture
-        could be profitable.
-      sourceId: n46
+      text: Small cargo vessels served trade, with less carrying space than the larger merchant ships that
+        succeeded them.
       sourceIds:
-        - n46
-        - n47
+        - cargo-capacity-caravel
+      review: false
+    carrack:
+      text: The Madre de Deus inventory records spices and textiles, showing the commercial use of
+        extensive enclosed storage.
+      sourceIds:
+        - cargo-capacity-carrack
       review: false
     galleon:
-      text: Galleons combined sailing capacity with artillery for naval combat. Guns positioned along the
-        sides supported the escort of larger vessels, including carracks carrying valuable
-        merchandise.
-      sourceId: n48
+      text: Space and construction reflected destination, cargo and military purpose; a fixed type-wide
+        carrying capacity is inappropriate.
       sourceIds:
-        - n48
+        - cargo-capacity-galleon
+      review: false
+  armament:
+    caravel:
+      text: Caravels served military as well as commercial purposes; their designation alone does not
+        establish a standard armament.
+      sourceIds:
+        - armament-caravel
+      review: false
+    carrack:
+      text: Weapons defended valuable merchant cargo, although the capture of armed carracks remained
+        possible.
+      sourceIds:
+        - armament-carrack
+      review: false
+    galleon:
+      text: Hull construction accommodated gunfire, making artillery an integral consideration in an armed
+        vessel’s design.
+      sourceIds:
+        - armament-galleon
       review: false
   trade-suitability:
     caravel:
-      text: Caravels’ small size suited coastal navigation, access to trading settlements, and entry into
-        smaller ports. Portuguese caravels supported West African trade, exploration, and the
-        identification of new routes. Their size limited cargo compared with carracks and galleons.
-      sourceId: n49
+      text: Adaptable sail plans supported commerce between coastal destinations and across open water.
       sourceIds:
-        - n49
-        - n50
+        - trade-suitability-caravel
       review: false
     carrack:
-      text: Carracks’ cargo space and capacity for provisions suited long-distance trade, including
-        voyages to and from the Americas. The workbook emphasizes Portuguese routes between Lisbon
-        and the Indian Ocean, connecting Europe, Africa, and Asia.
-      sourceId: n51
+      text: Room for goods, crews and provisions supported long-distance merchant voyages linking distant
+        markets.
       sourceIds:
-        - n51
+        - trade-suitability-carrack
       review: false
     galleon:
-      text: Galleons supported armed commercial transport, combining valuable cargo with substantial
-        artillery. They were important to the expansion of Spanish transport networks and assisted
-        Spanish fleets.
-      sourceId: n52
+      text: Specialized Spanish galleons helped sustain commerce by escorting fleets and defending coasts.
       sourceIds:
-        - n52
+        - trade-suitability-galleon
       review: false
   maritime-raiding:
     caravel:
-      text: Commercial caravels could be seized and repurposed during Atlantic raiding expeditions.
-      sourceId: patch-11-1
+      text: Hortop records the seizure of Portuguese trading caravels during Hawkins’s 1567 expedition.
       sourceIds:
-        - patch-11-1
+        - maritime-raiding-caravel
       review: false
     carrack:
-      text: Valuable long-distance cargoes made merchant carracks lucrative prizes for privateers.
-      sourceId: patch-6-1
+      text: The Madre de Deus turned a concentrated cargo of Asian goods into a valuable English
+        privateering prize.
       sourceIds:
-        - patch-6-1
+        - maritime-raiding-carrack
       review: false
     galleon:
-      text: Specialized armed galleons were commissioned to defend coasts and escort oceanic fleets.
-      sourceId: patch-9-1
+      text: The Twelve Apostles programme committed armed shipping to the protection of fleets against
+        maritime threats.
       sourceIds:
-        - patch-9-1
-        - patch-10-1
+        - maritime-raiding-galleon
       review: false
 citations:
-  - id: n39
+  - id: rigging-caravel
+    noteNumber: 35
+    reference: Mariners’ Museum and Park, “Caravel,.”
+    category: secondary
+  - id: rigging-carrack
+    noteNumber: 36
+    reference: Mariners’ Museum and Park, “Carrack (Nao),.”
+    category: secondary
+  - id: rigging-galleon
+    noteNumber: 37
+    reference: Mariners’ Museum and Park, “Galleon,.”
+    category: secondary
+  - id: maneuverability-caravel
+    noteNumber: 38
+    reference: Domingues, “Caravel.”
+    category: secondary
+  - id: maneuverability-carrack
+    noteNumber: 39
+    reference: Cartwright, “Carrack,” “Design.”
+    category: secondary
+  - id: maneuverability-galleon
     noteNumber: 40
-    reference: Francisco Contente Domingues, “Caravel,” Encyclopedia of Portuguese Expansion, 2009.
+    reference: Mariners’ Museum and Park, “Galleon,.”
     category: secondary
-    url: https://eve.fcsh.unl.pt/en/themes-and-facts/caravel
-  - id: n40
+  - id: cargo-capacity-caravel
     noteNumber: 41
-    reference: Mark Cartwright, “Carrack,” World History Encyclopedia, June 22, 2021.
+    reference: Mariners’ Museum and Park, “Caravel,.”
     category: secondary
-    url: https://www.worldhistory.org/Carrack/
-  - id: n46
-    noteNumber: 43
-    reference: "Richard Hakluyt, The Principal Navigations, Voyages, Traffiques and Discoveries of the
-      English Nation (London: George Bishop, Ralph Newberie, and Robert Barker, 1599). Precise
-      volume and page pending."
-    category: primary
-  - id: n47
-    noteNumber: 44
-    reference: "Richard Hakluyt, The Principal Navigations, Voyages, Traffiques and Discoveries of the
-      English Nation (London: George Bishop, Ralph Newberie, and Robert Barker, 1599). Precise
-      volume and page pending."
-    category: primary
-  - id: n48
-    noteNumber: 45
-    reference: "José L. Casaban Banaclocha, “The Twelve Apostles: Design, Construction, and Function of
-      the Late 16th Century Spanish Galleons” (PhD diss., Texas A&M University, 2017), 4–7."
-    category: secondary
-  - id: n49
-    noteNumber: 46
-    reference: George Robert Schwarz, “The History and Development of Caravels” (master’s thesis, Texas
-      A&M University, 2008).
-    category: secondary
-  - id: n50
-    noteNumber: 47
-    reference: "Claudia Rei, “Turning Points in Leadership: Ship Size in the Portuguese and Dutch
-      Merchant Empires,” Social Science History 48, no. 2 (2024): 285–308."
-    category: secondary
-    url: https://www.cambridge.org/core/journals/social-science-history/article/turning-points-in-leadership-ship-size-in-the-portuguese-and-dutch-merchant-empires/05AA8EAB13D75D6DE5BCBDD02B8739A2
-  - id: n51
-    noteNumber: 48
-    reference: "John Law, “On the Methods of Long-Distance Control: Vessels, Navigation and the
-      Portuguese Route to India,” in Power, Action and Belief: A New Sociology of Knowledge?, ed.
-      John Law (London: Routledge & Kegan Paul, 1986), 237–39."
-    category: secondary
-    url: https://www.lancaster.ac.uk/fass/resources/sociology-online-papers/papers/law-methods-of-long-distance-control.pdf
-  - id: n52
-    noteNumber: 49
-    reference: "José L. Casaban Banaclocha, “The Twelve Apostles: Design, Construction, and Function of
-      the Late 16th Century Spanish Galleons” (PhD diss., Texas A&M University, 2017)."
-    category: secondary
-  - id: patch-11-1
-    reference: "Job Hortop, The Travailes of an English Man (London: William Wright, 1591), digital
-      transcription, University of Chicago, https://penelope.uchicago.edu/hortop/hortop.html,
-      opening narrative of the 1567 expedition, paragraphs beginning “After which” and “In our
-      course thither.”"
-    category: primary
-    url: https://penelope.uchicago.edu/hortop/hortop.html
-    noteNumber: 50
-  - id: patch-6-1
-    reference: "Elsje van Kessel, “The Inventories of the Madre de Deus: Tracing Asian Material Culture
-      in Early Modern England,” Journal of the History of Collections 32, no. 2 (2020): 207,
-      abstract, https://doi.org/10.1093/jhc/fhz015. Repository record:
-      https://research-portal.st-andrews.ac.uk/en/publications/the-inventories-of-the-imadre-de-deu\
-      si-tracing-asian-material-cul/. The abstract supports the stated cargo and capture context."
-    category: secondary
-    url: https://doi.org/10.1093/jhc/fhz015
-    noteNumber: 51
-  - id: patch-9-1
-    reference: "José Luis Casabán Banaclocha, “The Twelve Apostles: Design, Construction, and Function
-      of Late 16th-Century Spanish Galleons” (PhD diss., Texas A&M University, 2017), ii, abstract,
-      https://hdl.handle.net/1969.1/173235."
-    category: secondary
-    url: https://hdl.handle.net/1969.1/173235
-    noteNumber: 52
-  - id: patch-10-1
-    reference: "José Luis Casabán, “The Twelve Apostles: Reconstruction, Outfitting, and History of Late
-      16th-Century Spanish Galleons,” Institute of Nautical Archaeology,
-      https://nauticalarch.org/twelve-apostles-2/the-twelve-apostles-reconstruction-outfitting-and-\
-      history-of-late-sixteenth-century-spanish-galleons/. Project summary, first paragraph."
-    category: secondary
-    url: https://nauticalarch.org/twelve-apostles-2/the-twelve-apostles-reconstruction-outfitting-and-history-of-late-sixteenth-century-spanish-galleons/
-    noteNumber: 53
-  - id: galleon-design
-    reference: "José Luis Casabán Banaclocha, “The Twelve Apostles: Design, Construction, and Function
-      of Late 16th-Century Spanish Galleons” (PhD diss., Texas A&M University, 2017), ii, abstract,
-      https://hdl.handle.net/1969.1/173235."
-    category: secondary
-    url: https://hdl.handle.net/1969.1/173235
+  - id: cargo-capacity-carrack
     noteNumber: 42
+    reference: Van Kessel, “Inventories of the Madre de Deus,” accepted manuscript, 11.
+    category: secondary
+  - id: cargo-capacity-galleon
+    noteNumber: 43
+    reference: Mariners’ Museum and Park, “Galleon,.”
+    category: secondary
+  - id: armament-caravel
+    noteNumber: 44
+    reference: Domingues, “Caravel.”
+    category: secondary
+  - id: armament-carrack
+    noteNumber: 45
+    reference: Mariners’ Museum and Park, “Carrack (Nao),.”
+    category: secondary
+  - id: armament-galleon
+    noteNumber: 46
+    reference: Mariners’ Museum and Park, “Galleon,.”
+    category: secondary
+  - id: trade-suitability-caravel
+    noteNumber: 47
+    reference: Mariners’ Museum and Park, “Caravel,.”
+    category: secondary
+  - id: trade-suitability-carrack
+    noteNumber: 48
+    reference: Mariners’ Museum and Park, “Carrack (Nao),.”
+    category: secondary
+  - id: trade-suitability-galleon
+    reference: Casabán Banaclocha, “Twelve Apostles,” ii, abstract.
+    category: secondary
+    noteNumber: 49
+  - id: maritime-raiding-caravel
+    reference: Hortop, *Travailes*, opening narrative of the 1567 expedition, “After which” and “In our
+      course thither.”
+    category: primary
+    noteNumber: 50
+  - id: maritime-raiding-carrack
+    noteNumber: 51
+    reference: Van Kessel, “Inventories of the Madre de Deus,” accepted manuscript, 11.
+    category: secondary
+  - id: maritime-raiding-galleon
+    reference: Casabán Banaclocha, “Twelve Apostles,” ii, abstract.
+    category: secondary
+    noteNumber: 52
 reviewTasks:
-  - Verify the remaining qualitative comparison claims and precise locators.
-  - Supply evidence for type-wide speed, capacity, or caravel armament before reintroducing
-    specifications.
+  - Verify detailed qualitative claims against source-specific sections in the final audit. Preserve
+    the distinction between historical burden, toneladas and modern cargo weight.
 ---
 
-These vessels demonstrate how ships developed in response to changing demands during the fifteenth and sixteenth centuries. Caravels supported navigation along unfamiliar coastlines, carracks transported goods between trading centres, and galleons carried artillery to meet the threat of maritime violence. Their functions differed, but their construction and uses overlapped. Together, they supported the expansion of trading networks.
+The comparison concerns recurring design choices and documented uses. Vessel names covered changing forms, and performance depended on rigging, loading and conditions. No comparable type-wide speed measurements are established here. Historical burden and *toneladas* figures describe particular vessels or programmes and cannot be treated as equivalent modern cargo weights.

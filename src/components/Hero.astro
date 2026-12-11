@@ -1,17 +1,12 @@
 ---
 import { exhibition } from '../config/exhibition';
 
-interface Props {
-  prototype: boolean;
-}
-
-const { prototype } = Astro.props;
 const { title, summary, image, imagePlaceholder } = exhibition.hero;
 ---
 
 <section class:list={['hero', { 'hero-awaiting-image': !image }]} aria-labelledby="exhibition-title">
   <div class="wrap hero-copy">
-    {prototype && <p class="placeholder-label">{exhibition.series} · Research in progress</p>}
+    <p class="placeholder-label">{exhibition.series}</p>
     <h1 id="exhibition-title">{title}</h1>
     <p class="hero-summary">{summary}</p>
   </div>

@@ -314,3 +314,13 @@ h1, h2 { text-wrap: balance; overflow-wrap: anywhere; }
 @media (min-width: 64rem) and (min-height: 44rem) {
   .chapter-sticky > .chapter-inner > .research-tasks { grid-column: 1 / -1; }
 }
+
+/* Notes remain part of the sentence in prose, tables and visual explanations. */
+sup { font-size: .7em; line-height: 0; vertical-align: super; }
+sup a, .visual-step sup a { display: inline; margin: 0; font: inherit; line-height: 0; }
+sup + sup::before { content: ","; padding-inline: .12em; }
+.site-header button[data-publication-print] { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.site-header button[data-publication-print]:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.site-header button[data-publication-print][hidden] { display: none; }
+
+.site-header button[data-publication-print] { padding-block: .7rem; font-size: .8rem; color: var(--silver); }
