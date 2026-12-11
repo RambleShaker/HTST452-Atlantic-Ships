@@ -20,74 +20,80 @@ visualStory:
   kind: design
   steps:
     - label: Sails
-      description: Caravels could have two to four masts, with lateen sails or a combination of square and
-        lateen sails. Carracks could have three to four masts, with square sails on the foremast and
-        mainmast. Galleons could have three to four masts, with square sails and lateen sails toward
-        the stern. These supplied comparisons require vessel-specific sources.
+      description: Caravel rigging varied, including lateen configurations and combinations of square and
+        lateen sails. Rigging should be understood in relation to particular vessels and uses,
+        rather than a fixed mast count.
+      sourceId: rigging
     - label: Hull
       description: Caravels had smaller, lighter, narrow, shallow hulls suited to maneuvering near
         coastlines. Carracks had broad, rounded, deep hulls for carrying cargo over long distances.
         Galleons had narrow, more streamlined hulls intended to improve speed and combat capability.
-        Add sources for each comparison.
     - label: Cargo capacity
       description: Caravels had limited space for small quantities of goods, supplies, and provisions.
         Carracks offered large holds for valuable goods, bulk merchandise, and provisions for long
-        voyages. Galleons combined substantial cargo space with trade and naval functions. Specific
-        capacities remain under review.
+        voyages. Galleons combined substantial cargo space with trade and naval functions.
     - label: Armament
       description: Caravels generally had lighter armament, although the workbook also mentions examples
         with heavier artillery. Carracks carried artillery to protect valuable cargo, with weapons
         positioned on their decks. Galleons carried heavier armament, often on multiple decks, and
-        were designed to accommodate artillery and withstand naval combat. These claims require
-        specific evidence.
+        were designed to accommodate artillery and withstand naval combat.
 citations:
   - id: image-6
     category: image
     reference: Ship construction diagram supplied with the design section. Vessel, scale, date, and
       source pending. Creator and institution not supplied in the workbook. Original record and
       usage rights require verification.
-  - id: n16
-    noteNumber: 16
-    reference: "J. H. Parry, The Age of Reconnaissance: Discovery, Exploration, and Settlement,
-      1450–1650 (London: Cardinal, 1973), 76."
-    category: secondary
-    url: https://archive.org/details/ageofreconnaissa0000parr_z1j2/page/76/mode/2up
-  - id: n17
-    noteNumber: 17
-    reference: "Job Hortop, The Rare Travailes of an English Man (London: William Wright, 1591). The
-      workbook gives a different title in this footnote; verify the passage and locator."
+  - id: patch-11-1
+    reference: "Job Hortop, The Travailes of an English Man (London: William Wright, 1591), digital
+      transcription, University of Chicago, https://penelope.uchicago.edu/hortop/hortop.html,
+      opening narrative of the 1567 expedition, paragraphs beginning “After which” and “In our
+      course thither.”"
     category: primary
     url: https://penelope.uchicago.edu/hortop/hortop.html
-  - id: n18
     noteNumber: 18
-    reference: "Job Hortop, The Rare Travailes of an English Man (London: William Wright, 1591). The
-      workbook gives a different title in this footnote; verify the passage and locator."
-    category: primary
-    url: https://penelope.uchicago.edu/hortop/hortop.html
-  - id: n19
-    noteNumber: 19
+  - id: patch-6-1
     reference: "Elsje van Kessel, “The Inventories of the Madre de Deus: Tracing Asian Material Culture
-      in Early Modern England,” Journal of the History of Collections 32, no. 2 (2020): 207–23."
+      in Early Modern England,” Journal of the History of Collections 32, no. 2 (2020): 207,
+      abstract, https://doi.org/10.1093/jhc/fhz015. Repository record:
+      https://research-portal.st-andrews.ac.uk/en/publications/the-inventories-of-the-imadre-de-deu\
+      si-tracing-asian-material-cul/. The abstract supports the stated cargo and capture context."
     category: secondary
-    url: https://pure.st-andrews.ac.uk/ws/portalfiles/portal/258936206/Van_Kessel_accepted_manuscript_for_Pure.pdf
-  - id: n20
+    url: https://doi.org/10.1093/jhc/fhz015
+    noteNumber: 19
+  - id: patch-8-1
+    reference: Van Kessel, “Inventories of the Madre de Deus,” accepted manuscript, 9.
+    category: secondary
     noteNumber: 20
-    reference: "J. H. Parry, The Age of Reconnaissance: Discovery, Exploration, and Settlement,
-      1450–1650 (London: Cardinal, 1973), 76–94."
+  - id: patch-9-1
+    reference: "José Luis Casabán Banaclocha, “The Twelve Apostles: Design, Construction, and Function
+      of Late 16th-Century Spanish Galleons” (PhD diss., Texas A&M University, 2017), ii, abstract,
+      https://hdl.handle.net/1969.1/173235."
     category: secondary
-  - id: n21
+    url: https://hdl.handle.net/1969.1/173235
     noteNumber: 21
-    reference: "J. H. Parry, The Age of Reconnaissance: Discovery, Exploration, and Settlement,
-      1450–1650 (London: Cardinal, 1973), 76–94."
+  - id: patch-10-1
+    reference: "José Luis Casabán, “The Twelve Apostles: Reconstruction, Outfitting, and History of Late
+      16th-Century Spanish Galleons,” Institute of Nautical Archaeology,
+      https://nauticalarch.org/twelve-apostles-2/the-twelve-apostles-reconstruction-outfitting-and-\
+      history-of-late-sixteenth-century-spanish-galleons/. Project summary, first paragraph."
     category: secondary
+    url: https://nauticalarch.org/twelve-apostles-2/the-twelve-apostles-reconstruction-outfitting-and-history-of-late-sixteenth-century-spanish-galleons/
+    noteNumber: 22
+  - id: rigging
+    reference: George Robert Schwarz, “The History and Development of Caravels” (master's thesis, Texas
+      A&M University, 2008), repository abstract,
+      https://oaktrust.library.tamu.edu/items/06ee01e4-7779-4795-aa1c-6f93a918d190.
+    category: secondary
+    noteNumber: 23
 reviewTasks:
-  - Add specific sources to all four design labels and identify the diagram before placing feature
-    markers.
-  - Clarify legal differences between piracy and privateering and support claims of design descent
-    from the caravel.
-  - Verify the claim about galleons providing protection within pirate fleets.
+  - Add specific citations for hull, cargo, and armament labels; identify the supplied diagram
+    before placing markers.
+  - Add a scholarly citation for a legal distinction between state-authorized privateering and
+    unauthorized piracy, acknowledging contested classifications.
 ---
 
-The uses of vessels in piracy and privateering overlapped. Ship designs also shared features, which were adapted to different sizes and purposes.<sup><a id="ref-design-and-functionality-n16" href="#source-design-and-functionality--n16" aria-label="Footnote 16">16</a></sup> Captured vessels could be repurposed according to a fleet’s needs. Caravels could serve coastal trade and enter waters inaccessible to larger ships, making them useful to raiders and privateers. Their commercial uses continued alongside these activities.<sup><a id="ref-design-and-functionality-n17" href="#source-design-and-functionality--n17" aria-label="Footnote 17">17</a></sup> “In our course thither we met a Frenchman of Rochell called Captaine Bland, who had taken a Portugall Carvill, whome our vizeadmirall chased and tooke. Sir Frauncis Drake was made Master and Captaine of the Carvill, and so wee kept our way till wee came to Cape de Verde, and there we ancored, tooke our boates, and set soldiers on shore.”<sup><a id="ref-design-and-functionality-n18" href="#source-design-and-functionality--n18" aria-label="Footnote 18">18</a></sup>
+Captured vessels could be repurposed for commercial and raiding activity. Hortop’s retrospective account of Hawkins’s 1567 expedition records the seizure of Portuguese caravels, including a vessel carrying fish. His account also describes the taking of people in West Africa: this expedition belonged to the Atlantic slave trade. <sup><a id="ref-design-and-functionality-patch-11-1" href="#source-design-and-functionality--patch-11-1" aria-label="Footnote 18">18</a></sup>
 
-Carracks were attractive prizes because they carried provisions and valuable trade goods over long distances. Their size made attacks difficult, but a successful capture could bring considerable financial gain.<sup><a id="ref-design-and-functionality-n19" href="#source-design-and-functionality--n19" aria-label="Footnote 19">19</a></sup> Galleons were armed vessels and valuable targets for privateers in the Spanish Atlantic. The workbook also describes their use within larger raiding fleets to provide protection, a claim needing clearer evidence.<sup><a id="ref-design-and-functionality-n20" href="#source-design-and-functionality--n20" aria-label="Footnote 20">20</a></sup> Their growing importance coincided with expanding commerce. Together, these vessels illustrate connections between trade, the slave trade, and privateering.<sup><a id="ref-design-and-functionality-n21" href="#source-design-and-functionality--n21" aria-label="Footnote 21">21</a></sup>
+Carracks concentrated valuable merchandise in large ocean-going vessels, making them lucrative prizes. The capture of the *Madre de Deus* illustrates the connection between commerce, violence, and commercial intelligence. <sup><a id="ref-design-and-functionality-patch-6-1" href="#source-design-and-functionality--patch-6-1" aria-label="Footnote 19">19</a></sup><sup><a id="ref-design-and-functionality-patch-8-1" href="#source-design-and-functionality--patch-8-1" aria-label="Footnote 20">20</a></sup>
+
+Spanish investment in purpose-built galleons connected naval design to coastal defence and protection of overseas fleets. <sup><a id="ref-design-and-functionality-patch-9-1" href="#source-design-and-functionality--patch-9-1" aria-label="Footnote 21">21</a></sup><sup><a id="ref-design-and-functionality-patch-10-1" href="#source-design-and-functionality--patch-10-1" aria-label="Footnote 22">22</a></sup>

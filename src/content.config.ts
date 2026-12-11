@@ -47,7 +47,7 @@ const quote = z.discriminatedUnion('kind', [
 
 const comparison = z.record(
   z.enum(Object.keys(comparisonMetrics) as (keyof typeof comparisonMetrics)[]),
-  z.record(z.enum(Object.keys(ships) as (keyof typeof ships)[]), z.object({ text, sourceId: key, sourceIds: z.array(key).optional(), review: z.boolean().default(false) }).nullable()),
+  z.record(z.enum(Object.keys(ships) as (keyof typeof ships)[]), z.object({ text, sourceId: key.optional(), sourceIds: z.array(key).optional(), review: z.boolean().default(false) }).nullable()),
 );
 
 const point = z.tuple([z.number().min(0).max(100), z.number().min(0).max(100)]);
@@ -113,7 +113,7 @@ const chapter = z.object({
 
   for (const [metric, vessels] of Object.entries(comparison ?? {})) {
     for (const [ship, cell] of Object.entries(vessels)) {
-      if (cell && [cell.sourceId, ...(cell.sourceIds ?? [])].some((id) => !ids.has(id))) {
+      if (cell && [cell.sourceId, ...(cell.sourceIds ?? [])].some((id) => id && !ids.has(id))) {
         ctx.addIssue({ code: 'custom', path: ['comparison', metric, ship, 'sourceId'], message: 'The comparison must reference a citation in this chapter.' });
       }
       if (!cell && status === 'researched') {

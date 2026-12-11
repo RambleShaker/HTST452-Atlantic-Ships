@@ -31,9 +31,9 @@ const vessels = Object.keys(ships) as (keyof typeof ships)[];
             <td headers={`${anchor}-ship-${ship} ${anchor}-metric-${metric}`}>
               {cell ? (
                 <>
-                  {cell.review && <strong class="review-label">Review required. </strong>}
+
                   {cell.text}
-                  {(cell.sourceIds ?? [cell.sourceId]).map((id) => (
+                  {(cell.sourceIds ?? (cell.sourceId ? [cell.sourceId] : [])).map((id) => (
                     <FootnoteLink anchor={anchor} citation={citations.find((citation) => citation.id === id)!} />
                   ))}
                 </>

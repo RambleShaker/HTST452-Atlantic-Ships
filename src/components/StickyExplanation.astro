@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import ArtifactFigure from './ArtifactFigure.astro';
 import AtlanticMap from './AtlanticMap.astro';
+import FootnoteLink from './FootnoteLink.astro';
 import VisualPins from './VisualPins.astro';
 
 type Data = CollectionEntry<'chapters'>['data'];
@@ -9,8 +10,9 @@ interface Props {
   story: NonNullable<Data['visualStory']>;
   figure: NonNullable<Data['figure']>;
   anchor: string;
+  citations: Data['citations'];
 }
-const { story, figure, anchor } = Astro.props;
+const { story, figure, anchor, citations } = Astro.props;
 const isMap = story.kind === 'map';
 const ratio = figure.kind !== 'placeholder' ? figure.width / figure.height : 1.85;
 ---
@@ -39,7 +41,7 @@ const ratio = figure.kind !== 'placeholder' ? figure.width / figure.height : 1.8
         <li id={`${anchor}-step-${index + 1}`} class="visual-step" data-visual-step>
           <h4>{label}</h4>
           <p>{description}</p>
-          {sourceId && <a href={`#source-${anchor}--${sourceId}`}>Source for {label.toLowerCase()}</a>}
+          {sourceId && <FootnoteLink anchor={anchor} citation={citations.find(c => c.id === sourceId)!} />}
         </li>
       ))}
     </ol>

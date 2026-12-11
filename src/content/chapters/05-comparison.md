@@ -7,25 +7,19 @@ status: draft
 comparison:
   speed:
     caravel:
-      text: The workbook gives approximately 6 knots and describes caravels as quick and responsive in
-        unfamiliar coastal waters. Verify the figure and sailing conditions.
-      sourceId: n36
-      sourceIds:
-        - n36
+      text: Caravel performance depended on rigging, loading, and sailing conditions; the sources do not
+        establish a comparable type-wide speed.
+      sourceIds: []
       review: true
     carrack:
-      text: The workbook gives approximately 8 knots but also describes carracks as slower and less
-        responsive when heavily loaded. These statements require reconciliation.
-      sourceId: n37
-      sourceIds:
-        - n37
+      text: Carrack performance depended on rigging, loading, and sailing conditions; the sources do not
+        establish a comparable type-wide speed.
+      sourceIds: []
       review: true
     galleon:
-      text: The workbook gives 3–4 knots, also cites 3–6 knots, and claims improved speed over carracks.
-        These figures conflict with the carrack comparison and require verification.
-      sourceId: n38
-      sourceIds:
-        - n38
+      text: Galleon performance depended on rigging, loading, and sailing conditions; the sources do not
+        establish a comparable type-wide speed.
+      sourceIds: []
       review: true
   maneuverability:
     caravel:
@@ -43,46 +37,36 @@ comparison:
         - n40
       review: false
     galleon:
-      text: Galleons were difficult to maneuver, but their longer, more streamlined design and lower
-        forecastles reduced wind resistance compared with carracks.
-      sourceId: n41
+      text: Galleon designs combined sailing and military requirements; the Twelve Apostles programme
+        provides a specific example.
+      sourceId: galleon-design
       sourceIds:
-        - n41
+        - galleon-design
       review: false
   cargo-capacity:
     caravel:
-      text: The workbook gives 20–60 tons and describes caravels as having the smallest cargo capacity of
-        the three vessels. Limited space for merchandise and provisions restricted time at sea
-        between port calls. Reconcile this figure with the 150–180-ton statement in the trade
-        section.
-      sourceId: n42
-      sourceIds:
-        - n42
+      text: Cargo capacity varied with vessel, period, and measurement. The Berrio’s reported burden and
+        the Twelve Apostles size categories are specific examples, not equivalent cargo-weight
+        measurements.
+      sourceIds: []
       review: true
     carrack:
-      text: The workbook gives 400–600 tons and describes carracks as the largest cargo carriers of the
-        three. Large Portuguese carracks were important to trade with India. Reconcile this range
-        with the 1,300-ton maximum in the trade section.
-      sourceId: n43
-      sourceIds:
-        - n43
+      text: Cargo capacity varied with vessel, period, and measurement. The Berrio’s reported burden and
+        the Twelve Apostles size categories are specific examples, not equivalent cargo-weight
+        measurements.
+      sourceIds: []
       review: true
     galleon:
-      text: The workbook gives approximately 350 tons. It describes galleons as balancing cargo space,
-        artillery, speed, and structural strength for oceanic travel and the escort of commercial
-        fleets. Verify what the tonnage figure measures.
-      sourceId: n44
-      sourceIds:
-        - n44
+      text: Cargo capacity varied with vessel, period, and measurement. The Berrio’s reported burden and
+        the Twelve Apostles size categories are specific examples, not equivalent cargo-weight
+        measurements.
+      sourceIds: []
       review: true
   armament:
     caravel:
-      text: Caravels were lightly armed because their small size limited the weight of artillery they
-        could carry. The workbook associates this lighter load with maneuverability in coastal
-        waters. The supporting footnote is empty.
-      sourceId: n45
-      sourceIds:
-        - n45
+      text: Armament varied with vessel and purpose. The supplied research does not establish a universal
+        caravel armament specification.
+      sourceIds: []
       review: true
     carrack:
       text: Valuable cargo made armament important to carracks. Artillery positioned on their decks and
@@ -128,112 +112,119 @@ comparison:
         - n52
       review: false
   maritime-raiding:
-    caravel: null
-    carrack: null
-    galleon: null
+    caravel:
+      text: Commercial caravels could be seized and repurposed during Atlantic raiding expeditions.
+      sourceId: patch-11-1
+      sourceIds:
+        - patch-11-1
+      review: false
+    carrack:
+      text: Valuable long-distance cargoes made merchant carracks lucrative prizes for privateers.
+      sourceId: patch-6-1
+      sourceIds:
+        - patch-6-1
+      review: false
+    galleon:
+      text: Specialized armed galleons were commissioned to defend coasts and escort oceanic fleets.
+      sourceId: patch-9-1
+      sourceIds:
+        - patch-9-1
+        - patch-10-1
+      review: false
 citations:
-  - id: n36
-    noteNumber: 36
-    reference: Jean Vaucher, “Ships of Discovery,” History of Ships, April 2019. Verify the date against
-      the incomplete bibliography entry.
-    category: secondary
-    url: https://www.iro.umontreal.ca/~vaucher/History/Ships/Ships_Discovery/index.html
-  - id: n37
-    noteNumber: 37
-    reference: Jean Vaucher, “Ships of Discovery,” History of Ships, April 2019. Verify the date against
-      the incomplete bibliography entry.
-    category: secondary
-    url: https://www.iro.umontreal.ca/~vaucher/History/Ships/Ships_Discovery/index.html
-  - id: n38
-    noteNumber: 38
-    reference: Jean Vaucher, “Ships of Discovery,” History of Ships, April 2019. Verify the date against
-      the incomplete bibliography entry.
-    category: secondary
-    url: https://www.iro.umontreal.ca/~vaucher/History/Ships/Ships_Discovery/index.html
   - id: n39
-    noteNumber: 39
+    noteNumber: 40
     reference: Francisco Contente Domingues, “Caravel,” Encyclopedia of Portuguese Expansion, 2009.
     category: secondary
     url: https://eve.fcsh.unl.pt/en/themes-and-facts/caravel
   - id: n40
-    noteNumber: 40
+    noteNumber: 41
     reference: Mark Cartwright, “Carrack,” World History Encyclopedia, June 22, 2021.
     category: secondary
     url: https://www.worldhistory.org/Carrack/
-  - id: n41
-    noteNumber: 41
-    reference: "O. H. K. Spate, The Spanish Lake: The Pacific since Magellan, vol. 1 (Canberra:
-      Australian National University E Press, 2004)."
-    category: secondary
-    url: https://press-files.anu.edu.au/downloads/press/p66561/html/ch01s05.html
-  - id: n42
-    noteNumber: 42
-    reference: Francisco Contente Domingues, “Caravel,” Encyclopedia of Portuguese Expansion, 2009.
-    category: secondary
-    url: https://eve.fcsh.unl.pt/en/themes-and-facts/caravel
-  - id: n43
-    noteNumber: 43
-    reference: "Claudia Rei, “Turning Points in Leadership: Ship Size in the Portuguese and Dutch
-      Merchant Empires,” Social Science History 48, no. 2 (2024): 285–308."
-    category: secondary
-    url: https://www.cambridge.org/core/journals/social-science-history/article/turning-points-in-leadership-ship-size-in-the-portuguese-and-dutch-merchant-empires/05AA8EAB13D75D6DE5BCBDD02B8739A2
-  - id: n44
-    noteNumber: 44
-    reference: "Claudia Rei, “Turning Points in Leadership: Ship Size in the Portuguese and Dutch
-      Merchant Empires,” Social Science History 48, no. 2 (2024): 285–308."
-    category: secondary
-    url: https://www.cambridge.org/core/journals/social-science-history/article/turning-points-in-leadership-ship-size-in-the-portuguese-and-dutch-merchant-empires/05AA8EAB13D75D6DE5BCBDD02B8739A2
-  - id: n45
-    noteNumber: 45
-    reference: Research task. Word footnote 45 is empty; supply the source for the caravel armament finding.
-    category: secondary
   - id: n46
-    noteNumber: 46
+    noteNumber: 43
     reference: "Richard Hakluyt, The Principal Navigations, Voyages, Traffiques and Discoveries of the
       English Nation (London: George Bishop, Ralph Newberie, and Robert Barker, 1599). Precise
       volume and page pending."
     category: primary
   - id: n47
-    noteNumber: 47
+    noteNumber: 44
     reference: "Richard Hakluyt, The Principal Navigations, Voyages, Traffiques and Discoveries of the
       English Nation (London: George Bishop, Ralph Newberie, and Robert Barker, 1599). Precise
       volume and page pending."
     category: primary
   - id: n48
-    noteNumber: 48
+    noteNumber: 45
     reference: "José L. Casaban Banaclocha, “The Twelve Apostles: Design, Construction, and Function of
       the Late 16th Century Spanish Galleons” (PhD diss., Texas A&M University, 2017), 4–7."
     category: secondary
   - id: n49
-    noteNumber: 49
+    noteNumber: 46
     reference: George Robert Schwarz, “The History and Development of Caravels” (master’s thesis, Texas
       A&M University, 2008).
     category: secondary
   - id: n50
-    noteNumber: 50
+    noteNumber: 47
     reference: "Claudia Rei, “Turning Points in Leadership: Ship Size in the Portuguese and Dutch
       Merchant Empires,” Social Science History 48, no. 2 (2024): 285–308."
     category: secondary
     url: https://www.cambridge.org/core/journals/social-science-history/article/turning-points-in-leadership-ship-size-in-the-portuguese-and-dutch-merchant-empires/05AA8EAB13D75D6DE5BCBDD02B8739A2
   - id: n51
-    noteNumber: 51
+    noteNumber: 48
     reference: "John Law, “On the Methods of Long-Distance Control: Vessels, Navigation and the
       Portuguese Route to India,” in Power, Action and Belief: A New Sociology of Knowledge?, ed.
       John Law (London: Routledge & Kegan Paul, 1986), 237–39."
     category: secondary
     url: https://www.lancaster.ac.uk/fass/resources/sociology-online-papers/papers/law-methods-of-long-distance-control.pdf
   - id: n52
-    noteNumber: 52
+    noteNumber: 49
     reference: "José L. Casaban Banaclocha, “The Twelve Apostles: Design, Construction, and Function of
       the Late 16th Century Spanish Galleons” (PhD diss., Texas A&M University, 2017)."
     category: secondary
+  - id: patch-11-1
+    reference: "Job Hortop, The Travailes of an English Man (London: William Wright, 1591), digital
+      transcription, University of Chicago, https://penelope.uchicago.edu/hortop/hortop.html,
+      opening narrative of the 1567 expedition, paragraphs beginning “After which” and “In our
+      course thither.”"
+    category: primary
+    url: https://penelope.uchicago.edu/hortop/hortop.html
+    noteNumber: 50
+  - id: patch-6-1
+    reference: "Elsje van Kessel, “The Inventories of the Madre de Deus: Tracing Asian Material Culture
+      in Early Modern England,” Journal of the History of Collections 32, no. 2 (2020): 207,
+      abstract, https://doi.org/10.1093/jhc/fhz015. Repository record:
+      https://research-portal.st-andrews.ac.uk/en/publications/the-inventories-of-the-imadre-de-deu\
+      si-tracing-asian-material-cul/. The abstract supports the stated cargo and capture context."
+    category: secondary
+    url: https://doi.org/10.1093/jhc/fhz015
+    noteNumber: 51
+  - id: patch-9-1
+    reference: "José Luis Casabán Banaclocha, “The Twelve Apostles: Design, Construction, and Function
+      of Late 16th-Century Spanish Galleons” (PhD diss., Texas A&M University, 2017), ii, abstract,
+      https://hdl.handle.net/1969.1/173235."
+    category: secondary
+    url: https://hdl.handle.net/1969.1/173235
+    noteNumber: 52
+  - id: patch-10-1
+    reference: "José Luis Casabán, “The Twelve Apostles: Reconstruction, Outfitting, and History of Late
+      16th-Century Spanish Galleons,” Institute of Nautical Archaeology,
+      https://nauticalarch.org/twelve-apostles-2/the-twelve-apostles-reconstruction-outfitting-and-\
+      history-of-late-sixteenth-century-spanish-galleons/. Project summary, first paragraph."
+    category: secondary
+    url: https://nauticalarch.org/twelve-apostles-2/the-twelve-apostles-reconstruction-outfitting-and-history-of-late-sixteenth-century-spanish-galleons/
+    noteNumber: 53
+  - id: galleon-design
+    reference: "José Luis Casabán Banaclocha, “The Twelve Apostles: Design, Construction, and Function
+      of Late 16th-Century Spanish Galleons” (PhD diss., Texas A&M University, 2017), ii, abstract,
+      https://hdl.handle.net/1969.1/173235."
+    category: secondary
+    url: https://hdl.handle.net/1969.1/173235
+    noteNumber: 42
 reviewTasks:
-  - Resolve all speed figures before publication. The draft gives caravel 6 knots, carrack 8 knots
-    while calling it slower, and galleon 3–4 knots while also giving 3–6 and claiming an
-    improvement.
-  - Verify what each tonnage figure measures and identify period, variant, and conditions.
-  - Supply the missing source in Word note 45.
-  - Complete all three maritime-raiding comparison cells.
+  - Verify the remaining qualitative comparison claims and precise locators.
+  - Supply evidence for type-wide speed, capacity, or caravel armament before reintroducing
+    specifications.
 ---
 
 These vessels demonstrate how ships developed in response to changing demands during the fifteenth and sixteenth centuries. Caravels supported navigation along unfamiliar coastlines, carracks transported goods between trading centres, and galleons carried artillery to meet the threat of maritime violence. Their functions differed, but their construction and uses overlapped. Together, they supported the expansion of trading networks.

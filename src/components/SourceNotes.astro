@@ -43,12 +43,7 @@ const sourceGroups = groups.filter(({ key }) => key === 'image' || bibliographyR
     )}
     <h2 id="sources-title">{bibliography?.data.title ?? 'Bibliography'}</h2>
     {BibliographyContent && <div class="bibliography-note"><BibliographyContent /></div>}
-    {bibliography && bibliography.data.reviewTasks.length > 0 && (
-      <aside class="research-tasks" aria-label="Research tasks for Bibliography">
-        <h4>Research tasks</h4>
-        <ul>{bibliography.data.reviewTasks.map((task) => <li>{task}</li>)}</ul>
-      </aside>
-    )}
+
     {sourceGroups.map(({ key, title, pending }) => {
       const sources = bibliographyReferences.filter(({ category }) => category === key);
       const cover = key === 'image' && image && image.kind !== 'illustrative' ? image : undefined;

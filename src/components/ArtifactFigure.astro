@@ -19,8 +19,8 @@ const { figure, anchor } = Astro.props;
     <slot />
   </div>
   <figcaption>
-    {figure.kind === 'placeholder' && <strong>Image placeholder. </strong>}
-    {figure.caption}
+
+    {figure.kind !== 'placeholder' || figure.caption.startsWith('Schematic') ? figure.caption : ''}
     {figure.kind !== 'placeholder' && (
       <span class="figure-credit">
         {figure.credit} · {figure.rights} · <a href={`#source-${anchor}--${figure.sourceId}`}>Source note</a>

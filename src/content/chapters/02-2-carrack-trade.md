@@ -22,42 +22,28 @@ citations:
     reference: Ship scene supplied with the carrack trade section. Identification and date pending.
       Creator and institution not supplied in the workbook. Original record and usage rights require
       verification.
-  - id: n8
-    noteNumber: 8
-    reference: “Carrack,” The Way of the Pirates.
-    category: secondary
-    url: https://www.thewayofthepirates.com/pirate-ships-types/carrack/
-  - id: n9
-    noteNumber: 9
-    reference: The Mariners’ Museum and Park, “Carrack (Nao),” Ages of Exploration.
-    category: secondary
-    url: https://exploration.marinersmuseum.org/watercraft/carrack-nao/
-  - id: n10
-    noteNumber: 10
-    reference: The Mariners’ Museum and Park, “Carrack (Nao),” Ages of Exploration.
-    category: secondary
-    url: https://exploration.marinersmuseum.org/watercraft/carrack-nao/
   - id: n11
-    noteNumber: 11
+    noteNumber: 14
     reference: The Mariners’ Museum and Park, “Carrack (Nao),” Ages of Exploration.
     category: secondary
     url: https://exploration.marinersmuseum.org/watercraft/carrack-nao/
-  - id: n12
-    noteNumber: 12
-    reference: "Richard Hakluyt, quoted in William Richard Drake, “Notes upon the Capture of ‘The Great
-      Carrack,’ in 1592,” Archaeologia, 209. The workbook gives 2012 here and 33, no. 2 (1850):
-      209–40 in its bibliography. Verify publication details."
+  - id: patch-6-1
+    reference: "Elsje van Kessel, “The Inventories of the Madre de Deus: Tracing Asian Material Culture
+      in Early Modern England,” Journal of the History of Collections 32, no. 2 (2020): 207,
+      abstract, https://doi.org/10.1093/jhc/fhz015. Repository record:
+      https://research-portal.st-andrews.ac.uk/en/publications/the-inventories-of-the-imadre-de-deu\
+      si-tracing-asian-material-cul/. The abstract supports the stated cargo and capture context."
     category: secondary
-    url: https://www.cambridge.org/core/journals/archaeologia/article/abs/xviinotes-upon-the-capture-of-the-great-carrack-in-1592-by-william-richard-drake-esq-fsa/8095284D7F09D060531915EB47BF2F1E
+    url: https://doi.org/10.1093/jhc/fhz015
+    noteNumber: 13
+  - id: patch-8-1
+    reference: Van Kessel, “Inventories of the Madre de Deus,” accepted manuscript, 9.
+    category: secondary
+    noteNumber: 15
 reviewTasks:
-  - Verify the claim that carracks were the first ships with hull-mounted artillery.
-  - Reconcile the 1,300-ton maximum with the comparison’s 400–600-ton figure.
-  - Resolve 2012 in Word note 12 against 1850 in the bibliography; establish whether one is a
-    digitization date.
+  - Confirm the remaining carvel-planking claim against the museum source.
 ---
 
-The carrack began as a merchant ship and was adapted during the sixteenth century to defend against piracy.<sup><a id="ref-carrack-trade-n8" href="#source-carrack-trade--n8" aria-label="Footnote 8">8</a></sup> Among the largest vessels of the period, the largest examples reportedly carried upwards of 1,300 tons. The workbook describes carracks as the first ships to incorporate artillery into their hulls, a claim requiring verification. They could have one to three decks depending on size.<sup><a id="ref-carrack-trade-n9" href="#source-carrack-trade--n9" aria-label="Footnote 9">9</a></sup> Carracks were redesigned according to crew size and voyage length and were useful for long-distance oceanic trade.<sup><a id="ref-carrack-trade-n10" href="#source-carrack-trade--n10" aria-label="Footnote 10">10</a></sup> The workbook links their design to several earlier ship forms, including the caravel, and describes edge-to-edge planking. “They were built using the carvel method. This is a design where the ship’s planks are placed edge-to-edge flushed beside each other”<sup><a id="ref-carrack-trade-n11" href="#source-carrack-trade--n11" aria-label="Footnote 11">11</a></sup>
+Carracks served long-distance commerce and could be armed to defend valuable cargoes. <sup><a id="ref-carrack-trade-patch-6-1" href="#source-carrack-trade--patch-6-1" aria-label="Footnote 13">13</a></sup>
 
-> “who by putting this purchase into our hands hath manifestly discouered those secret trades and Indian riches which hitherto lay strangely hidden and cunningly concealed from vs; whereof there was among some few of vs some small and vnperfect glimse onely, which now is turned into the broad light of full and perfect knowledge”
-
-<sup><a id="ref-carrack-trade-n12" href="#source-carrack-trade--n12" aria-label="Footnote 12">12</a></sup>
+Their construction used edge-to-edge planking.<sup><a id="ref-carrack-trade-n11" href="#source-carrack-trade--n11" aria-label="Footnote 14">14</a></sup> The surviving account of the *Madre de Deus* below shows both the rewards of privateering and the limits of cargo documentation. <sup><a id="ref-carrack-trade-patch-8-1" href="#source-carrack-trade--patch-8-1" aria-label="Footnote 15">15</a></sup>
