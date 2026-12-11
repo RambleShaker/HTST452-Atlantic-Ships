@@ -22,6 +22,7 @@ const figure = z.discriminatedUnion('kind', [
   z.object({
     kind: z.enum(['historical', 'supplied']),
     image: z.string().regex(/^\/images\/[a-zA-Z0-9][a-zA-Z0-9._/-]*\.(avif|webp|jpe?g|png)$/),
+    srcSet: text.optional(),
     alt: text,
     width: z.number().int().positive(),
     height: z.number().int().positive(),

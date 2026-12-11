@@ -7,8 +7,19 @@ status: draft
 parent: ships-and-atlantic-trade
 presentation: ship-intro
 figure:
-  kind: placeholder
-  caption: Caravel image pending. A verified historical image and its attribution are required.
+  kind: historical
+  image: /images/collection/caravel-2400.webp
+  srcSet: /images/collection/caravel-960.webp 960w, /images/collection/caravel-2400.webp 2400w
+  width: 2400
+  height: 1846
+  alt: A large sailing vessel with billowing sails accompanies a line of smaller oared galleys in a
+    sixteenth-century engraving.
+  caption: Fleet of Galleys Escorted by a Caravel, 1561–65. A period depiction of a caravel; not a
+    portrait of Berrio or a record of an Atlantic voyage.
+  credit: Frans Huys, after Pieter Bruegel the Elder; published by Hieronymus Cock. The Metropolitan
+    Museum of Art, New York. Harris Brisbane Dick Fund, 1928. 28.4(10).
+  rights: Public domain / CC0, The Met Open Access.
+  sourceId: collection-caravel
 citations:
   - id: n3
     noteNumber: 9
@@ -31,10 +42,18 @@ citations:
       Humanities Center. Letter date, edition, and page require verification.
     category: primary
     url: https://nationalhumanitiescenter.org/pds/amerbegin/contact/text1/gcreal.pdf
+  - id: collection-caravel
+    category: image
+    reference: "Frans Huys, after Pieter Bruegel the Elder; published by Hieronymus Cock. Fleet of
+      Galleys Escorted by a Caravel, from The Sailing Vessels. 1561–65. The Metropolitan Museum of
+      Art, New York. Harris Brisbane Dick Fund, 1928, 28.4(10). Public domain / CC0, The Met Open
+      Access. Rights record:
+      https://commons.wikimedia.org/wiki/File:Fleet_of_Galleys_Escorted_by_a_Caravel_from_The_Saili\
+      ng_Vessels_MET_MM15834.jpg"
+    url: https://www.metmuseum.org/art/collection/search/338708
 reviewTasks:
   - Verify Pasqualigo’s quotation, letter date, context, edition, and page; address its language of
     enslavement.
-  - Supply a sourced caravel illustration and confirm rights.
 ---
 
 Caravels were small vessels that originated in Portugal. Initially designed for fishing, they were adapted for exploration and trade.<sup><a id="ref-caravel-trade-n3" href="#source-caravel-trade--n3" aria-label="Footnote 9">9</a></sup> They were durable despite being smaller than carracks and galleons. Their rounded hulls and edge-to-edge planking contributed to their design.<sup><a id="ref-caravel-trade-n4" href="#source-caravel-trade--n4" aria-label="Footnote 10">10</a></sup> Sail arrangements changed according to the waters in which they operated. Their size made them useful for navigation and the exploration of new trade routes.<sup><a id="ref-caravel-trade-n5" href="#source-caravel-trade--n5" aria-label="Footnote 11">11</a></sup> In maritime trade and piracy, the caravel could carry “high value, low volume cargo” and support larger vessels.

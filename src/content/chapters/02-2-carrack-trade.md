@@ -7,21 +7,20 @@ status: draft
 parent: ships-and-atlantic-trade
 presentation: ship-intro
 figure:
-  kind: supplied
-  image: /images/grace/image4.jpeg
-  alt: Ship scene supplied with the carrack trade section. Identification and date pending.
-  width: 619
-  height: 323
-  caption: Ship scene supplied with the carrack trade section. Identification and date pending.
-  credit: Creator and institution not supplied in the workbook.
-  rights: Usage rights pending verification.
-  sourceId: image-4
+  kind: historical
+  image: /images/collection/carrack-2400.webp
+  srcSet: /images/collection/carrack-960.webp 960w, /images/collection/carrack-2400.webp 2400w
+  width: 2400
+  height: 1245
+  alt: Portuguese carracks with broad pale sails approach a rocky harbour, with a large merchant ship
+    in the foreground.
+  caption: Portuguese Carracks off a Rocky Coast, c. 1540. The artist and the proposed identification
+    of the principal ship remain uncertain.
+  credit: Anonymous, circle of Joachim Patinir. National Maritime Museum, Greenwich, London, Caird
+    Collection. BHC0705.
+  rights: Public domain; faithful reproduction via Wikimedia Commons (Public Domain Mark).
+  sourceId: collection-carrack
 citations:
-  - id: image-4
-    category: image
-    reference: Ship scene supplied with the carrack trade section. Identification and date pending.
-      Creator and institution not supplied in the workbook. Original record and usage rights require
-      verification.
   - id: n11
     noteNumber: 14
     reference: The Mariners’ Museum and Park, “Carrack (Nao),” Ages of Exploration.
@@ -40,6 +39,13 @@ citations:
     reference: Van Kessel, “Inventories of the Madre de Deus,” accepted manuscript, 9.
     category: secondary
     noteNumber: 15
+  - id: collection-carrack
+    category: image
+    reference: "Anonymous, circle of Joachim Patinir. Portuguese Carracks off a Rocky Coast. circa 1540.
+      National Maritime Museum, Greenwich, London, Caird Collection, BHC0705. Public domain;
+      faithful reproduction via Wikimedia Commons (Public Domain Mark). Rights record:
+      https://commons.wikimedia.org/wiki/File:Portuguese_Carracks_off_a_Rocky_Coast.jpg"
+    url: https://www.rmg.co.uk/collections/objects/rmgc-object-12197
 reviewTasks:
   - Confirm the remaining carvel-planking claim against the museum source.
 ---

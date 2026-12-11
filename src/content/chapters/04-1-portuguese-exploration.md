@@ -7,23 +7,20 @@ status: draft
 parent: historical-significance
 layout: sticky
 figure:
-  kind: supplied
-  image: /images/grace/image7.png
-  alt: Modern voyage map supplied with the Portuguese exploration case. Route, dates, and original
-    source require verification.
-  width: 450
-  height: 377
-  caption: Modern voyage map supplied with the Portuguese exploration case. Route, dates, and original
-    source require verification.
-  credit: Creator and institution not supplied in the workbook.
-  rights: Usage rights pending verification.
-  sourceId: image-7
+  kind: historical
+  image: /images/collection/roteiro-500.webp
+  srcSet: /images/collection/roteiro-500.webp 500w
+  width: 500
+  height: 171
+  alt: Facsimile of handwritten Portuguese text naming Vasco da Gama, Paulo da Gama, and Nicolau Coelho.
+  caption: Opening paragraph of the Roteiro manuscript, reproduced in Ravenstein’s 1898 edition, p.
+    xxii. This is a later facsimile of a manuscript copy, not an autograph journal.
+  credit: Anonymous manuscript copyist; reproduced in E. G. Ravenstein’s edition. Hakluyt Society
+    edition; digital reproduction, Project Gutenberg. A Journal of the First Voyage of Vasco da
+    Gama, p. xxii.
+  rights: Public-domain historical facsimile, published 1898; Project Gutenberg digital edition.
+  sourceId: collection-roteiro
 citations:
-  - id: image-7
-    category: image
-    reference: Modern voyage map supplied with the Portuguese exploration case. Route, dates, and
-      original source require verification. Creator and institution not supplied in the workbook.
-      Original record and usage rights require verification.
   - id: patch-4-1
     reference: "E. G. Ravenstein, ed. and trans., A Journal of the First Voyage of Vasco da Gama,
       1497–1499 (London: Hakluyt Society, 1898), 157–58,
@@ -45,8 +42,16 @@ citations:
       translation."
     category: primary
     noteNumber: 33
-reviewTasks:
-  - Verify the supplied map’s route, provenance, and rights.
+  - id: collection-roteiro
+    category: image
+    reference: "Anonymous manuscript copyist; reproduced in E. G. Ravenstein’s edition. Facsimile of the
+      first paragraph of the manuscript of the Roteiro. 1898 facsimile of an early-sixteenth-century
+      manuscript copy. Hakluyt Society edition; digital reproduction, Project Gutenberg, A Journal
+      of the First Voyage of Vasco da Gama, p. xxii. Public-domain historical facsimile, published
+      1898; Project Gutenberg digital edition. Rights record:
+      https://www.gutenberg.org/ebooks/46440"
+    url: https://www.gutenberg.org/files/46440/46440-h/46440-h.htm
+reviewTasks: []
 ---
 
 ### The Berrio and Portuguese oceanic exploration, 1497–1499

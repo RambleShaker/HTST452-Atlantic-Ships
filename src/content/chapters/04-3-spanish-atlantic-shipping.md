@@ -7,16 +7,6 @@ status: draft
 parent: historical-significance
 layout: sticky
 citations:
-  - id: image-9
-    category: image
-    reference: Ship illustration supplied with the Spanish Atlantic case. Creator, date, vessel
-      identification, and source pending. Creator and institution not supplied in the workbook.
-      Original record and usage rights require verification.
-  - id: image-10
-    category: image
-    reference: Naval battle painting supplied with the Spanish Atlantic case. Event, creator, date, and
-      source pending. Creator and institution not supplied in the workbook. Original record and
-      usage rights require verification.
   - id: patch-9-1
     reference: "José Luis Casabán Banaclocha, “The Twelve Apostles: Design, Construction, and Function
       of Late 16th-Century Spanish Galleons” (PhD diss., Texas A&M University, 2017), ii, abstract,
@@ -42,30 +32,6 @@ citations:
 reviewTasks:
   - Confirm whether the assignment requires a single voyage or direct primary-source excerpt; this
     case is a construction programme supported by modern scholarship.
-  - Identify the two supplied illustrations and establish rights.
-gallery:
-  - kind: supplied
-    image: /images/grace/image9.jpeg
-    alt: Ship illustration supplied with the Spanish Atlantic case. Creator, date, vessel
-      identification, and source pending.
-    width: 518
-    height: 386
-    caption: Ship illustration supplied with the Spanish Atlantic case. Creator, date, vessel
-      identification, and source pending.
-    credit: Creator and institution not supplied in the workbook.
-    rights: Usage rights pending verification.
-    sourceId: image-9
-  - kind: supplied
-    image: /images/grace/image10.jpeg
-    alt: Naval battle painting supplied with the Spanish Atlantic case. Event, creator, date, and source
-      pending.
-    width: 500
-    height: 297
-    caption: Naval battle painting supplied with the Spanish Atlantic case. Event, creator, date, and
-      source pending.
-    credit: Creator and institution not supplied in the workbook.
-    rights: Usage rights pending verification.
-    sourceId: image-10
 ---
 
 ### The Twelve Apostles: Spanish galleons and fleet protection

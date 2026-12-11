@@ -171,3 +171,16 @@
     linear-gradient(56deg, transparent 44%, #b2cbd81a 44.1%, transparent 69%),
     radial-gradient(ellipse at 32% 12%, #516a7a, #1c2b38 38%, #10171b 74%);
 }
+
+/* Keep the complete period ship visible; the title occupies the shaded water below it. */
+.ship-intro-art .artifact-media { height: 72svh; }
+.ship-intro-art .artifact-media > img { width: 100%; height: 100%; object-fit: contain; object-position: center top; }
+.ship-intro-copy { padding-block: 64svh 12rem; }
+.ship-intro .ship-intro-art figcaption { max-width: 82ch; font-size: .75rem; line-height: 1.5; }
+@media (max-width: 47.99rem) {
+  .ship-intro-art .artifact-media { height: 57svh; padding-block-start: 1.5rem; }
+  .ship-intro-copy { padding-block: 50svh 16rem; }
+  .ship-intro .ship-intro-art figcaption { font-size: .72rem; }
+}
+/* Documentary facsimile stays at its native size rather than becoming a blurry full-width banner. */
+#chapter-portuguese-exploration > .chapter-inner > .artifact { max-width: 31.25rem; }

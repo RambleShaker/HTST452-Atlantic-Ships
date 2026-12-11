@@ -1,5 +1,6 @@
 export type HeroImage = {
   src: string;
+  srcSet?: string;
   width: number;
   height: number;
   caption: string;
@@ -34,16 +35,18 @@ export const exhibition: Exhibition = {
   hero: {
     title,
     image: {
-      kind: 'supplied',
-      src: '/images/grace/image1.png',
-      width: 500,
-      height: 432,
-      alt: 'Painting of a sailing ship at sea with a red flag.',
-      caption: 'Cover image supplied in Grace’s workbook. Full title, date, institution, and rights pending.',
-      credit: 'Cornelis Verbeeck, attribution supplied in the workbook.',
-      rights: 'Usage rights pending verification.',
-      sourceUrl: 'https://www.worldhistory.org/Spanish_Galleon/',
-    },
+      "kind": "historical",
+      "src": "/images/collection/armada-2400.webp",
+      "srcSet": "/images/collection/armada-960.webp 960w, /images/collection/armada-2400.webp 2400w",
+      "width": 2400,
+      "height": 1878,
+      "alt": "English and Spanish sailing ships crowd a painted sea battle, with three large vessels in the foreground.",
+      "caption": "English Ships and the Spanish Armada, August 1588, late sixteenth century. An emblematic English view of the campaign, rather than a literal record of every ship.",
+      "credit": "Anonymous, English School. National Maritime Museum, Greenwich, London. Caird Fund. BHC0262",
+      "rights": "Public domain; faithful reproduction via Wikimedia Commons (Public Domain Mark).",
+      "locator": "Rights record: https://commons.wikimedia.org/wiki/File:English_Ships_and_the_Spanish_Armada,_August_1588_RMG_BHC0262.jpg",
+      "sourceUrl": "https://www.rmg.co.uk/collections/objects/rmgc-object-11754"
+},
     summary: 'How did technological advancements in shipbuilding and navigation shape Atlantic trade networks during the sixteenth century?',
   },
   navigation: [

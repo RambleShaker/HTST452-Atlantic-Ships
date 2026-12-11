@@ -5,12 +5,6 @@ title: Ships and Atlantic Trade
 summary: The caravel, carrack, and galleon each get a separate account of their commercial role.
 status: draft
 citations:
-  - id: image-3
-    category: image
-    reference: Map of the Portuguese Commercial Empire, c. 1580. Modern map supplied in the workbook.
-      Simeon Netchev; World History Encyclopedia. Date supplied as May 10, 2026; verify. Original
-      record and usage rights require verification.
-    url: https://www.worldhistory.org/image/14123/map-of-the-portuguese-commercial-empire-c-1580/
   - id: n1
     noteNumber: 7
     reference: "Robert Gardiner and Richard W. Unger, eds., Cogs, Caravels and Galleons: The Sailing
@@ -27,16 +21,6 @@ citations:
 reviewTasks:
   - Source the route-and-cargo framing. Verify the Hortop quotation against the supplied edition and
     add its locator.
-figure:
-  kind: supplied
-  image: /images/grace/image3.png
-  alt: Map of the Portuguese Commercial Empire, c. 1580. Modern map supplied in the workbook.
-  width: 4961
-  height: 2787
-  caption: Map of the Portuguese Commercial Empire, c. 1580. Modern map supplied in the workbook.
-  credit: Simeon Netchev; World History Encyclopedia. Date supplied as May 10, 2026; verify.
-  rights: Usage rights pending verification.
-  sourceId: image-3
 ---
 
 The commercial links between these ships include cargo capacity and specialization, trade routes, commercial risk, warfare, and operating costs. Each vessel offered advantages related to its size and maneuverability. Of the three, the galleon was particularly suited to defence, the caravel to exploration and unfamiliar coastal navigation, and the large carrack to carrying merchandise over long ocean routes. Carracks could also carry provisions for their crews. All three vessel types were involved in piracy, and their uses in exploration and commerce overlapped.<sup><a id="ref-ships-and-atlantic-trade-n1" href="#source-ships-and-atlantic-trade--n1" aria-label="Footnote 7">7</a></sup>

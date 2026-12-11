@@ -22,11 +22,6 @@ visualStory:
         latitude beyond sight of land. They did not provide accurate longitude.
       sourceId: latitude-context
 citations:
-  - id: image-2
-    category: image
-    reference: Detail identified in the workbook as a Portuguese carrack in The Fall of Icarus, c. 1558.
-      Attribution and vessel identification require review. Pieter Bruegel, attribution supplied in
-      the workbook; institution not supplied. Original record and usage rights require verification.
   - id: patch-1-1
     reference: "A. Teixeira da Mota, “Atlantic Winds and Ocean Currents in Portuguese Nautical Documents
       of the Sixteenth Century,” Proceedings of the Royal Society of Edinburgh, Section B:
@@ -75,18 +70,6 @@ reviewTasks:
     article.
   - Create a sourced schematic wind/route diagram; present broad circulation separately from voyage
     tracks.
-gallery:
-  - kind: supplied
-    image: /images/grace/image2.jpeg
-    alt: Detail identified in the workbook as a Portuguese carrack in The Fall of Icarus, c. 1558.
-      Attribution and vessel identification require review.
-    width: 560
-    height: 560
-    caption: Detail identified in the workbook as a Portuguese carrack in The Fall of Icarus, c. 1558.
-      Attribution and vessel identification require review.
-    credit: Pieter Bruegel, attribution supplied in the workbook; institution not supplied.
-    rights: Usage rights pending verification.
-    sourceId: image-2
 figure:
   kind: placeholder
   caption: "Schematic reading framework: routes, winds, and navigation. No voyage tracks or geographic

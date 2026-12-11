@@ -5,26 +5,7 @@ title: Commercial voyages and carracks
 summary: A commercial voyage anchors the account of the carrack.
 status: draft
 parent: historical-significance
-figure:
-  kind: supplied
-  image: /images/grace/image8.jpeg
-  alt: Portuguese nau (carrack), identified in the workbook as a detail from a portolan chart by
-    Sebastião Lopes, c. 1565.
-  width: 475
-  height: 645
-  caption: Portuguese nau (carrack), identified in the workbook as a detail from a portolan chart by
-    Sebastião Lopes, c. 1565.
-  credit: Sebastião Lopes, attribution supplied in the workbook; World History Encyclopedia image
-    record cited July 15, 2021. Institution pending.
-  rights: Usage rights pending verification.
-  sourceId: image-8
 citations:
-  - id: image-8
-    category: image
-    reference: Portuguese nau (carrack), identified in the workbook as a detail from a portolan chart by
-      Sebastião Lopes, c. 1565. Sebastião Lopes, attribution supplied in the workbook; World History
-      Encyclopedia image record cited July 15, 2021. Institution pending. Original record and usage
-      rights require verification.
   - id: patch-6-1
     reference: "Elsje van Kessel, “The Inventories of the Madre de Deus: Tracing Asian Material Culture
       in Early Modern England,” Journal of the History of Collections 32, no. 2 (2020): 207,
@@ -48,7 +29,6 @@ citations:
     noteNumber: 36
 reviewTasks:
   - Check the original Hakluyt edition if replacing the explicitly indirect quotation.
-  - Distinguish the Lopes chart illustration from Madre de Deus; complete image provenance.
 ---
 
 ### The Madre de Deus, 1592

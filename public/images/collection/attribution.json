@@ -1,0 +1,161 @@
+[
+  {
+    "key": "armada",
+    "title": "English Ships and the Spanish Armada, August 1588",
+    "creator": "Anonymous, English School",
+    "date": "16th century, after 1588",
+    "institution": "National Maritime Museum, Greenwich, London. Caird Fund",
+    "id": "BHC0262",
+    "source": "https://www.rmg.co.uk/collections/objects/rmgc-object-11754",
+    "rights": "Public domain; faithful reproduction via Wikimedia Commons (Public Domain Mark).",
+    "license": "https://commons.wikimedia.org/wiki/File:English_Ships_and_the_Spanish_Armada,_August_1588_RMG_BHC0262.jpg",
+    "caption": "English Ships and the Spanish Armada, August 1588, late sixteenth century. An emblematic English view of the campaign, rather than a literal record of every ship.",
+    "alt": "English and Spanish sailing ships crowd a painted sea battle, with three large vessels in the foreground.",
+    "originalWidth": 7200,
+    "originalHeight": 5634,
+    "variants": [
+      {
+        "src": "/images/collection/armada-960.webp",
+        "width": 960,
+        "height": 751,
+        "bytes": 156946
+      },
+      {
+        "src": "/images/collection/armada-2400.webp",
+        "width": 2400,
+        "height": 1878,
+        "bytes": 699542
+      }
+    ],
+    "checked": "2026-12-11",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/English_Ships_and_the_Spanish_Armada%2C_August_1588_RMG_BHC0262.jpg",
+    "originalSha256": "80afc1eff0307f74340aeed422368ba32567b779dfecec59c57a517d1e437012",
+    "processing": "Proportional resize without enlargement; WebP quality 82; metadata removed; no crop or retouching."
+  },
+  {
+    "key": "caravel",
+    "title": "Fleet of Galleys Escorted by a Caravel, from The Sailing Vessels",
+    "creator": "Frans Huys, after Pieter Bruegel the Elder; published by Hieronymus Cock",
+    "date": "1561–65",
+    "institution": "The Metropolitan Museum of Art, New York. Harris Brisbane Dick Fund, 1928",
+    "id": "28.4(10)",
+    "source": "https://www.metmuseum.org/art/collection/search/338708",
+    "rights": "Public domain / CC0, The Met Open Access.",
+    "license": "https://commons.wikimedia.org/wiki/File:Fleet_of_Galleys_Escorted_by_a_Caravel_from_The_Sailing_Vessels_MET_MM15834.jpg",
+    "caption": "Fleet of Galleys Escorted by a Caravel, 1561–65. A period depiction of a caravel; not a portrait of Berrio or a record of an Atlantic voyage.",
+    "alt": "A large sailing vessel with billowing sails accompanies a line of smaller oared galleys in a sixteenth-century engraving.",
+    "originalWidth": 3805,
+    "originalHeight": 2926,
+    "variants": [
+      {
+        "src": "/images/collection/caravel-960.webp",
+        "width": 960,
+        "height": 738,
+        "bytes": 204714
+      },
+      {
+        "src": "/images/collection/caravel-2400.webp",
+        "width": 2400,
+        "height": 1846,
+        "bytes": 1480066
+      }
+    ],
+    "checked": "2026-12-11",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/Fleet_of_Galleys_Escorted_by_a_Caravel_from_The_Sailing_Vessels_MET_MM15834.jpg",
+    "originalSha256": "7854117b39b5e1d008a7cf1935136e34c1952b08c1e4ba8aaf6891361e67ae5a",
+    "processing": "Proportional resize without enlargement; WebP quality 82; metadata removed; no crop or retouching."
+  },
+  {
+    "key": "carrack",
+    "title": "Portuguese Carracks off a Rocky Coast",
+    "creator": "Anonymous, circle of Joachim Patinir",
+    "date": "circa 1540",
+    "institution": "National Maritime Museum, Greenwich, London, Caird Collection",
+    "id": "BHC0705",
+    "source": "https://www.rmg.co.uk/collections/objects/rmgc-object-12197",
+    "rights": "Public domain; faithful reproduction via Wikimedia Commons (Public Domain Mark).",
+    "license": "https://commons.wikimedia.org/wiki/File:Portuguese_Carracks_off_a_Rocky_Coast.jpg",
+    "caption": "Portuguese Carracks off a Rocky Coast, c. 1540. The artist and the proposed identification of the principal ship remain uncertain.",
+    "alt": "Portuguese carracks with broad pale sails approach a rocky harbour, with a large merchant ship in the foreground.",
+    "originalWidth": 3200,
+    "originalHeight": 1660,
+    "variants": [
+      {
+        "src": "/images/collection/carrack-960.webp",
+        "width": 960,
+        "height": 498,
+        "bytes": 70052
+      },
+      {
+        "src": "/images/collection/carrack-2400.webp",
+        "width": 2400,
+        "height": 1245,
+        "bytes": 329822
+      }
+    ],
+    "checked": "2026-12-11",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Portuguese_Carracks_off_a_Rocky_Coast.jpg",
+    "originalSha256": "a5b72cce13ebfc8782dc28f629e2afb2c06f7fe3f9aa1ce3df9a9730bb6dfe9a",
+    "processing": "Proportional resize without enlargement; WebP quality 82; metadata removed; no crop or retouching."
+  },
+  {
+    "key": "galleon",
+    "title": "Armed Four-Master Putting Out to Sea, from The Sailing Vessels",
+    "creator": "Frans Huys, after Pieter Bruegel the Elder; published by Hieronymus Cock",
+    "date": "circa 1555–56",
+    "institution": "The Metropolitan Museum of Art, New York. Harris Brisbane Dick Fund, 1928",
+    "id": "28.4(3)",
+    "source": "https://www.metmuseum.org/art/collection/search/383047",
+    "rights": "Public domain / CC0, The Met Open Access.",
+    "license": "https://www.metmuseum.org/policies/image-resources",
+    "caption": "Armed Four-Master Putting Out to Sea, c. 1555–56. Period armed shipping for the galleon discussion; not an identified Spanish galleon or a member of the Twelve Apostles.",
+    "alt": "An armed four-masted sailing ship passes a coastal town in a detailed period engraving.",
+    "originalWidth": 3239,
+    "originalHeight": 2518,
+    "variants": [
+      {
+        "src": "/images/collection/galleon-960.webp",
+        "width": 960,
+        "height": 747,
+        "bytes": 190708
+      },
+      {
+        "src": "/images/collection/galleon-2400.webp",
+        "width": 2400,
+        "height": 1866,
+        "bytes": 1173342
+      }
+    ],
+    "checked": "2026-12-11",
+    "downloadUrl": "https://images.metmuseum.org/CRDImages/dp/original/DP818236.jpg",
+    "originalSha256": "f5b722422ca60b8180c0ef7407ee8e012bb7ecd7fad29378f278f9c1cf7f4ca5",
+    "processing": "Proportional resize without enlargement; WebP quality 82; metadata removed; no crop or retouching."
+  },
+  {
+    "key": "roteiro",
+    "title": "Facsimile of the first paragraph of the manuscript of the Roteiro",
+    "creator": "Anonymous manuscript copyist; reproduced in E. G. Ravenstein’s edition",
+    "date": "1898 facsimile of an early-sixteenth-century manuscript copy",
+    "institution": "Hakluyt Society edition; digital reproduction, Project Gutenberg",
+    "id": "A Journal of the First Voyage of Vasco da Gama, p. xxii",
+    "source": "https://www.gutenberg.org/files/46440/46440-h/46440-h.htm",
+    "rights": "Public-domain historical facsimile, published 1898; Project Gutenberg digital edition.",
+    "license": "https://www.gutenberg.org/ebooks/46440",
+    "caption": "Opening paragraph of the Roteiro manuscript, reproduced in Ravenstein’s 1898 edition, p. xxii. This is a later facsimile of a manuscript copy, not an autograph journal.",
+    "alt": "Facsimile of handwritten Portuguese text naming Vasco da Gama, Paulo da Gama, and Nicolau Coelho.",
+    "originalWidth": 500,
+    "originalHeight": 171,
+    "variants": [
+      {
+        "src": "/images/collection/roteiro-500.webp",
+        "width": 500,
+        "height": 171,
+        "bytes": 18350
+      }
+    ],
+    "checked": "2026-12-11",
+    "downloadUrl": "https://www.gutenberg.org/files/46440/46440-h/images/xxiia.jpg",
+    "originalSha256": "0e28fb28d38b198e1ce6609708b48fdb776d73e16084af6f77deffc6f278b01b",
+    "processing": "Proportional resize without enlargement; WebP quality 82; metadata removed; no crop or retouching."
+  }
+]

@@ -16,7 +16,7 @@ const { title, summary, image, imagePlaceholder } = exhibition.hero;
     <p class="hero-summary">{summary}</p>
   </div>
   {image ? <figure class="hero-media">
-    <img src={image.src} alt={image.alt} width={image.width} height={image.height} fetchpriority="high" />
+    <img src={image.src} srcset={image.srcSet} sizes="100vw" alt={image.alt} width={image.width} height={image.height} fetchpriority="high" />
     <figcaption class="wrap">
       {image.caption}
       {image.kind !== 'illustrative' && (
