@@ -6,6 +6,7 @@ import ShipComparison from './ShipComparison.astro';
 import ShipIntroduction from './ShipIntroduction.astro';
 import StickyExplanation from './StickyExplanation.astro';
 import '../styles/scrollytelling.css';
+import SectionNotes from './SectionNotes.astro';
 
 interface Props {
   nested?: boolean;
@@ -45,6 +46,7 @@ const Heading = nested ? 'h3' : 'h2';
     {story && data.figure && <StickyExplanation story={story} figure={data.figure} anchor={data.anchor} citations={data.citations} />}
     {data.comparison && <ShipComparison comparison={data.comparison} anchor={data.anchor} citations={data.citations} />}
     {data.gallery.map((figure) => <ArtifactFigure figure={figure} anchor={data.anchor} />)}
+    <SectionNotes chapter={chapter} />
 
   </div>
   <slot />

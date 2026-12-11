@@ -2,7 +2,7 @@
 anchor: historical-significance
 order: 40
 title: Historical Significance and Case Studies
-summary: Voyage records, captured cargo and naval programmes reveal how ships acquired their roles.
+summary: "Three historical examples trace the connections between exploration, valuable cargoes and fleet protection."
 status: draft
 citations:
   - id: n23
@@ -20,6 +20,6 @@ citations:
 reviewTasks: []
 ---
 
-The effects of maritime technology become clearer through particular ships and records. Portuguese caravels supported the investigation of coasts and the extension of commercial connections.<sup><a id="ref-historical-significance-n23" href="#source-historical-significance--n23" aria-label="Footnote 23">23</a></sup> The *Berrio* case below places one small vessel within a larger expedition, while preserving the distinction between contemporary testimony and later editorial explanation.
+The effects of shipbuilding and navigation can be traced through the experiences of individual vessels and the naval programmes that supported overseas commerce. Portuguese caravels helped mariners investigate unfamiliar coasts and extend commercial connections.<sup><a id="ref-historical-significance-n23" href="#source-historical-significance--n23" aria-label="Footnote 23">23</a></sup> The expedition of Vasco da Gama offers an early example of how a small vessel could contribute to a larger ocean-going fleet.
 
-The *Madre de Deus* follows merchandise from the Indian Ocean into an Atlantic capture. Its inventories reveal how privateering could redistribute goods and commercial information.<sup><a id="ref-historical-significance-cargo-case" href="#source-historical-significance--cargo-case" aria-label="Footnote 24">24</a></sup> The Twelve Apostles programme approaches the same problem from the perspective of protection: investment in armed vessels supported the defence of overseas fleets.<sup><a id="ref-historical-significance-fleet-case" href="#source-historical-significance--fleet-case" aria-label="Footnote 25">25</a></sup> Together, these cases connect navigational reach and carrying space to the struggle to control maritime wealth.
+By the late sixteenth century, the commercial networks that linked Europe and Asia carried merchandise of considerable value. The capture of the *Madre de Deus* reveals how privateering could redirect that wealth and provide information about overseas markets.<sup><a id="ref-historical-significance-cargo-case" href="#source-historical-significance--cargo-case" aria-label="Footnote 24">24</a></sup> Spain's Twelve Apostles programme illustrates the corresponding importance of naval investment in the defence of fleets.<sup><a id="ref-historical-significance-fleet-case" href="#source-historical-significance--fleet-case" aria-label="Footnote 25">25</a></sup> Together, these examples show how exploration, trade and maritime violence shaped the purposes for which sailing ships were built and used.

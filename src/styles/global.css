@@ -326,3 +326,10 @@ sup + sup::before { content: ","; padding-inline: .12em; }
 .site-header button[data-publication-print] { padding-block: .7rem; font-size: .8rem; color: var(--silver); }
 
 .hero-authors { margin-block-start: 1rem; color: #eceeef; font-size: clamp(.95rem, 1.6vw, 1.15rem); line-height: 1.5; }
+
+.section-notes { width: min(100%, 48rem); margin: 2.5rem auto 0; padding-top: 1rem; border-top: 1px solid currentColor; opacity: .9; }
+.section-notes h4 { font: 600 .95rem/1.4 var(--display); }
+.section-notes li { font-size: .85rem; line-height: 1.5; }
+.chapter-ship-intro .section-notes { width: min(100% - 2 * var(--gutter), 48rem); margin-bottom: 3rem; }
+
+.chapter-sticky .section-notes { grid-column: 1 / -1; }

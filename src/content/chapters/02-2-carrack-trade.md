@@ -2,7 +2,7 @@
 anchor: carrack-trade
 order: 22
 title: Carrack
-summary: Large merchant hulls concentrated cargo, profit and the risk of capture.
+summary: "Large merchant vessels carried the wealth of distant markets and became valuable targets for privateers."
 status: draft
 parent: ships-and-atlantic-trade
 presentation: ship-intro
@@ -46,8 +46,8 @@ citations:
 reviewTasks: []
 ---
 
-Carracks provided space for the goods, crews and provisions required by long-distance commerce. Their broad, deep hulls used carvel planking, with boards fitted edge to edge. Square sails on the foremast and mainmast worked alongside a lateen mizzen sail, combining different sail forms within a substantial merchant vessel. High superstructures and a capacious hull made their commercial purpose visible, although designs varied.<sup><a id="ref-carrack-trade-n11" href="#source-carrack-trade--n11" aria-label="Footnote 13">13</a></sup>
+As overseas commerce developed, merchants needed vessels capable of carrying goods and supplies over long ocean passages. The carrack met these demands through its broad, deep hull and substantial carrying space. Built using carvel planking, carracks commonly combined square sails on the foremast and mainmast with a lateen mizzen. Their high superstructures and capacious hulls reflected the demands of long-distance merchant shipping, with considerable variation between individual vessels.<sup><a id="ref-carrack-trade-n11" href="#source-carrack-trade--n11" aria-label="Footnote 13">13</a></sup>
 
-This carrying role connected Atlantic waters with more distant trading systems. The Portuguese route from Asia brought merchandise around southern Africa towards European markets. The *Madre de Deus*, captured by English privateers in 1592, demonstrates how goods acquired across Asian networks became an Atlantic prize. Its cargo made the ship attractive to raiders and helped expose Portuguese commercial knowledge to English observers.<sup><a id="ref-carrack-trade-patch-6-1" href="#source-carrack-trade--patch-6-1" aria-label="Footnote 14">14</a></sup>
+The Portuguese trade route around southern Africa brought Asian merchandise into the Atlantic and towards European markets. The cargoes aboard these ships could also offer considerable rewards to maritime raiders. In 1592, English privateers captured the Portuguese carrack *Madre de Deus*, returning from Goa. Its seizure transferred valuable merchandise and information about Portuguese commerce into English hands.<sup><a id="ref-carrack-trade-patch-6-1" href="#source-carrack-trade--patch-6-1" aria-label="Footnote 14">14</a></sup>
 
-Carracks could carry weapons to defend this wealth against pirates and other attackers, but armament offered no guarantee against capture. Their size also imposed handling demands: manoeuvring a large merchant hull differed from operating a smaller coastal vessel.<sup><a id="ref-carrack-trade-rig" href="#source-carrack-trade--rig" aria-label="Footnote 15">15</a></sup> The carrack thus embodied a commercial bargain. Extensive storage supported oceanic exchange while concentrating goods, people and investment in a single vulnerable ship.
+Carracks could carry weapons to protect their cargoes, and their large hulls presented different handling demands from those of smaller coastal vessels.<sup><a id="ref-carrack-trade-rig" href="#source-carrack-trade--rig" aria-label="Footnote 15">15</a></sup> The commercial importance of the carrack rested on its capacity to bring large quantities of merchandise across great distances. By concentrating goods, crews and investment in a single vessel, this capacity also made the carrack a valuable prize. Protecting such ships became an increasingly important concern for the powers whose commerce depended on them.

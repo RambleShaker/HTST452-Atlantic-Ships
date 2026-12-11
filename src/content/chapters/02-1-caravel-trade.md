@@ -2,7 +2,7 @@
 anchor: caravel-trade
 order: 21
 title: Caravel
-summary: Adaptable sails extended the reach of commerce and coercion.
+summary: "Adaptable rigging and coastal access helped extend the reach of Portuguese exploration."
 status: draft
 parent: ships-and-atlantic-trade
 presentation: ship-intro
@@ -51,10 +51,10 @@ citations:
 reviewTasks: []
 ---
 
-Caravels linked coastal trading experience to the demands of Atlantic exploration. Associated with Portuguese fishing and commerce, these relatively small vessels used carvel construction, with hull planks fitted edge to edge. Their usefulness depended partly on adaptable rigging: triangular lateen sails suited coastal work, while square or mixed rigs supported ocean passages. These arrangements changed across vessels and periods.<sup><a id="ref-caravel-trade-n3" href="#source-caravel-trade--n3" aria-label="Footnote 10">10</a></sup>
+The caravel emerged from Portuguese fishing and commercial traditions and became a useful vessel for Atlantic exploration. Its relatively small hull was built using carvel construction, in which the planks were fitted edge to edge. The triangular lateen sail was well suited to coastal navigation, while square and mixed rigs could be used for ocean crossings. Mariners adapted these arrangements to the requirements of particular vessels and voyages.<sup><a id="ref-caravel-trade-n3" href="#source-caravel-trade--n3" aria-label="Footnote 10">10</a></sup>
 
-Their compact size and maneuverability helped mariners investigate unfamiliar coastlines and make commercial connections. Carrying space remained a constraint; caravels cannot be assigned the same cargo role as large merchant carracks.<sup><a id="ref-caravel-trade-coastal-role" href="#source-caravel-trade--coastal-role" aria-label="Footnote 11">11</a></sup> Exploration also exposed resources and people to appropriation. In October 1501, Venetian ambassador Pietro Pasqualigo reported on Gaspar Corte-Real’s returning expedition to the North Atlantic. He linked timber suitable for ships with the enslavement of Indigenous captives:
+The caravel's compact size and manoeuvrability made it useful for investigating unfamiliar coastlines and establishing commercial connections. Its limited carrying space also shaped the scale of trade it could support.<sup><a id="ref-caravel-trade-coastal-role" href="#source-caravel-trade--coastal-role" aria-label="Footnote 11">11</a></sup> As Portuguese exploration extended into the North Atlantic, new opportunities for commerce came with the appropriation of resources and the enslavement of Indigenous people. In October 1501, the Venetian ambassador Pietro Pasqualigo reported on the returning expedition of Gaspar Corte-Real, identifying the potential value of timber and captives:
 
 > “as well by the wood for ships, of which they are in want, as by the men”<sup><a id="ref-caravel-trade-n7" href="#source-caravel-trade--n7" aria-label="Footnote 12">12</a></sup>
 
-Pasqualigo’s diplomatic report presents Portuguese expectations of profit. His language connects shipbuilding resources, commercial expansion and forced labour. It offers evidence of the violence accompanying exploration; the captives’ own perspectives are absent. The caravel’s historical significance therefore includes the coercive encounters enabled by its geographical reach.
+Pasqualigo's letter reveals how observers understood the commercial possibilities of Portuguese exploration. Timber was valued for its use in shipbuilding, and Indigenous captives were viewed as a source of forced labour. Their own experiences are absent from the ambassador's account. The geographical reach of the caravel helped make these encounters possible, extending both commercial activity and coercion into new regions.

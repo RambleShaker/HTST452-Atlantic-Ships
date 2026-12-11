@@ -2,7 +2,7 @@
 anchor: galleon-trade
 order: 23
 title: Galleon
-summary: Armed construction made the protection of commerce a design priority.
+summary: "The protection of overseas commerce helped shape the development of specialized armed vessels."
 status: draft
 parent: ships-and-atlantic-trade
 presentation: ship-intro
@@ -44,8 +44,8 @@ citations:
 reviewTasks: []
 ---
 
-Galleons connected ocean-going sailing with the demands of artillery warfare. Gunport height and loaded draught were critical design constraints: ports near the waterline could become unusable in rough seas. Square sails on the foremast and mainmast, together with lateen sails aft, provided a mixed rig. Surviving descriptions encompass regional variations, so a single silhouette cannot represent every galleon.<sup><a id="ref-galleon-trade-n13" href="#source-galleon-trade--n13" aria-label="Footnote 16">16</a></sup>
+The defence of overseas shipping placed its own demands on naval construction. Galleons combined ocean-going sailing with the requirements of artillery warfare. In designing an armed vessel, builders had to consider its loaded draught and the height of its gunports: ports too close to the waterline could become unusable in rough seas. Square sails forward and lateen sails aft formed a mixed rig, with regional variations in sailing arrangements.<sup><a id="ref-galleon-trade-n13" href="#source-galleon-trade--n13" aria-label="Footnote 16">16</a></sup>
 
-These vessels were important to the protection of commercial connections. Spain’s Twelve Apostles programme linked the construction of specialized armed ships to coastal defence and the escort of overseas fleets. Protecting merchant shipping required investment in vessels capable of carrying artillery while operating over ocean routes.<sup><a id="ref-galleon-trade-fleet" href="#source-galleon-trade--fleet" aria-label="Footnote 17">17</a></sup>
+For Spain, the protection of overseas fleets and coastal territories was an important responsibility. The Twelve Apostles programme illustrates how these needs influenced the construction of specialized warships capable of carrying artillery on ocean passages. Investment in such ships helped sustain the commercial connections that depended on secure maritime transport.<sup><a id="ref-galleon-trade-fleet" href="#source-galleon-trade--fleet" aria-label="Footnote 17">17</a></sup>
 
-The Spanish vessels studied by Casabán were designed primarily as warships. He places the shift towards multipurpose Spanish galleons in the seventeenth century, cautioning against projecting that later pattern onto the Twelve Apostles.<sup><a id="ref-galleon-trade-variation" href="#source-galleon-trade--variation" aria-label="Footnote 18">18</a></sup> Its historical significance lies in the relationship between construction and protection: the wealth moving through maritime networks created incentives for raiding, while the need to defend those networks helped sustain armed shipbuilding. Fleet protection became part of the infrastructure through which overseas commerce operated.
+The historian José Luis Casabán Banaclocha identifies the Spanish galleons of this programme as primarily military vessels and traces the development of multipurpose Spanish galleon designs into the seventeenth century.<sup><a id="ref-galleon-trade-variation" href="#source-galleon-trade--variation" aria-label="Footnote 18">18</a></sup> Their importance to sixteenth-century commerce lay chiefly in the protection they were intended to provide. As the wealth carried by merchant vessels attracted raiders, specialized armed ships became an important part of the effort to defend overseas trade. The galleon's development illustrates how the expansion of commerce and the demands of naval warfare became closely connected.

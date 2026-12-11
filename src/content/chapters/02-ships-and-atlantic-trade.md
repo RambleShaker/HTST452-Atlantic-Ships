@@ -2,7 +2,7 @@
 anchor: ships-and-atlantic-trade
 order: 20
 title: Ships and Atlantic Trade
-summary: Expanding exchange made carrying space, coastal access and protection commercially consequential.
+summary: "As overseas commerce expanded, the demands of exploration, transport and protection shaped the ships that served it."
 status: draft
 citations:
   - id: n1
@@ -30,8 +30,8 @@ citations:
 reviewTasks: []
 ---
 
-Ship design shaped the practical choices of Atlantic commerce. Coastal access, room for goods and provisions, and the ability to defend a voyage carried different advantages. The caravel, carrack and galleon offered different responses to these demands; their names describe evolving vessel traditions with overlapping capabilities.<sup><a id="ref-ships-and-atlantic-trade-n1" href="#source-ships-and-atlantic-trade--n1" aria-label="Footnote 7">7</a></sup>
+The growth of Atlantic commerce placed a variety of demands on sailing ships. Exploring unfamiliar coastlines required vessels suited to coastal navigation, while long voyages called for greater space for merchandise, crews and provisions. The caravel, carrack and galleon developed in response to these demands. Each belonged to an evolving tradition of shipbuilding, and their commercial and military functions often overlapped.<sup><a id="ref-ships-and-atlantic-trade-n1" href="#source-ships-and-atlantic-trade--n1" aria-label="Footnote 7">7</a></sup>
 
-Commercial use could also change through violence. Hortop’s account of Hawkins’s 1567 expedition records the seizure of Portuguese caravels, including one carrying fish. Captured vessels became resources for further activity. His account also describes the taking of people in West Africa, locating the expedition within the Atlantic slave trade.<sup><a id="ref-ships-and-atlantic-trade-patch-11-1" href="#source-ships-and-atlantic-trade--patch-11-1" aria-label="Footnote 8">8</a></sup>
+The relationship between trade and violence can be seen in Job Hortop's account of John Hawkins's 1567 expedition. Hortop describes the seizure of Portuguese caravels, including one carrying fish. The captured ships became resources for further activity. His account also records the taking of people in West Africa, placing the expedition within the violent expansion of the Atlantic slave trade.<sup><a id="ref-ships-and-atlantic-trade-patch-11-1" href="#source-ships-and-atlantic-trade--patch-11-1" aria-label="Footnote 8">8</a></sup> Maritime technology made both commercial exchange and the seizure of vessels and people possible.
 
-Piracy and privateering both involved the violent seizure of ships, people or goods. State authorization distinguished privateering in the law of the commissioning power, although opponents could dispute its legitimacy. In the Anglo-Spanish conflict, privateering redirected Portuguese cargoes towards England and linked commercial investment with warfare.<sup><a id="ref-ships-and-atlantic-trade-piracy-privateering" href="#source-ships-and-atlantic-trade--piracy-privateering" aria-label="Footnote 9">9</a></sup> The following profiles examine how construction and rigging supported trade while exposing ships and people to coercion.
+State authorization distinguished privateering from piracy in the eyes of the commissioning power, although the legitimacy of such activity remained contested. During the Anglo-Spanish conflict, privateering brought Portuguese cargoes into English hands and connected commercial investment with warfare.<sup><a id="ref-ships-and-atlantic-trade-piracy-privateering" href="#source-ships-and-atlantic-trade--piracy-privateering" aria-label="Footnote 9">9</a></sup> The design of a ship consequently held significance for merchants, naval powers and those who profited from maritime raiding. These relationships become clearer when examining the three vessel types individually.

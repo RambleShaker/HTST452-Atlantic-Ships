@@ -2,7 +2,7 @@
 anchor: design-and-functionality
 order: 30
 title: Design and Functionality
-summary: Rigging, enclosed storage and artillery tied a ship’s form to its work at sea.
+summary: "Sails, hulls, storage and artillery shaped what vessels could accomplish at sea."
 status: draft
 figure:
   kind: schematic
@@ -17,25 +17,19 @@ visualStory:
   kind: design
   steps:
     - label: Sails
-      description: Lateen sails supported windward work, while square and mixed rigs adapted caravels to
-        sailing with the wind. Particular vessels were re-rigged for different passages.
+      description: "Lateen sails helped crews sail to windward. Square and mixed rigs could meet the demands of passages with favourable winds, and caravels were sometimes re-rigged for different voyages."
       sourceId: rigging-visual
       caption: "Gold: example sails, masts and yards."
     - label: Hull
-      description: The silhouettes distinguish a compact coastal vessel, a fuller merchant hull and an
-        armed ocean-going ship. The comparative forms follow period iconography.
+      description: "The compact form of a coastal vessel, the fuller hull of a merchant ship and the hull of an armed ocean-going vessel illustrate different construction priorities."
       sourceId: hull-context
       caption: "Blue: simplified hull envelopes."
     - label: Cargo capacity
-      description: Merchant holds accommodated goods and provisions. The Madre de Deus lists include
-        spices and textiles; specialized galleons needed space for sailors, soldiers and their
-        equipment.
+      description: "Merchant holds carried goods and provisions, including the spices and textiles recorded aboard the Madre de Deus. Specialized galleons needed space for sailors, soldiers and their equipment."
       sourceId: cargo-context
       caption: "Blue: conceptual holds; gold: symbolic goods."
     - label: Armament
-      description: Gunport height had to be coordinated with a vessel’s loaded draught. Ports too close to
-        the waterline could prevent galleons from using their main-deck artillery in rough
-        conditions.
+      description: "Builders of armed galleons had to consider the height of gunports in relation to the loaded draught. Ports close to the waterline could make the main-deck artillery unusable in rough conditions."
       sourceId: armament-context
       caption: "Gold: illustrative artillery positions."
 citations:
@@ -88,6 +82,6 @@ citations:
 reviewTasks: []
 ---
 
-A ship’s commercial function emerged from the interaction of its parts. Sail arrangements affected how crews worked with coastal and ocean winds, while hull form allocated space to goods and provisions. Caravel rigging varied with the demands of particular voyages.<sup><a id="ref-design-and-functionality-rigging" href="#source-design-and-functionality--rigging" aria-label="Footnote 19">19</a></sup>
+The usefulness of each vessel depended on how its rigging and construction met the demands of a voyage. Sail arrangements helped crews navigate under different wind conditions, while the shape of the hull determined the space available for goods and provisions. Caravels could be re-rigged to suit particular passages, and merchant carracks combined different sail forms with substantial carrying space.<sup><a id="ref-design-and-functionality-rigging" href="#source-design-and-functionality--rigging" aria-label="Footnote 19">19</a></sup>
 
-Cargo also required protection. Carracks carrying valuable merchandise could become privateering prizes; the *Madre de Deus* shows how capture transferred both goods and knowledge of trade.<sup><a id="ref-design-and-functionality-patch-6-1" href="#source-design-and-functionality--patch-6-1" aria-label="Footnote 20">20</a></sup> Spanish investment in specialized galleons connected naval construction to the defence of shipping.<sup><a id="ref-design-and-functionality-patch-9-1" href="#source-design-and-functionality--patch-9-1" aria-label="Footnote 21">21</a></sup> The comparative diagrams isolate these relationships without assigning standard dimensions, capacities or gun counts to entire vessel types.
+The growth of trade also made cargo protection a concern of ship design. The capture of the *Madre de Deus* demonstrates the wealth that could be seized aboard a merchant carrack, along with the commercial knowledge that privateers could acquire through capture.<sup><a id="ref-design-and-functionality-patch-6-1" href="#source-design-and-functionality--patch-6-1" aria-label="Footnote 20">20</a></sup> Spanish investment in specialized galleons illustrates a further response to the threats facing overseas shipping.<sup><a id="ref-design-and-functionality-patch-9-1" href="#source-design-and-functionality--patch-9-1" aria-label="Footnote 21">21</a></sup> Examining these vessels side by side shows how the practical requirements of exploration, commerce and warfare influenced their construction.

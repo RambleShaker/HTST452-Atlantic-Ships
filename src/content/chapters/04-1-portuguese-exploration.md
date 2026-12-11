@@ -2,7 +2,7 @@
 anchor: portuguese-exploration
 order: 41
 title: Portuguese exploration and caravels
-summary: The Berrio places a small caravel within the larger organization of an oceanic expedition.
+summary: "A small caravel helped a Portuguese expedition establish a route towards Asian markets."
 status: draft
 parent: historical-significance
 layout: sticky
@@ -52,10 +52,10 @@ reviewTasks: []
 
 ### The Berrio and Portuguese oceanic exploration, 1497–1499
 
-Vasco da Gama's first expedition to India departed Portugal in 1497 under his overall command. Nicolau Coelho commanded the *Berrio*, one of its four vessels. The expedition sought access to the spice trade by sailing around Africa. The editor of the surviving voyage journal, E. G. Ravenstein, identifies the *Berrio* as a relatively small, lateen-rigged vessel and records a reported burden of 50 tons. This is a figure for one vessel rather than a universal specification for caravels.<sup><a id="ref-portuguese-exploration-patch-4-1" href="#source-portuguese-exploration--patch-4-1" aria-label="Footnote 26">26</a></sup>
+In 1497, Vasco da Gama departed Portugal in command of an expedition seeking access to the spice trade by sailing around Africa. Among its four vessels was the *Berrio*, commanded by Nicolau Coelho. E. G. Ravenstein, the later editor of the surviving voyage journal, identifies the *Berrio* as a relatively small, lateen-rigged vessel with a reported burden of 50 tons.<sup><a id="ref-portuguese-exploration-patch-4-1" href="#source-portuguese-exploration--patch-4-1" aria-label="Footnote 26">26</a></sup> Its size provides a useful example of the vessels that contributed to Portuguese oceanic exploration at the end of the fifteenth century.
 
-The journal's account of January 1498 describes the fleet reaching a river on the southeastern African coast. Its author notes that the *Berrio* had entered the river before the other ships.<sup><a id="ref-portuguese-exploration-patch-5-1" href="#source-portuguese-exploration--patch-5-1" aria-label="Footnote 27">27</a></sup> This episode illustrates how vessels with different characteristics could work within a single expedition. The voyage provides a late-fifteenth-century antecedent to the sixteenth-century commercial route that connected Portugal, the Atlantic and the Indian Ocean. It also demonstrates the exploratory and logistical activities that preceded sustained overseas trade.
+In January 1498, the expedition reached a river on the southeastern coast of Africa. The surviving journal records that the *Berrio* had already entered before the other vessels arrived.<sup><a id="ref-portuguese-exploration-patch-5-1" href="#source-portuguese-exploration--patch-5-1" aria-label="Footnote 27">27</a></sup> The journal's author describes the encounter:
 
 > “The Berrio was already there, having entered the night before …”<sup><a id="ref-portuguese-exploration-patch-5-2" href="#source-portuguese-exploration--patch-5-2" aria-label="Footnote 28">28</a></sup>
 
-The journal records earlier arrival, not a controlled measurement of speed or proof of why the vessel arrived first. Ravenstein's description of the vessel is editorial commentary rather than the contemporary journal’s description.
+The entry offers a glimpse of the operation of a fleet composed of different kinds of vessels. Although the circumstances of the earlier arrival remain uncertain, the episode places a small caravel within an expedition that helped establish the route connecting Portugal, the Atlantic and the Indian Ocean. This voyage preceded the sustained sixteenth-century trade along that route. The commercial opportunities opened through such expeditions would later be reflected in the valuable cargoes carried by Portuguese merchant ships.

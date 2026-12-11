@@ -2,27 +2,21 @@
 anchor: introduction
 order: 10
 title: Introduction
-summary: The sixteenth-century Atlantic is the setting for a question about ships, navigation, and trade.
+summary: "The growth of Atlantic trade brought shipbuilding, navigation and maritime violence into close relationship."
 status: draft
 visualStory:
   kind: map
   steps:
     - label: Trade routes
-      description: Lisbon and Seville anchor the Iberian connections shown here. The Canary Islands, Cape
-        Verde, the Caribbean, Brazil, West Africa, and the Cape of Good Hope belonged to distinct
-        Portuguese and Spanish systems. The route to India also passed through the Atlantic.
+      description: "Lisbon and Seville connected Iberian commerce to the Atlantic. Portuguese and Spanish routes linked different ports and regions, including the Atlantic islands, Brazil, West Africa and the Caribbean. Portuguese ships also crossed the Atlantic on their way to India around the Cape of Good Hope."
       sourceId: route-context
       caption: "Gold: Portuguese connections. Blue: Spanish connections."
     - label: Wind patterns
-      description: Northeasterly trade winds facilitated westward crossings; northern mid-latitude
-        westerlies supported return passages towards Europe. Looping return routes exploited
-        favourable winds. These are broad patterns, not a universal itinerary.
+      description: "Northeasterly trade winds aided westward crossings, while westerlies at higher northern latitudes helped ships return towards Europe. Pilots used looping passages to take advantage of favourable winds, as illustrated by the volta do mar."
       sourceId: wind-context
       caption: "Blue: prevailing winds. Gold: a looping return."
     - label: Navigation
-      description: Mariners used astrolabes and quadrants to observe celestial altitude. Observations and
-        reference tables helped pilots estimate latitude beyond sight of land. These instruments did
-        not provide accurate longitude.
+      description: "With astrolabes and quadrants, mariners measured the altitude of celestial bodies. Astronomical tables helped them interpret these observations to estimate latitude beyond sight of land. Accurate longitude remained beyond these instruments."
       sourceId: latitude-context
       caption: Example latitude parallel and celestial observation. Altitude is interpreted with
         astronomical tables.
@@ -76,12 +70,14 @@ figure:
   sourceId: atlantic-geography
 ---
 
-Developments in shipbuilding and navigation shaped the sixteenth-century Atlantic economy by expanding the geographical reach, carrying capacity and military protection of maritime commerce. Caravels supported exploration and coastal connections; carracks carried merchandise across long ocean routes; and galleons helped protect shipping and extend naval power. Knowledge of winds, currents and latitude enabled these vessels to operate across increasingly regular routes. As commercial networks expanded, valuable cargoes created incentives for piracy and privateering and encouraged investment in armed shipping. The three vessel types had overlapping functions, and their designs evolved in response to changing commercial and military demands.
+During the sixteenth century, the Atlantic became a link between European ports, African coastlines, the Americas and trading networks that reached as far as Asia. For the merchants and mariners who travelled these waters, the possibilities of overseas commerce depended on the ships available to them and their knowledge of the sea. Every voyage presented practical challenges: reaching unfamiliar shores, carrying enough goods and provisions to justify the journey, and protecting valuable cargo from those who sought to seize it.
+
+Developments in shipbuilding and navigation expanded the reach of Atlantic commerce and shaped the conditions under which it operated. The caravel helped mariners explore coastlines and establish commercial connections, while the carrack provided the carrying capacity necessary for long-distance trade. The galleon reflected the growing importance of armed shipping and naval protection. As these commercial networks expanded, their wealth attracted pirates and privateers, encouraging further investment in vessels capable of defending overseas commerce. The development of these ships was therefore closely tied to the expansion of trade and the violence that accompanied it.
 
 ### Navigation and winds
 
-Portuguese mariners combined experience of Atlantic winds and currents with written sailing directions, known as rutters. During the late fifteenth and early sixteenth centuries, navigational instructions also incorporated astronomical observations and rules for estimating latitude. These practices helped pilots operate beyond familiar coastal routes.<sup><a id="ref-introduction-patch-1-1" href="#source-introduction--patch-1-1" aria-label="Footnote 1">1</a></sup>
+Before these vessels could sustain overseas trade, mariners needed to understand the waters through which they sailed. Portuguese pilots drew on their experience of Atlantic winds and currents, recording sailing directions in documents known as rutters. By the late fifteenth and early sixteenth centuries, these instructions also incorporated astronomical observations and methods of estimating latitude. Together, this knowledge helped crews venture beyond familiar coastal routes.<sup><a id="ref-introduction-patch-1-1" href="#source-introduction--patch-1-1" aria-label="Footnote 1">1</a></sup>
 
-The Atlantic wind system shaped the organization of commerce. Northeasterly trade winds facilitated voyages towards the Americas, while the higher-latitude westerlies helped ships return to Europe. Portuguese pilots used looping ocean routes, including the *volta do mar*, to exploit favourable winds on return passages. The route to India also depended on Atlantic circulation: ships sailed through the South Atlantic before rounding southern Africa. This connected Portuguese trade in Asia to the Atlantic shipping network.<sup><a id="ref-introduction-patch-2-1" href="#source-introduction--patch-2-1" aria-label="Footnote 2">2</a></sup>
+The prevailing winds shaped the paths that ships followed across the ocean. Northeasterly trade winds carried vessels westward towards the Americas, while westerlies at higher northern latitudes aided the return to Europe. Portuguese pilots used looping passages, including the *volta do mar*, to reach more favourable winds. The route to India also relied on Atlantic circulation, taking ships through the South Atlantic before rounding southern Africa. The Atlantic thus became part of a wider commercial network connecting Portugal with Asian markets.<sup><a id="ref-introduction-patch-2-1" href="#source-introduction--patch-2-1" aria-label="Footnote 2">2</a></sup>
 
-Navigational instruments complemented this knowledge. The mariner's astrolabe and quadrant measured the altitude of celestial bodies; astronomical tables and practical instructions allowed pilots to estimate latitude. These techniques helped crews navigate beyond sight of the coast and made repeated ocean crossings more practicable.<sup><a id="ref-introduction-patch-3-1" href="#source-introduction--patch-3-1" aria-label="Footnote 3">3</a></sup>
+Once beyond sight of land, pilots could use the mariner's astrolabe and quadrant to measure the altitude of celestial bodies. With astronomical tables and practical instructions, these observations helped them estimate their latitude and made repeated ocean crossings more practicable.<sup><a id="ref-introduction-patch-3-1" href="#source-introduction--patch-3-1" aria-label="Footnote 3">3</a></sup> The ability to navigate these waters opened new possibilities for commerce. Realizing those possibilities depended on the vessels that carried merchants, crews and their cargoes.

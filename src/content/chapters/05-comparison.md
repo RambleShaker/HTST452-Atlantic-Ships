@@ -2,7 +2,7 @@
 anchor: comparison
 order: 50
 title: Comparison and Conclusion
-summary: Different combinations of sails, storage and weapons served overlapping commercial demands.
+summary: "The three vessels reveal different responses to the demands of commerce and maritime warfare."
 status: draft
 comparison:
   rigging:
@@ -192,4 +192,4 @@ citations:
 reviewTasks: []
 ---
 
-The comparison concerns recurring design choices and documented uses. Vessel names covered changing forms, and performance depended on rigging, loading and conditions. No comparable type-wide speed measurements are established here. Historical burden and *toneladas* figures describe particular vessels or programmes and cannot be treated as equivalent modern cargo weights.
+The caravel, carrack and galleon each reveal how ship design responded to the practical requirements of Atlantic commerce. Their rigging, carrying arrangements and armament reflected the demands of particular voyages and military commitments. The comparison below brings together recurring design features and documented uses. Individual vessels varied in construction, loading and sailing conditions, and historical measures of burden and *toneladas* describe particular ships or programmes. Comparable type-wide speeds and modern cargo weights cannot be derived from these figures.

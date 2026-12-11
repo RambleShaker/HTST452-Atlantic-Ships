@@ -119,3 +119,14 @@
   .narrative-svg text, .narrative-svg .vessel-subtitle { font-size: 22px; }
   .narrative-svg .vessel-name { font-size: 28px; }
 }
+
+@media print {
+ .section-notes, .chapter-ship-intro .section-notes { width: 100%; margin: 3mm 0 !important; padding-top: 2mm; opacity: 1; break-inside: auto; }
+ .section-notes h4 { font-size: 10pt !important; margin: 0 0 2mm; }
+ .section-notes li { font: 8.5pt/1.3 var(--reading); margin: 0 0 1.5mm; break-inside: avoid; }
+ .section-notes ol { margin: 2mm 0; padding-left: 6mm; }
+ .section-notes a.source-record::after { content: " (" attr(href) ")"; font-size: 7pt; overflow-wrap: anywhere; }
+}
+@media print { .section-notes { break-inside: avoid; } }
+
+@media print { .narrative-svg .ship-feature text { font-size: 18px !important; } }

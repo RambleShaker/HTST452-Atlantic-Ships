@@ -14,7 +14,6 @@ const references = chapters.flatMap(({ data }) => data.citations.map((citation) 
   ...citation,
   anchor: `source-${data.anchor}--${citation.id}`,
 })));
-const notes = references.filter((citation) => citation.noteNumber).sort((a, b) => a.noteNumber! - b.noteNumber!);
 const bibliographyReferences = references.filter((citation) => !citation.noteNumber);
 const groups = [
   { key: 'primary', title: 'Primary sources', pending: 'Archival records, editions, and source excerpts pending.' },
@@ -29,20 +28,6 @@ const sourceGroups = groups.filter(({ key }) => key === 'image' || bibliographyR
 
 <section id="sources" class="sources" aria-labelledby="sources-title">
   <div class="reading">
-    {notes.length > 0 && (
-      <section class="footnotes" aria-labelledby="footnotes-title">
-        <h2 id="footnotes-title">Notes</h2>
-        <ol>
-          {notes.map(({ anchor, noteNumber, reference, locator, url }) => (
-            <li id={anchor} value={noteNumber}>
-              <span set:html={formatReference(reference)} />{locator && <>, {locator}</>}
-              {url && <> <a class="source-record" href={url}>Source record</a>.</>}
-              {' '}<a class="note-backlink" href={`#ref-${anchor.replace('source-', '').replace('--', '-')}`} aria-label={`Return to footnote ${noteNumber}`}>↩</a>
-            </li>
-          ))}
-        </ol>
-      </section>
-    )}
     <h2 id="sources-title">{bibliography?.data.title ?? 'Bibliography'}</h2>
     {BibliographyContent && <div class="bibliography-note"><BibliographyContent /></div>}
 
