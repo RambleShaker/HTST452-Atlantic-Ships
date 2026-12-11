@@ -15,6 +15,7 @@ const citation = z.object({
 });
 
 const figure = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('schematic'), caption: text, credit: text, rights: text, sourceId: key }),
   z.object({
     kind: z.literal('placeholder'),
     caption: text,
@@ -59,6 +60,7 @@ const visualStory = z.object({
   steps: z.array(z.object({
     label: text,
     description: text,
+    caption: text.optional(),
     sourceId: key.optional(),
     overlay: z.discriminatedUnion('kind', [
       z.object({ kind: z.literal('pin'), point }),

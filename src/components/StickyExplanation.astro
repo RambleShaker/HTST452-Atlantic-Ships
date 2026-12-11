@@ -1,91 +1,78 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import ArtifactFigure from './ArtifactFigure.astro';
 import AtlanticMap from './AtlanticMap.astro';
+import ShipAnatomy from './ShipAnatomy.astro';
 import FootnoteLink from './FootnoteLink.astro';
-import VisualPins from './VisualPins.astro';
-
 type Data = CollectionEntry<'chapters'>['data'];
-interface Props {
-  story: NonNullable<Data['visualStory']>;
-  figure: NonNullable<Data['figure']>;
-  anchor: string;
-  citations: Data['citations'];
-}
+interface Props { story: NonNullable<Data['visualStory']>; figure: NonNullable<Data['figure']>; anchor: string; citations: Data['citations'] }
 const { story, figure, anchor, citations } = Astro.props;
 const isMap = story.kind === 'map';
-const ratio = figure.kind !== 'placeholder' ? figure.width / figure.height : 1.85;
+const Diagram = isMap ? AtlanticMap : ShipAnatomy;
 ---
-
-<section
-  class:list={['visual-story', { 'visual-story-map': isMap }]}
-  aria-labelledby={`${anchor}-visual-title`}
-  data-visual-story
-  style={{ '--visual-ratio': ratio }}
->
+<section class:list={['visual-story', {'visual-story-map':isMap}]} aria-labelledby={`${anchor}-visual-title`} data-visual-story>
   <header class="visual-story-heading">
-    <p>{isMap ? 'Across the Atlantic' : 'A closer look'}</p>
+    <p>{isMap ? 'Across the Atlantic' : 'Three vessels, four perspectives'}</p>
     <h3 id={`${anchor}-visual-title`}>{isMap ? 'Routes, winds, and navigation' : 'Anatomy of a sailing ship'}</h3>
   </header>
   <div class="visual-story-layout">
-    <div class="visual-stage">
-      <ArtifactFigure figure={figure} anchor={anchor}>
-        {isMap
-          ? <AtlanticMap steps={story.steps} anchor={anchor} placeholder={figure.kind === 'placeholder'} />
-          : <VisualPins steps={story.steps} />}
-      </ArtifactFigure>
-      <p class="visual-stage-label" aria-hidden="true" data-stage-label></p>
+    <div class="visual-stage" aria-hidden="true">
+      <Diagram uid={`${anchor}-live`} />
+      <p class="visual-stage-label" data-stage-label>{story.steps[0].label}</p>
+      <p class="visual-caption" data-stage-caption>{story.steps[0].caption}</p>
     </div>
     <ol class="visual-steps">
-      {story.steps.map(({ label, description, sourceId }, index) => (
-        <li id={`${anchor}-step-${index + 1}`} class="visual-step" data-visual-step>
+      {story.steps.map(({label,description,sourceId,caption},index)=>(
+        <li id={`${anchor}-step-${index+1}`} class="visual-step" data-visual-step data-caption={caption}>
           <h4>{label}</h4>
+          <div class="visual-static"><Diagram state={index} uid={`${anchor}-static-${index}`} /></div>
           <p>{description}</p>
-          {sourceId && <FootnoteLink anchor={anchor} citation={citations.find(c => c.id === sourceId)!} />}
+          {sourceId && (citations.find(c=>c.id===sourceId)?.noteNumber ? <FootnoteLink anchor={anchor} citation={citations.find(c=>c.id===sourceId)!} /> : <a href={`#source-${anchor}--${sourceId}`}>Visual evidence for {label.toLowerCase()}</a>)}
+          {caption && <p class="visual-step-caption">{caption}</p>}
         </li>
       ))}
     </ol>
   </div>
+  <p class="visual-provenance">{figure.caption} {figure.kind !== 'placeholder' && <><a href={`#source-${anchor}--${figure.sourceId}`}>Visual sources and attribution</a></>}</p>
 </section>
-
 <script>
-  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  const wide = matchMedia('(min-width: 64rem) and (min-height: 44rem)');
-
-  if ('IntersectionObserver' in window) {
-    document.querySelectorAll<HTMLElement>('[data-visual-story]').forEach((story) => {
-      const steps = Array.from(story.querySelectorAll<HTMLElement>('[data-visual-step]'));
-      const label = story.querySelector<HTMLElement>('[data-stage-label]');
-      const overlays = story.querySelectorAll<HTMLElement | SVGElement>('[data-overlay-step]');
-      let current = -1;
-
-      const observer = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const index = steps.indexOf(entry.target as HTMLElement);
-          if (index === current) continue;
-          current = index;
-          story.dataset.enhanced = '';
-          if (label) label.textContent = steps[index].querySelector('h4')?.textContent ?? '';
-          steps.forEach((step, position) => step.classList.toggle('is-current', position === index));
-          overlays.forEach((overlay) => {
-            const position = Number(overlay.dataset.overlayStep);
-            overlay.classList.toggle('is-reached', position <= index);
-            overlay.classList.toggle('is-current', position === index);
-          });
-        }
-      }, { rootMargin: '-28% 0px -38% 0px' });
-
-      function sync() {
-        observer.disconnect();
-        current = -1;
-        delete story.dataset.enhanced;
-        if (motion.matches && wide.matches) steps.forEach((step) => observer.observe(step));
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  const media = gsap.matchMedia();
+  document.querySelectorAll<HTMLElement>('[data-visual-story]').forEach(story=>{
+    media.add('(min-width: 960px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)',()=>{
+      const steps=Array.from(story.querySelectorAll<HTMLElement>('[data-visual-step]'));
+      const stage=story.querySelector<HTMLElement>('.visual-stage')!;
+      const diagram=stage.querySelector<SVGElement>('[data-diagram]')!;
+      const label=stage.querySelector<HTMLElement>('[data-stage-label]')!;
+      const caption=stage.querySelector<HTMLElement>('[data-stage-caption]')!;
+      const scenes=Array.from(diagram.querySelectorAll<SVGElement>('[data-scene]'));
+      const features=Array.from(diagram.querySelectorAll<SVGElement>('[data-feature]'));
+      let active=-1;
+      story.dataset.enhanced='';
+      function select(index:number){
+        if(active===index)return; active=index; diagram.dataset.state=String(index);
+        label.textContent=steps[index].querySelector('h4')?.textContent??'';
+        caption.textContent=steps[index].dataset.caption??'';
+        steps.forEach((step,i)=>step.classList.toggle('is-current',i===index));
+        scenes.forEach(scene=>{const selected=Number(scene.dataset.scene)===index;gsap.to(scene,{opacity:selected?1:0,duration:.35,overwrite:true});});
+        features.forEach(feature=>gsap.to(feature,{opacity:Number(feature.dataset.feature)===index?1:.14,duration:.35,overwrite:true}));
+        const selectedPaths=diagram.querySelectorAll<SVGPathElement>(`[data-scene="${index}"] [data-draw]`);
+        selectedPaths.forEach(path=>{const length=path.getTotalLength();gsap.fromTo(path,{strokeDasharray:length,strokeDashoffset:length},{strokeDashoffset:0,duration:.85,ease:'power1.out',overwrite:true});});
       }
-
-      motion.addEventListener('change', sync);
-      wide.addEventListener('change', sync);
-      sync();
+      select(0);
+      const triggers=steps.map((step,index)=>ScrollTrigger.create({trigger:step,start:'top 55%',end:'bottom 55%',onEnter:()=>select(index),onEnterBack:()=>select(index),invalidateOnRefresh:true}));
+      const windPaths=diagram.querySelectorAll('[data-wind]');
+      const winds=windPaths.length ? gsap.to(windPaths,{strokeDashoffset:-36,duration:1.6,ease:'none',repeat:-1,paused:true}) : undefined;
+      const windTrigger=winds ? ScrollTrigger.create({trigger:steps[1],start:'top 65%',end:'bottom 25%',onToggle:self=>{if(self.isActive)winds?.play();else winds?.pause();}}) : undefined;
+      return ()=>{triggers.forEach(t=>t.kill());windTrigger?.kill();winds?.kill();gsap.killTweensOf([...scenes,...features]);diagram.querySelectorAll('[data-draw]').forEach(path=>gsap.killTweensOf(path));delete story.dataset.enhanced;steps.forEach(s=>s.classList.remove('is-current'));};
     });
-  }
+    // Mobile uses complete local frames; animate only the current frame, never hide its content.
+    media.add('(max-width: 959px) and (prefers-reduced-motion: no-preference)',()=>{
+      const tweens=Array.from(story.querySelectorAll<HTMLElement>('.visual-static')).map(frame=>gsap.fromTo(frame,{opacity:.82},{opacity:1,duration:.5,scrollTrigger:{trigger:frame,start:'top 85%',toggleActions:'play none none reverse'}}));
+      return ()=>tweens.forEach(t=>{t.scrollTrigger?.kill();t.revert();});
+    });
+  });
+  // Print CSS uses the complete static frames, independent of ScrollTrigger's active state.
+  window.addEventListener('afterprint',()=>ScrollTrigger.refresh());
 </script>

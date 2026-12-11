@@ -11,7 +11,7 @@ const { figure, anchor } = Astro.props;
 
 <figure class="artifact">
   <div class="artifact-media">
-    {figure.kind !== 'placeholder' ? (
+    {figure.kind !== 'placeholder' && figure.kind !== 'schematic' ? (
       <img src={figure.image} srcset={figure.srcSet} sizes="(min-width: 1024px) 100vw, 100vw" alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" decoding="async" />
     ) : (
       <div class="artifact-reserve" aria-hidden="true"></div>

@@ -8,19 +8,26 @@ visualStory:
   kind: map
   steps:
     - label: Trade routes
-      description: Iberian ports, Atlantic islands, the Caribbean, Brazil, West Africa, and the Cape of
-        Good Hope formed parts of distinct Portuguese and Spanish systems. The route to India also
-        passed through the Atlantic.
+      description: Lisbon and Seville anchor the Iberian connections shown here. The Canary Islands, Cape
+        Verde, the Caribbean, Brazil, West Africa, and the Cape of Good Hope belonged to distinct
+        Portuguese and Spanish systems. The route to India also passed through the Atlantic.
       sourceId: route-context
+      caption: "Gold: Portuguese connections. Blue: Spanish connections. Geographic locations; schematic
+        paths without voyage dates."
     - label: Wind patterns
       description: Northeasterly trade winds facilitated westward crossings; northern mid-latitude
         westerlies supported return passages towards Europe. Looping return routes exploited
         favourable winds. These are broad patterns, not a universal itinerary.
       sourceId: wind-context
+      caption: Blue arrows distinguish prevailing winds from the gold looping return. The volta do mar is
+        a principle, not a single fixed itinerary.
     - label: Navigation
-      description: Celestial observations, instruments, and reference tables helped pilots estimate
-        latitude beyond sight of land. They did not provide accurate longitude.
+      description: Mariners used astrolabes and quadrants to observe celestial altitude. Observations and
+        reference tables helped pilots estimate latitude beyond sight of land. These instruments
+        did not provide accurate longitude.
       sourceId: latitude-context
+      caption: "An example latitude parallel and a schematic observation: measured celestial altitude must
+        be interpreted with tables. No accurate longitude is implied."
 citations:
   - id: patch-1-1
     reference: "A. Teixeira da Mota, “Atlantic Winds and Ocean Currents in Portuguese Nautical Documents
@@ -65,16 +72,29 @@ citations:
       -distance-control.pdf."
     category: secondary
     noteNumber: 6
+  - id: atlantic-geography
+    category: image
+    reference: "Natural Earth, 1:110m land polygons, public domain. Plate carrée projection, clipped to
+      110°W–35°E and 45°S–65°N. Modern coastlines provide geographic context, not reconstructed
+      sixteenth-century shorelines. Geographic source: Natural Earth land polygons. Routes
+      are generalized from Bankoff, “Aeolian Empires,” 171–72; Mota, “Atlantic Winds,” synopsis;
+      celestial navigation from Law, online version, 9. Ports are located geographically; no exact
+      voyage is claimed."
+    url: https://www.naturalearthdata.com/about/terms-of-use/
 reviewTasks:
   - Review the thesis and navigation interpretation; refine Mota’s synopsis locator against the full
     article.
-  - Create a sourced schematic wind/route diagram; present broad circulation separately from voyage
-    tracks.
 figure:
-  kind: placeholder
-  caption: "Schematic reading framework: routes, winds, and navigation. No voyage tracks or geographic
-    positions are plotted."
+  kind: schematic
+  caption: "Custom Atlantic map: geographically projected modern coastlines with generalized
+    sixteenth-century connections, prevailing winds, and a conceptual latitude demonstration. Routes
+    are schematic, not voyage tracks."
+  credit: Made with Natural Earth 1:110m land data; custom SVG, HTST 452 project.
+  rights: Geographic data public domain. Original diagram; historical interpretation follows the cited
+    research.
+  sourceId: atlantic-geography
 ---
+
 
 Developments in shipbuilding and navigation shaped the sixteenth-century Atlantic economy by expanding the geographical reach, carrying capacity and military protection of maritime commerce. Caravels supported exploration and coastal connections; carracks carried merchandise across long ocean routes; and galleons helped protect shipping and extend naval power. Knowledge of winds, currents and latitude enabled these vessels to operate across increasingly regular routes. As commercial networks expanded, valuable cargoes created incentives for maritime raiding and encouraged investment in armed shipping. The three vessel types had overlapping functions, and their designs evolved in response to changing commercial and military demands.
 

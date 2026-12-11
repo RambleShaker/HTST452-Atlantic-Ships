@@ -184,3 +184,73 @@
 }
 /* Documentary facsimile stays at its native size rather than becoming a blurry full-width banner. */
 #chapter-portuguese-exploration > .chapter-inner > .artifact { max-width: 31.25rem; }
+
+/* Documentary scrollytelling: complete state frames are the baseline. */
+.visual-story .visual-story-layout { display: block; }
+.visual-story .visual-stage { display: none; }
+.visual-story .visual-steps { margin: 0; }
+.visual-story .visual-step { min-height: 0; padding-block: 1.4rem 2rem; }
+.visual-static { margin-block: 1rem; }
+.narrative-svg { display: block; width: 100%; height: auto; max-height: 72svh; }
+.narrative-svg text { font: 18px var(--display); fill: #dde4e9; }
+.narrative-svg .map-disclaimer { font-size: 15px; fill: #c1d3de; }
+.narrative-svg .diagram-scene { opacity: 0; }
+.narrative-svg .diagram-scene.is-selected { opacity: 1; }
+.geo-grid path { stroke: #c2deed18; fill: none; }
+.geo-grid text { font-size: 14px; fill: #aebdc5; }
+.geo-land path { fill: #31444b; stroke: #74858b; stroke-width: .7; }
+.geo-labels text { fill: #b5c7cc; font-size: 16px; letter-spacing: 1px; }
+.geo-labels .ocean-label { fill: #627e8b; font-size: 26px; letter-spacing: 6px; }
+.portuguese-route, .spanish-route, .wind-stream, .volta-route, .latitude-line, .celestial path, .instruments path, .instruments circle { fill: none; stroke-width: 3; }
+.portuguese-route, .volta-route { stroke: #f7d49a; }
+.spanish-route, .wind-stream { stroke: #a3d9fc; }
+.wind-stream { stroke-dasharray: 10 8; stroke-width: 4; }
+.volta-route { stroke-dasharray: 5 5; }
+.latitude-line { stroke: #f7d49a; stroke-dasharray: 6 5; }
+.port circle { fill: #f7d49a; stroke: #10191f; stroke-width: 2; }
+.port text { font-size: 17px; paint-order: stroke; stroke: #10191f; stroke-width: 4px; }
+.map-labels { fill: #eef2f4; }
+.diagram-key text, text.diagram-key { font-size: 16px; }
+.diagram-key path { stroke-width: 3; }
+.navigation-panel { fill: #10191f; stroke: #637985; }
+.celestial, .instruments { stroke: #f7d49a; fill: #f7d49a; }
+.celestial .horizon { stroke: #99acb6; }
+.celestial text, .instruments text { stroke: none; fill: #eef2f4; font-size: 18px; }
+.ship-water { fill: none; stroke: #7292a0; stroke-width: 1; }
+.ship-shell { fill: #26373f; stroke: #b7c8cd; stroke-width: 2; }
+.ship-feature { opacity: .16; }
+.ship-feature.is-highlighted { opacity: 1; }
+.sail { fill: #f7d49a; fill-opacity: .7; stroke: #f7d49a; stroke-width: 2; }
+.mast, .yard, .hull-planks, .cannon { fill: none; stroke: #f7d49a; stroke-width: 3; }
+.hull-highlight { fill: #a3d9fc; fill-opacity: .18; stroke: #a3d9fc; stroke-width: 4; }
+.hold-space { fill: #a3d9fc; fill-opacity: .35; stroke: #a3d9fc; stroke-width: 2; }
+.cargo-block { fill: #f7d49a; }
+.armament-feature rect { fill: #f7d49a; }
+.narrative-svg .vessel-name { fill: #fafafa; font-weight: 650; font-size: 25px; }
+.narrative-svg .vessel-subtitle { fill: #bdcdd4; font-size: 17px; }
+.visual-caption, .visual-provenance, .visual-step p.visual-step-caption { font: .85rem/1.55 var(--display); color: #c1d3de; }
+.visual-provenance { margin-block-start: 1.5rem; border-block-start: 1px solid #50606a; padding-block-start: 1rem; }
+.visual-step p.visual-step-caption { margin-block-start: .8rem; }
+@media (min-width: 960px) and (min-height: 650px) {
+  [data-enhanced] .visual-story-layout { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 2rem; }
+  [data-enhanced] .visual-stage { display: block; position: sticky; top: calc(var(--header-height) + .8rem); }
+  [data-enhanced] .visual-static { display: none; }
+  [data-enhanced] .visual-step { min-height: 42svh; padding-block: 1.5rem; }
+  [data-enhanced] .visual-step:last-child { min-height: 74svh; }
+  [data-enhanced] .visual-stage-label { display: block; margin-block: .6rem .3rem; font-size: 1.35rem; }
+  [data-enhanced] .narrative-svg { max-height: 55svh; }
+}
+@media (max-width: 959px) {
+  .visual-story { padding: 1.2rem; }
+  .visual-static { margin-inline: -.5rem; }
+  .narrative-svg { max-height: none; }
+}
+@media print {
+  .visual-story { color: #171819; background: white; padding: 0; break-inside: auto; }
+  .visual-story .visual-story-layout { display: block !important; }
+  .visual-story .visual-stage { display: none !important; }
+  .visual-story .visual-static { display: block !important; opacity: 1 !important; }
+  .visual-story .visual-step { min-height: 0 !important; break-inside: avoid; }
+  .visual-story .visual-step p, .visual-story .visual-provenance { color: #171819; }
+  .visual-story .narrative-svg { max-height: 14cm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

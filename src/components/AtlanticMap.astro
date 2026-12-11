@@ -1,34 +1,57 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import VisualPins from './VisualPins.astro';
-
-type Steps = NonNullable<CollectionEntry<'chapters'>['data']['visualStory']>['steps'];
-interface Props { steps: Steps; anchor: string; placeholder: boolean }
-const { steps, anchor, placeholder } = Astro.props;
+import land from '../data/atlantic-land.json';
+interface Props { state?: number; uid: string }
+const { state = 0, uid } = Astro.props;
+const xy = (lon: number, lat: number) => [40 + (lon + 110) * 5, 35 + (65 - lat) * 5];
+const ports = [
+  {name:'Lisbon',lon:-9.14,lat:38.72,dx:-8,dy:-13},
+  {name:'Seville',lon:-5.98,lat:37.39,dx:10,dy:19},
+  {name:'Canary Is.',lon:-16,lat:28,dx:8,dy:20},
+  {name:'Cape Verde',lon:-24,lat:15,dx:-110,dy:8},
+  {name:'Azores',lon:-28,lat:38,dx:-70,dy:-10},
+];
 ---
-
-{placeholder ? (
-  <div class="map-grid" aria-hidden="true"><span>Atlantic circulation · Schematic reading framework</span></div>
-) : (
-  <>
-    <svg class="map-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        {(['route', 'wind'] as const).map((kind) => (
-          <marker id={`${anchor}-arrow-${kind}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto">
-            <path d="M 0 0 L 10 5 L 0 10 Z" fill={kind === 'wind' ? '#a3d9fc' : '#f7d49a'} />
-          </marker>
-        ))}
-      </defs>
-      {steps.map(({ overlay }, index) => overlay && overlay.kind !== 'pin' && (
-        <polyline
-          class:list={['map-path', `map-path-${overlay.kind}`]}
-          data-overlay-step={index}
-          points={overlay.points.map(([x, y]) => `${x},${y}`).join(' ')}
-          marker-end={`url(#${anchor}-arrow-${overlay.kind})`}
-          vector-effect="non-scaling-stroke"
-        />
-      ))}
-    </svg>
-    <VisualPins steps={steps} />
-  </>
-)}
+<svg class="narrative-svg atlantic-svg" viewBox="0 0 805 680" role="img" aria-labelledby={`${uid}-title ${uid}-desc`} data-diagram data-state={state}>
+  <title id={`${uid}-title`}>Atlantic routes, wind circulation, and navigation</title>
+  <desc id={`${uid}-desc`}>Geographically projected coastlines with schematic Portuguese and Spanish connections, prevailing northern Atlantic winds, and an explanation of celestial latitude observations. Lines indicate broad connections, not exact voyages.</desc>
+  <defs>
+    <marker id={`${uid}-gold`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#f7d49a" /></marker>
+    <marker id={`${uid}-blue`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a3d9fc" /></marker>
+  </defs>
+  <rect width="805" height="680" rx="6" fill="#10191f" />
+  <g class="geo-grid">
+    {[-90,-60,-30,0,30].map(lon=><><path d={`M${xy(lon,65)[0]} 35V585`}/><text x={xy(lon,65)[0]} y="24">{Math.abs(lon)}°{lon<0?'W':lon>0?'E':''}</text></>)}
+    {[-30,0,30,60].map(lat=><><path d={`M40 ${xy(0,lat)[1]}H765`}/><text x="8" y={xy(0,lat)[1]+6}>{Math.abs(lat)}°{lat<0?'S':lat>0?'N':''}</text></>)}
+  </g>
+  <g class="geo-land">{land.paths.map(d=><path d={d}/>)}</g>
+  <g class="geo-labels"><text x="64" y="168">N. AMERICA</text><text x="220" y="430">S. AMERICA</text><text x="670" y="158">EUROPE</text><text x="675" y="350">AFRICA</text><text x="260" y="295" class="ocean-label">ATLANTIC</text></g>
+  <g data-scene="0" class:list={['diagram-scene',{'is-selected':state===0}]}>
+    <g class="portuguese-route" marker-end={`url(#${uid}-gold)`}>
+      <path data-draw d="M544 166 Q510 210 470 285 Q440 340 465 420 Q485 500 564 540 Q615 576 680 536 Q718 525 747 536" />
+      <path data-draw d="M544 166 Q470 245 430 345 Q420 375 415 400" />
+    </g>
+    <g class="spanish-route" marker-end={`url(#${uid}-blue)`}><path data-draw d="M560 173 Q550 207 510 220 Q370 210 250 271 Q224 268 210 270"/></g>
+    <g class="map-labels"><text x="152" y="306">Caribbean</text><text x="375" y="440">Brazil</text><text x="555" y="320">West Africa</text><text x="611" y="564">Cape of Good Hope</text><text x="652" y="510">Towards India →</text></g>
+    {ports.filter(p=>p.name!=='Azores').map(p=><g class="port"><circle cx={xy(p.lon,p.lat)[0]} cy={xy(p.lon,p.lat)[1]} r="4"/><text x={xy(p.lon,p.lat)[0]+p.dx} y={xy(p.lon,p.lat)[1]+p.dy}>{p.name}</text></g>)}
+    <g class="diagram-key"><path d="M48 620H80" stroke="#f7d49a"/><text x="90" y="627">Portuguese connections</text><path d="M410 620H442" stroke="#a3d9fc"/><text x="452" y="627">Spanish connections</text></g>
+  </g>
+  <g data-scene="1" class:list={['diagram-scene',{'is-selected':state===1}]}>
+    <g class="wind-stream" marker-end={`url(#${uid}-blue)`}>
+      <path data-wind d="M290 120Q380 90 475 125"/><path data-wind d="M275 150Q365 120 465 150"/>
+      <path data-wind d="M460 235Q395 262 322 282"/><path data-wind d="M455 265Q395 292 335 310"/>
+    </g>
+    <path class="volta-route" data-draw d="M470 285Q350 205 420 170Q480 140 544 166" marker-end={`url(#${uid}-gold)`}/>
+    <g class="map-labels"><text x="284" y="83">Westerlies · towards Europe</text><text x="266" y="350">NE trades · towards the southwest</text><text x="310" y="205">Looping return</text><text x="274" y="232">volta do mar · schematic</text></g>
+    {ports.filter(p=>['Lisbon','Azores','Cape Verde'].includes(p.name)).map(p=><g class="port"><circle cx={xy(p.lon,p.lat)[0]} cy={xy(p.lon,p.lat)[1]} r="4"/><text x={xy(p.lon,p.lat)[0]+p.dx} y={xy(p.lon,p.lat)[1]+p.dy}>{p.name}</text></g>)}
+    <text class="diagram-key" x="48" y="627">Blue: prevailing winds · Gold: a generalized return loop</text>
+  </g>
+  <g data-scene="2" class:list={['diagram-scene',{'is-selected':state===2}]}>
+    <path class="latitude-line" data-draw d="M40 210H765"/><text class="map-labels" x="52" y="198">30° N · an example parallel, not a voyage position</text>
+    <rect x="72" y="280" width="655" height="300" rx="8" class="navigation-panel"/>
+    <g class="celestial"><path d="M103 467H405" class="horizon"/><path data-draw d="M140 467L370 322"/><path d="M215 467A75 75 0 0 0 204 425"/><circle cx="140" cy="467" r="6"/><path d="M370 308V336M356 322H384"/><text x="105" y="502">Horizon</text><text x="257" y="395">Observed altitude</text><text x="285" y="303">Celestial body</text></g>
+    <g class="instruments"><circle cx="532" cy="370" r="42"/><circle cx="532" cy="315" r="8"/><path d="M490 370H574M532 328V412M505 397L559 343"/><text x="477" y="440">Astrolabe</text><path d="M636 330V410A80 80 0 0 1 556 330Z" transform="translate(58 0)"/><path d="M694 330L670 405"/><text x="625" y="470">Quadrant</text></g>
+    <text class="map-labels" x="103" y="550">Observation + astronomical tables → latitude estimate</text>
+    <text class="diagram-key" x="48" y="627">Instruments schematic · latitude, not accurate longitude</text>
+  </g>
+  <text class="map-disclaimer" x="40" y="665">Plate carrée · Natural Earth coastlines · routes and wind arrows schematic</text>
+</svg>
