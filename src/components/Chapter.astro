@@ -26,13 +26,13 @@ const Heading = nested ? 'h3' : 'h2';
   <div class="wrap chapter-inner">
     {intro ? (
       <ShipIntroduction figure={intro} anchor={data.anchor}>
-        {data.status === 'placeholder' && <p class="placeholder-label">Research placeholder</p>}
+        {data.status !== 'researched' && <p class="placeholder-label">{data.status === 'draft' ? 'Research draft · Review pending' : 'Research placeholder'}</p>}
         <Heading id={`${id}-title`}>{data.title}</Heading>
         <p class="chapter-lede">{data.summary}</p>
       </ShipIntroduction>
     ) : (
       <header class="chapter-heading reveal">
-        {data.status === 'placeholder' && <p class="placeholder-label">Research placeholder</p>}
+        {data.status !== 'researched' && <p class="placeholder-label">{data.status === 'draft' ? 'Research draft · Review pending' : 'Research placeholder'}</p>}
         <Heading id={`${id}-title`}>{data.title}</Heading>
         <p class="chapter-lede">{data.summary}</p>
       </header>
@@ -43,7 +43,14 @@ const Heading = nested ? 'h3' : 'h2';
       <Content />
     </div>
     {story && data.figure && <StickyExplanation story={story} figure={data.figure} anchor={data.anchor} />}
-    {data.comparison && <ShipComparison comparison={data.comparison} anchor={data.anchor} />}
+    {data.comparison && <ShipComparison comparison={data.comparison} anchor={data.anchor} citations={data.citations} />}
+    {data.gallery.map((figure) => <ArtifactFigure figure={figure} anchor={data.anchor} />)}
+    {data.reviewTasks.length > 0 && (
+      <aside class="research-tasks reading" aria-label={`Research tasks for ${data.title}`}>
+        <h4>Research tasks</h4>
+        <ul>{data.reviewTasks.map((task) => <li>{task}</li>)}</ul>
+      </aside>
+    )}
   </div>
   <slot />
 </article>

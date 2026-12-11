@@ -11,6 +11,7 @@ const sections = chapters.filter(({ data }) => !data.parent);
 const bibliographies = entries.filter(({ data }) => data.role === 'bibliography');
 const anchors = new Set<string>();
 const orders = new Set<number>();
+const noteNumbers = new Set<number>();
 const children = new Map<string, CollectionEntry<'chapters'>[]>();
 
 if (bibliographies.length > 1) throw new Error('Use a single bibliography Markdown file.');
@@ -19,6 +20,12 @@ for (const entry of entries) {
   const { data } = entry;
   if (anchors.has(data.anchor) || orders.has(data.order)) {
     throw new Error(`Duplicate chapter anchor or order in "${data.title}".`);
+  }
+  for (const citation of data.citations) {
+    if (citation.noteNumber) {
+      if (noteNumbers.has(citation.noteNumber)) throw new Error(`Duplicate footnote number ${citation.noteNumber}.`);
+      noteNumbers.add(citation.noteNumber);
+    }
   }
   anchors.add(data.anchor);
   orders.add(data.order);
@@ -34,7 +41,7 @@ for (const entry of entries) {
 ---
 
 <BaseLayout>
-  <Hero prototype={entries.some(({ data }) => data.status === 'placeholder')} />
+  <Hero prototype={entries.some(({ data }) => data.status !== 'researched')} />
 
   <div id="chapters">
     {sections.map((chapter) => (

@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  citation: CollectionEntry<'chapters'>['data']['citations'][number];
+  anchor: string;
+}
+
+const { citation, anchor } = Astro.props;
+---
+
+<sup><a
+  id={`ref-${anchor}-${citation.id}`}
+  href={`#source-${anchor}--${citation.id}`}
+  aria-label={`Footnote ${citation.noteNumber ?? citation.id}`}
+>{citation.noteNumber ?? citation.id}</a></sup>

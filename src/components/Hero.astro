@@ -19,7 +19,7 @@ const { title, summary, image, imagePlaceholder } = exhibition.hero;
     <img src={image.src} alt={image.alt} width={image.width} height={image.height} fetchpriority="high" />
     <figcaption class="wrap">
       {image.caption}
-      {image.kind === 'historical' && (
+      {image.kind !== 'illustrative' && (
         <> · {image.credit} · <a href="#source-cover">Image credit</a></>
       )}
     </figcaption>

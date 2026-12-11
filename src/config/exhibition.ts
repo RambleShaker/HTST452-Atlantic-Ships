@@ -5,7 +5,7 @@ export type HeroImage = {
   caption: string;
 } & (
   | { kind: 'illustrative'; alt: '' }
-  | { kind: 'historical'; alt: string; credit: string; rights: string; locator?: string; sourceUrl: `http${'' | 's'}://${string}` }
+  | { kind: 'historical' | 'supplied'; alt: string; credit: string; rights: string; locator?: string; sourceUrl: `http${'' | 's'}://${string}` }
 );
 
 interface Exhibition {
@@ -33,7 +33,17 @@ export const exhibition: Exhibition = {
   description: 'An HTST 452 research exhibition on the caravel, carrack, and galleon in the sixteenth-century Atlantic.',
   hero: {
     title,
-    imagePlaceholder: 'Verified sixteenth-century Atlantic imagery',
+    image: {
+      kind: 'supplied',
+      src: '/images/grace/image1.png',
+      width: 500,
+      height: 432,
+      alt: 'Painting of a sailing ship at sea with a red flag.',
+      caption: 'Cover image supplied in Grace’s workbook. Full title, date, institution, and rights pending.',
+      credit: 'Cornelis Verbeeck, attribution supplied in the workbook.',
+      rights: 'Usage rights pending verification.',
+      sourceUrl: 'https://www.worldhistory.org/Spanish_Galleon/',
+    },
     summary: 'How did technological advancements in shipbuilding and navigation shape Atlantic trade networks during the sixteenth century?',
   },
   navigation: [

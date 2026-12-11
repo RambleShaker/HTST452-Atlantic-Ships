@@ -167,7 +167,7 @@ h1, h2 { text-wrap: balance; overflow-wrap: anywhere; }
   background: #eeefef;
 }
 .sources h2 { font-size: clamp(2.65rem, 5vw, 4.5rem); }
-.bibliography-note { margin-block-start: 1.25rem; color: var(--muted); line-height: 1.6; }
+.bibliography-note { margin-block-start: 1.25rem; color: var(--muted); line-height: 1.6; overflow-wrap: anywhere; }
 .source-group { margin-block-start: 2rem; line-height: 1.65; overflow-wrap: anywhere; }
 .source-group h3 { margin-block-end: .5rem; font-size: 1rem; }
 .source-group ul { margin: 0; padding-inline-start: 1.2rem; }
@@ -295,4 +295,22 @@ h1, h2 { text-wrap: balance; overflow-wrap: anywhere; }
 
 @media (min-width: 64rem) and (min-height: 44rem) {
   .chapter-sticky .ship-comparison { grid-column: 1 / -1; }
+}
+
+.research-tasks { margin-block: 2rem; padding-block: 1rem; border-block: 1px solid var(--line); font-size: .94rem; line-height: 1.65; }
+.research-tasks h4 { margin-block: 0 .5rem; }
+.research-tasks ul { padding-inline-start: 1.25rem; }
+.chapter-sticky .research-tasks { color: var(--silver); }
+.review-label { font-size: .85em; }
+.prose sup, .ship-comparison sup { font: .7em var(--display); margin-inline-start: .15em; }
+.footnotes { margin-block-end: 4rem; }
+.footnotes ol { padding-inline-start: 1.8rem; margin-block-start: 1.5rem; }
+.footnotes li { margin-block: .9rem; line-height: 1.6; overflow-wrap: anywhere; }
+.footnotes li:target { outline: 1px solid currentColor; outline-offset: .35rem; }
+.note-backlink { padding-inline: .2rem; }
+.bibliography-note h3 { margin-block: 1.5rem .8rem; }
+.bibliography-note p { margin-block: .7rem; line-height: 1.65; padding-inline-start: 1.25rem; text-indent: -1.25rem; }
+.ship-intro-art img { image-rendering: auto; }
+@media (min-width: 64rem) and (min-height: 44rem) {
+  .chapter-sticky > .chapter-inner > .research-tasks { grid-column: 1 / -1; }
 }

@@ -12,7 +12,7 @@ interface Props {
 }
 const { story, figure, anchor } = Astro.props;
 const isMap = story.kind === 'map';
-const ratio = figure.kind === 'historical' ? figure.width / figure.height : 1.85;
+const ratio = figure.kind !== 'placeholder' ? figure.width / figure.height : 1.85;
 ---
 
 <section

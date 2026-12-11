@@ -1,13 +1,15 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import FootnoteLink from './FootnoteLink.astro';
 import { comparisonMetrics, ships } from '../config/comparison';
 
 interface Props {
   comparison: NonNullable<CollectionEntry<'chapters'>['data']['comparison']>;
   anchor: string;
+  citations: CollectionEntry<'chapters'>['data']['citations'];
 }
 
-const { comparison, anchor } = Astro.props;
+const { comparison, anchor, citations } = Astro.props;
 const metrics = Object.keys(comparisonMetrics) as (keyof typeof comparisonMetrics)[];
 const vessels = Object.keys(ships) as (keyof typeof ships)[];
 ---
@@ -27,7 +29,15 @@ const vessels = Object.keys(ships) as (keyof typeof ships)[];
           const cell = comparison[metric][ship];
           return (
             <td headers={`${anchor}-ship-${ship} ${anchor}-metric-${metric}`}>
-              {cell ? <a href={`#source-${anchor}--${cell.sourceId}`}>{cell.text}</a> : <span>Evidence pending</span>}
+              {cell ? (
+                <>
+                  {cell.review && <strong class="review-label">Review required. </strong>}
+                  {cell.text}
+                  {(cell.sourceIds ?? [cell.sourceId]).map((id) => (
+                    <FootnoteLink anchor={anchor} citation={citations.find((citation) => citation.id === id)!} />
+                  ))}
+                </>
+              ) : <span>Research task. Evidence pending.</span>}
             </td>
           );
         })}

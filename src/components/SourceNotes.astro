@@ -14,23 +14,44 @@ const references = chapters.flatMap(({ data }) => data.citations.map((citation) 
   ...citation,
   anchor: `source-${data.anchor}--${citation.id}`,
 })));
+const notes = references.filter((citation) => citation.noteNumber).sort((a, b) => a.noteNumber! - b.noteNumber!);
+const bibliographyReferences = references.filter((citation) => !citation.noteNumber);
 const groups = [
   { key: 'primary', title: 'Primary sources', pending: 'Archival records, editions, and source excerpts pending.' },
   { key: 'secondary', title: 'Secondary sources', pending: 'Scholarship on the vessels, navigation, trade, and raiding pending.' },
   { key: 'image', title: 'Image attribution', pending: 'Catalog records, credits, and rights information pending.' },
 ] as const;
-const sourceGroups = references.some(({ category }) => !category)
-  ? [...groups, { key: undefined, title: 'Other sources', pending: '' }]
-  : groups;
+const sentence = (value: string) => /[.!?]$/.test(value.trim()) ? value.trim() : `${value.trim()}.`;
+const sourceGroups = groups.filter(({ key }) => key === 'image' || bibliographyReferences.some(({ category }) => category === key));
 ---
 
 <section id="sources" class="sources" aria-labelledby="sources-title">
   <div class="reading">
+    {notes.length > 0 && (
+      <section class="footnotes" aria-labelledby="footnotes-title">
+        <h2 id="footnotes-title">Notes</h2>
+        <ol>
+          {notes.map(({ anchor, noteNumber, reference, locator, url }) => (
+            <li id={anchor} value={noteNumber}>
+              {reference}{locator && <> · {locator}</>}
+              {url && <> <a href={url}>Source record</a>.</>}
+              {' '}<a class="note-backlink" href={`#ref-${anchor.replace('source-', '').replace('--', '-')}`} aria-label={`Return to footnote ${noteNumber}`}>↩</a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
     <h2 id="sources-title">{bibliography?.data.title ?? 'Bibliography'}</h2>
     {BibliographyContent && <div class="bibliography-note"><BibliographyContent /></div>}
+    {bibliography && bibliography.data.reviewTasks.length > 0 && (
+      <aside class="research-tasks" aria-label="Research tasks for Bibliography">
+        <h4>Research tasks</h4>
+        <ul>{bibliography.data.reviewTasks.map((task) => <li>{task}</li>)}</ul>
+      </aside>
+    )}
     {sourceGroups.map(({ key, title, pending }) => {
-      const sources = references.filter(({ category }) => category === key);
-      const cover = key === 'image' && image?.kind === 'historical' ? image : undefined;
+      const sources = bibliographyReferences.filter(({ category }) => category === key);
+      const cover = key === 'image' && image && image.kind !== 'illustrative' ? image : undefined;
       return (
         <div class="source-group">
           <h3>{title}</h3>
@@ -38,7 +59,7 @@ const sourceGroups = references.some(({ category }) => !category)
             <ul>
               {cover && (
                 <li id="source-cover">
-                  <a href={cover.sourceUrl}>{cover.caption}</a>. {cover.credit}. {cover.locator && <>{cover.locator}. </>}{cover.rights}.
+                  <a href={cover.sourceUrl}>{sentence(cover.caption)}</a> {sentence(cover.credit)} {cover.locator && <>{sentence(cover.locator)} </>}{sentence(cover.rights)}
                 </li>
               )}
               {sources.map(({ anchor, reference, locator, url }) => (

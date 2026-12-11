@@ -11,7 +11,7 @@ const { figure, anchor } = Astro.props;
 
 <figure class="artifact">
   <div class="artifact-media">
-    {figure.kind === 'historical' ? (
+    {figure.kind !== 'placeholder' ? (
       <img src={figure.image} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" decoding="async" />
     ) : (
       <div class="artifact-reserve" aria-hidden="true"></div>
@@ -21,7 +21,7 @@ const { figure, anchor } = Astro.props;
   <figcaption>
     {figure.kind === 'placeholder' && <strong>Image placeholder. </strong>}
     {figure.caption}
-    {figure.kind === 'historical' && (
+    {figure.kind !== 'placeholder' && (
       <span class="figure-credit">
         {figure.credit} · {figure.rights} · <a href={`#source-${anchor}--${figure.sourceId}`}>Source note</a>
       </span>

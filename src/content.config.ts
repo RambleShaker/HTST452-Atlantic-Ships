@@ -8,6 +8,7 @@ const key = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const citation = z.object({
   id: key,
   reference: text,
+  noteNumber: z.number().int().positive().optional(),
   category: z.enum(['primary', 'secondary', 'image']).optional(),
   locator: text.optional(),
   url: z.url({ protocol: /^https?$/ }).optional(),
@@ -19,7 +20,7 @@ const figure = z.discriminatedUnion('kind', [
     caption: text,
   }),
   z.object({
-    kind: z.literal('historical'),
+    kind: z.enum(['historical', 'supplied']),
     image: z.string().regex(/^\/images\/[a-zA-Z0-9][a-zA-Z0-9._/-]*\.(avif|webp|jpe?g|png)$/),
     alt: text,
     width: z.number().int().positive(),
@@ -46,7 +47,7 @@ const quote = z.discriminatedUnion('kind', [
 
 const comparison = z.record(
   z.enum(Object.keys(comparisonMetrics) as (keyof typeof comparisonMetrics)[]),
-  z.record(z.enum(Object.keys(ships) as (keyof typeof ships)[]), z.object({ text, sourceId: key }).nullable()),
+  z.record(z.enum(Object.keys(ships) as (keyof typeof ships)[]), z.object({ text, sourceId: key, sourceIds: z.array(key).optional(), review: z.boolean().default(false) }).nullable()),
 );
 
 const point = z.tuple([z.number().min(0).max(100), z.number().min(0).max(100)]);
@@ -73,7 +74,9 @@ const chapter = z.object({
   role: z.enum(['narrative', 'bibliography']).default('narrative'),
   title: text,
   summary: text,
-  status: z.enum(['placeholder', 'researched']),
+  status: z.enum(['placeholder', 'draft', 'researched']),
+  reviewTasks: z.array(text).default([]),
+  gallery: z.array(figure).default([]),
   figure: figure.optional(),
   presentation: z.enum(['article', 'ship-intro']).default('article'),
   visualStory: visualStory.optional(),
@@ -81,7 +84,7 @@ const chapter = z.object({
   comparison: comparison.optional(),
   layout: z.enum(['inline', 'sticky']).default('inline'),
   citations: z.array(citation).default([]),
-}).superRefine(({ role, status, citations, figure, quote, comparison, presentation, visualStory }, ctx) => {
+}).superRefine(({ role, status, citations, figure, quote, comparison, presentation, visualStory, gallery }, ctx) => {
   const ids = new Set<string>();
   citations.forEach(({ id }, index) => {
     if (ids.has(id)) {
@@ -94,8 +97,14 @@ const chapter = z.object({
     ctx.addIssue({ code: 'custom', path: ['citations'], message: 'Researched chapters require at least one citation.' });
   }
 
-  if (figure?.kind === 'historical' && !ids.has(figure.sourceId)) {
+  if (figure && figure.kind !== 'placeholder' && !ids.has(figure.sourceId)) {
     ctx.addIssue({ code: 'custom', path: ['figure', 'sourceId'], message: 'The figure must reference a citation in this chapter.' });
+  }
+
+  for (const item of gallery) {
+    if (item.kind !== 'placeholder' && !ids.has(item.sourceId)) {
+      ctx.addIssue({ code: 'custom', path: ['gallery'], message: 'Each image must reference a citation in this chapter.' });
+    }
   }
 
   if (quote?.kind === 'historical' && !citations.some(({ id, category }) => id === quote.sourceId && category === 'primary')) {
@@ -104,7 +113,7 @@ const chapter = z.object({
 
   for (const [metric, vessels] of Object.entries(comparison ?? {})) {
     for (const [ship, cell] of Object.entries(vessels)) {
-      if (cell && !ids.has(cell.sourceId)) {
+      if (cell && [cell.sourceId, ...(cell.sourceIds ?? [])].some((id) => !ids.has(id))) {
         ctx.addIssue({ code: 'custom', path: ['comparison', metric, ship, 'sourceId'], message: 'The comparison must reference a citation in this chapter.' });
       }
       if (!cell && status === 'researched') {
