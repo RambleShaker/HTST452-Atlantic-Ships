@@ -34,7 +34,7 @@ def inline(p,markup,notes=False):
   text(e.text,italic,bold)
   for child in e:
    walk(child,italic,bold);text(child.tail,italic,bold)
-  if e.tag=='a' and 'source-record' in (e.get('class') or ''):text(' ('+e.get('href','')+')',italic,bold)
+  if not notes and e.tag=='a' and 'source-record' in (e.get('class') or ''):text(' ('+e.get('href','')+')',italic,bold)
  walk(root)
  return p
 expected=[]

@@ -37,6 +37,8 @@ try {
       staticFrames: document.querySelectorAll('.visual-static').length,
       visibleStaticFrames: Array.from(document.querySelectorAll('.visual-static')).filter(el => getComputedStyle(el).display !== 'none').length,
       notes: document.querySelectorAll('.footnotes li').length,
+      externalNoteLinks: document.querySelectorAll('.section-notes a[href^="http"]').length,
+      noteUrlText: Array.from(document.querySelectorAll('.section-notes li')).filter(n => /https?:\/\/|doi\.org|Source record/i.test(n.textContent)).length,
       references: refs.length,
       brokenReferences: refs.filter(a => !document.getElementById(a.hash.slice(1))).length,
       duplicateIds: ids.filter((id, i) => ids.indexOf(id) !== i),
@@ -51,7 +53,7 @@ try {
       brokenInternalLinks: Array.from(document.querySelectorAll('a[href^="#"]')).filter(a => !document.getElementById(a.hash.slice(1))).length,
     };
   });
-  if (errors.length || checks.brokenImages || checks.brokenReferences || checks.duplicateIds.length || checks.visibleStaticFrames !== 7 || !checks.noteSequenceValid || checks.incorrectReferenceNumbers || checks.unreferencedNotes || checks.nonSuperscriptReferences || checks.duplicatedPrintUrls || checks.brokenInternalLinks || !checks.authorsVisible) throw Error(JSON.stringify({ errors, checks }));
+  if (checks.externalNoteLinks || checks.noteUrlText || errors.length || checks.brokenImages || checks.brokenReferences || checks.duplicateIds.length || checks.visibleStaticFrames !== 7 || !checks.noteSequenceValid || checks.incorrectReferenceNumbers || checks.unreferencedNotes || checks.nonSuperscriptReferences || checks.duplicatedPrintUrls || checks.brokenInternalLinks || !checks.authorsVisible) throw Error(JSON.stringify({ errors, checks }));
   await page.pdf({
     path: output, preferCSSPageSize: true, printBackground: true, displayHeaderFooter: true,
     headerTemplate: '<span></span>',

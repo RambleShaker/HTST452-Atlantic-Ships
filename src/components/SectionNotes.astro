@@ -9,7 +9,6 @@ const format = (text: string) => text.replace(/&/g,'&amp;').replace(/</g,'&lt;')
   <ol start={notes[0].noteNumber}>
     {notes.map(c => <li id={`source-${chapter.data.anchor}--${c.id}`} value={c.noteNumber}>
       <span set:html={format(c.reference)} />{c.locator && <>, {c.locator}</>}
-      {c.url && <> <a class="source-record" href={c.url}>Source record</a>.</>}
       {' '}<a class="note-backlink" href={`#ref-${chapter.data.anchor}-${c.id}`} aria-label={`Return to footnote ${c.noteNumber}`}>↩</a>
     </li>)}
   </ol>
