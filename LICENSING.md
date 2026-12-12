@@ -8,7 +8,7 @@ The [MIT licence](LICENSE) covers original implementation code, styles and build
 
 ## Academic content and original visual work
 
-The historical narrative and interpretation are by **Gavin Graham and Grace Faucer**, University of Calgary, HTST 452, Fall 2026. No new open-content licence is granted for this jointly authored writing. Authors retain their rights; reuse beyond applicable legal exceptions requires permission from the relevant rights holders.
+The historical narrative and interpretation are by **Gavin Graham and Grace Faucher**, University of Calgary, HTST 452, Fall 2026. No new open-content licence is granted for this jointly authored writing. Authors retain their rights; reuse beyond applicable legal exceptions requires permission from the relevant rights holders.
 
 The original reconstructed ship diagrams, route/wind overlays and publication screenshots are also excluded from MIT. Screenshots combine academic content, original design and the credited historical images. No blanket licence is asserted over their contents. Citations and factual metadata do not transfer rights in the works cited. Quoted passages retain their respective rights.
 

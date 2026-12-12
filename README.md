@@ -1,6 +1,6 @@
 # Sails, Trade, and Plunder: Ships of the Sixteenth-Century Atlantic
 
-**Gavin Graham and Grace Faucer**
+**Gavin Graham and Grace Faucher**
 
 University of Calgary · HTST 452 · Fall 2026
 

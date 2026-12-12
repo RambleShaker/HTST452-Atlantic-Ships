@@ -32,7 +32,7 @@ export const exhibition: Exhibition = {
   shortName: 'Sails, Trade, and Plunder',
   lang: 'en',
   series: 'HTST 452',
-  authors: ['Gavin Graham', 'Grace Faucer'],
+  authors: ['Gavin Graham', 'Grace Faucher'],
   description: 'An HTST 452 research exhibition on the caravel, carrack, and galleon in the sixteenth-century Atlantic.',
   hero: {
     title,
