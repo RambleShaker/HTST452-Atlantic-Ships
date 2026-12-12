@@ -78,13 +78,16 @@ const formatDescription = (text: string) => text.replace(/&/g, '&amp;').replace(
         let stageHeight=0;
         const sizeStage=()=>{
           const height=Math.ceil(stage.getBoundingClientRect().height);
-          if(height===stageHeight)return;
+          if(height===0 || height===stageHeight)return;
           stageHeight=height;
           story.style.setProperty('--visual-stage-height',`${height}px`);
           ScrollTrigger.refresh();
         };
         sizeStage();
-        const resizeObserver=new ResizeObserver(sizeStage);
+        let resizeFrame=0;
+        const resizeObserver=new ResizeObserver(()=>{
+          if(!resizeFrame)resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;sizeStage();});
+        });
         resizeObserver.observe(stage);
         const trigger=ScrollTrigger.create({
           trigger:story,start:'top bottom',end:'bottom top',
@@ -92,7 +95,7 @@ const formatDescription = (text: string) => text.replace(/&/g, '&amp;').replace(
           onToggle:self=>{if(!self.isActive)winds?.pause();else syncStep();},
         });
         syncStep();
-        return ()=>{resizeObserver.disconnect();story.style.removeProperty('--visual-stage-height');trigger.kill();winds?.kill();gsap.killTweensOf([...scenes,...features]);diagram.querySelectorAll('[data-draw]').forEach(path=>gsap.killTweensOf(path));delete story.dataset.enhanced;steps.forEach(s=>s.classList.remove('is-current'));};
+        return ()=>{resizeObserver.disconnect();cancelAnimationFrame(resizeFrame);story.style.removeProperty('--visual-stage-height');trigger.kill();winds?.kill();gsap.killTweensOf([...scenes,...features]);diagram.querySelectorAll('[data-draw]').forEach(path=>gsap.killTweensOf(path));delete story.dataset.enhanced;steps.forEach(s=>s.classList.remove('is-current'));};
       });
       // Mobile uses complete local frames; animate only the current frame, never hide its content.
       media.add('(max-width: 959px) and (prefers-reduced-motion: no-preference)',()=>{

@@ -53,7 +53,7 @@ h1, h2 { text-wrap: balance; overflow-wrap: anywhere; }
   justify-content: space-between;
   gap: .4rem 1.5rem;
 }
-.header-inner { min-height: var(--header-height); flex-wrap: wrap; }
+.header-inner { min-height: 3.5rem; flex-wrap: nowrap; gap: 1rem; }
 .brand { font-size: .95rem; font-weight: 650; letter-spacing: -.025em; text-decoration: none; }
 .site-header ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; list-style: none; margin: 0; padding: 0; }
 .site-header nav a { display: block; padding-block: .7rem; font-size: .8rem; color: var(--silver); text-decoration: none; }
@@ -333,3 +333,25 @@ sup + sup::before { content: ","; padding-inline: .12em; }
 .chapter-ship-intro .section-notes { width: min(100% - 2 * var(--gutter), 48rem); margin-bottom: 3rem; }
 
 .chapter-sticky .section-notes { grid-column: 1 / -1; }
+
+/* Section navigation and reading progress share the other exhibitions’ reading pattern. */
+.site-header .desktop-nav { display: flex; align-items: center; gap: clamp(.65rem, 1.3vw, 1.25rem); }
+.site-header [data-section-link] { white-space: nowrap; }
+.site-header [data-section-link][aria-current="location"] { color: #f7d49a; text-decoration: underline; text-decoration-thickness: 2px; }
+.site-header .mobile-nav { display: none; font-size: .8rem; color: var(--silver); }
+.mobile-nav summary { cursor: pointer; padding-block: .8rem; }
+.mobile-nav nav { position: absolute; inset: 100% 0 auto; display: grid; padding: .75rem var(--gutter); max-height: calc(100svh - var(--header-height)); overflow-y: auto; background: #101112; border-block-end: 1px solid #ffffff2b; box-shadow: 0 1rem 2rem #0003; }
+.site-header .mobile-nav a { padding-block: .85rem; }
+.site-header [data-publication-print] { white-space: nowrap; }
+.progress-track { position: absolute; inset: auto 0 -1px; height: 2px; pointer-events: none; }
+.progress-track > div { width: 100%; height: 100%; background: #f7d49a; transform: scaleX(0); transform-origin: left; }
+@media (max-width: 1279px) {
+  .site-header .desktop-nav { display: none; }
+  .site-header .mobile-nav { display: block; margin-inline-start: auto; }
+  .site-header .brand { min-width: 0; }
+}
+@media (max-width: 479px) {
+  .site-header .brand { max-width: 50%; font-size: .8rem; line-height: 1.3; }
+  .site-header .print-extra { display: none; }
+  .header-inner { gap: .75rem; }
+}

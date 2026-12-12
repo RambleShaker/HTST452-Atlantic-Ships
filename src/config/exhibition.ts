@@ -52,6 +52,11 @@ export const exhibition: Exhibition = {
     summary: 'How did technological advancements in shipbuilding and navigation shape Atlantic trade networks during the sixteenth century?',
   },
   navigation: [
+    { label: 'Introduction', href: '#chapter-introduction' },
+    { label: 'Trade', href: '#chapter-ships-and-atlantic-trade' },
+    { label: 'Design', href: '#chapter-design-and-functionality' },
+    { label: 'Case Studies', href: '#chapter-historical-significance' },
+    { label: 'Comparison', href: '#chapter-comparison' },
     { label: 'Bibliography', href: '#sources' },
   ],
 };

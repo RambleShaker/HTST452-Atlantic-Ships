@@ -14,7 +14,7 @@ This historical publication examines the caravel, carrack and galleon as respons
 
 ## Reading the publication
 
-The complete argument is readable by scrolling. A geographically projected Atlantic map introduces schematic commercial connections, winds and celestial navigation. A comparative ship diagram highlights sails, hulls, storage and armament. Case studies, primary-source excerpts, a three-vessel comparison and a full bibliography remain in the reading flow. Schematics are labelled and do not imply exact voyage tracks or measured vessel specifications.
+The complete argument is readable by scrolling. A sticky section menu highlights the current section, with a reading-progress line and a keyboard-accessible mobile menu. A geographically projected Atlantic map introduces schematic commercial connections, winds and celestial navigation. A comparative ship diagram highlights sails, hulls, storage and armament. Case studies, primary-source excerpts, a three-vessel comparison and a full bibliography remain in the reading flow. Schematics are labelled and do not imply exact voyage tracks or measured vessel specifications.
 
 ![Comparative ship anatomy with its historical explanation](docs/images/ship-anatomy.webp)
 
@@ -71,7 +71,7 @@ node scripts/export-word-model.mjs
 .venv/bin/python scripts/build-word-publication.py
 ```
 
-Outputs are `output/pdf/HTST452_Publication.pdf` and `output/docx/HTST452_Publication.docx`. Generated publications and intermediate files are ignored. Run `node scripts/check-scroll-stories.mjs` with the same browser tooling to check desktop/mobile, scroll synchronization, accessibility fallbacks and print behaviour.
+Outputs are `output/pdf/HTST452_Publication.pdf` and `output/docx/HTST452_Publication.docx`. Generated publications and intermediate files are ignored. Run `node scripts/check-scroll-stories.mjs` and `node scripts/check-navigation.mjs` with the same browser tooling to check desktop/mobile, scroll synchronization, accessibility fallbacks and print behaviour.
 
 ## Rights and reuse
 
