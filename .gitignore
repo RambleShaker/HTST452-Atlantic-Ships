@@ -1,6 +1,65 @@
+# Dependencies, builds and caches
 node_modules/
 dist/
 .astro/
+.cache/
+.vite/
+.venv/
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+coverage/
+.nyc_output/
+
+# Credentials and local environment
 .env
 .env.*
+.npmrc
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.ssh/
+
+# Private deployment and editorial working material
+/deploy/
+/AGENTS.md
+/FINAL_REVIEW.md
+/RESEARCH-GUIDE.md
+/RESEARCH_GUIDE.md
+/handoff/
+/work/
+/output/
+/tmp/
+/temp/
+/artifacts/
+/prompts/
+/conversations/
+.codex/
+.agents/
+
+# Generated publications, source workbooks, drafts and temporary patches
+*.docx
+*.doc
+*.pdf
+*.zip
+*.patch
+*.diff
+*.bak
+*.orig
+*.tmp
+~$*
+
+# Browser test output; curated README images live in docs/images/
+/playwright-report/
+/test-results/
+/screenshots/
+/browser-screenshots/
+
+# Editor, operating-system and log files
 .DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+npm-debug.log*

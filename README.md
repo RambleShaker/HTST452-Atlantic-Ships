@@ -1,55 +1,84 @@
-# Sails, Trade, and Plunder
+# Sails, Trade, and Plunder: Ships of the Sixteenth-Century Atlantic
 
-The HTST 452 exhibition follows the Atlantic trade, design, and case studies of the caravel, carrack, and galleon, then compares them and closes with a bibliography. The [research handoff](RESEARCH-GUIDE.md) lists the Markdown files and what to supply for each.
+**Gavin Graham and Grace Faucer**
 
-## Preview locally
+University of Calgary · HTST 452 · Fall 2026
 
-Install Node 24 and npm, then run these commands from the repository root.
+**[Read the interactive publication](https://ships.gavingraham.net)**
+
+> How did technological advancements in shipbuilding and navigation shape Atlantic trade networks during the sixteenth century?
+
+This historical publication examines the caravel, carrack and galleon as responses to the connected demands of exploration, cargo transport and maritime protection. Adaptable rigging and navigational knowledge extended commercial routes, while valuable cargoes attracted piracy and privateering. Ship construction and naval investment helped protect the networks that commercial expansion created. The capture of the *Madre de Deus* and Spanish fleet protection connect these technologies to the movement and seizure of wealth.
+
+![The publication’s maritime cover and research question](docs/images/publication-cover.webp)
+
+## Reading the publication
+
+The complete argument is readable by scrolling. A geographically projected Atlantic map introduces schematic commercial connections, winds and celestial navigation. A comparative ship diagram highlights sails, hulls, storage and armament. Case studies, primary-source excerpts, a three-vessel comparison and a full bibliography remain in the reading flow. Schematics are labelled and do not imply exact voyage tracks or measured vessel specifications.
+
+![Comparative ship anatomy with its historical explanation](docs/images/ship-anatomy.webp)
+
+Motion uses GSAP ScrollTrigger with CSS sticky figures. Mobile, reduced-motion, JavaScript-disabled and print layouts retain every explanation and visual state.
+
+## Architecture and citations
+
+The site uses **Astro, TypeScript and Markdown**, with static output suitable for Caddy or another static web server. No client-side application framework is required.
+
+- `src/content/chapters/`: thirteen ordered Markdown files containing narrative, quotations, figure records and citation data.
+- `src/content.config.ts`: content schema and citation validation.
+- `src/config/`: exhibition identity and comparison configuration.
+- `src/components/`, `src/styles/`: reusable presentation, SVG visualizations and print styles.
+- `public/images/collection/`: optimized historical images and machine-readable attribution records.
+- `scripts/`: publication generation and browser regression checks.
+
+Chicago-style numbered notes use inline superscripts, internal note navigation and return links. Source locators are retained; bibliography entries and image records carry clean source URLs. The publication has 57 numbered notes. Word exports use native, editable footnotes.
+
+## Run locally
+
+Use Node.js 24 LTS and npm. Install the locked dependencies, then start development:
 
 ```sh
 npm ci
-npm run dev -- --host 127.0.0.1 --port 4323 --strictPort
+npm run dev -- --host 127.0.0.1 --port 4323
 ```
 
-Open [the development preview](http://127.0.0.1:4323/). Stop the Astro dev server with `npm run dev -- stop`.
-
-Check types and preview the production build with these commands.
+Open [localhost:4323](http://127.0.0.1:4323/). To check and preview the static build:
 
 ```sh
 npm run check
 npm run build
-npm run preview -- --host 127.0.0.1 --port 4324 --strictPort
+npm run preview -- --host 127.0.0.1 --port 4324
 ```
 
-Open [the production preview](http://127.0.0.1:4324/). Stop the production preview with `npm run preview -- stop`.
+Open [localhost:4324](http://127.0.0.1:4324/). Generated output is in `dist/`. The generic [Caddy example](Caddyfile.example) illustrates static hosting; production credentials and infrastructure configuration are excluded.
 
-## Reuse the foundation
+## PDF and editable Word publications
 
-1. Start the next exhibition from this repository. In `src/config/exhibition.ts`, set the exhibition name, series label, hero title and introduction, navigation labels, and hero metadata. Keep the navigation fragments matched to IDs in the homepage.
-2. Replace the starter files in `src/content/chapters/` with one Markdown file per chapter. Keep each chapter's `anchor` and positive integer `order` unique. The title and summary open each passage in the continuous narrative. Set `parent` to a main section’s anchor to nest a subsection. Use the case-study quotation fields for attributed excerpts.
-3. Keep a draft chapter marked `status: placeholder`. Once its claims have been checked and cited, change it to `status: researched`. The schema requires at least one citation for a researched chapter.
-4. Keep imagery under `public/images/` and record its caption, credit, rights, and source. For a historical chapter figure, provide a descriptive `alt`, pixel `width` and `height`, and a `sourceId` matching one of the chapter's citations. For a historical hero, use the `historical` image configuration and include its direct record URL.
-5. Add `layout: sticky` to a chapter with a historical figure when the image should stay beside several paragraphs of analysis. At smaller viewport sizes, the image appears between the chapter introduction and body. The default `inline` layout keeps the image in the reading flow at every size.
-6. Run the type check and build before committing a milestone. See [AGENTS.md](AGENTS.md) for repository guidance.
+The navigation’s **Print Publication** control uses the dedicated print layout. Automated PDF and Word generation uses the same rendered content and seven static scrollytelling figures.
 
-`src/content.config.ts` defines the content contract. `src/pages/index.astro` assembles the homepage from ordered chapters. Shared sections live in `src/components/`, the page shell in `src/layouts/`, and the design tokens in `src/styles/global.css`. The entire narrative is rendered in document order. CSS and a small optional scroll observer add visual emphasis while respecting reduced motion. The complete step text is present in the generated HTML. [Astro content collections](https://docs.astro.build/en/guides/content-collections/)
-
-### Cite claims in Markdown
-
-Each item in `citations` has a unique `id` within its chapter, a full bibliographic `reference`, and optional `locator` and `url` fields. Use a page, folio, timestamp, or item number for the locator where available. Link each claim to its source note with the fragment pattern below. The tokens are editorial instructions and must be replaced with real values.
-
-```md
-[Descriptive citation label](#source-CHAPTER-ANCHOR--CITATION-ID)
-```
-
-The bibliography groups references by source category. Figures, primary-source quotations, and comparison cells link to their supporting entries.
-
-## Serve with Caddy
-
-Run `npm run build` and deploy the contents of `dist/` to a directory readable by Caddy. Update the host and document root in `Caddyfile.example` for that environment. The example assumes the exhibition has a dedicated hostname and is served from `/`. Caddy serves the generated HTML and assets directly. [Caddy static files guide](https://caddyserver.com/docs/quick-starts/static-files)
-
-For a local test with Caddy installed, run this command from the repository root and open [the Caddy preview](http://127.0.0.1:2015/).
+With the production preview running, install the optional tools outside the project dependency tree:
 
 ```sh
-caddy file-server --listen 127.0.0.1:2015 --root ./dist
+python3 -m venv .venv
+.venv/bin/python -m pip install python-docx pillow lxml
+npm install --prefix /tmp/htst452-publication-tools playwright
+node /tmp/htst452-publication-tools/node_modules/playwright/cli.js install chromium webkit
+export PLAYWRIGHT_MODULE=/tmp/htst452-publication-tools/node_modules/playwright/index.mjs
+export PREVIEW_URL=http://127.0.0.1:4324/
+
+node scripts/render-publication.mjs
+node scripts/export-word-model.mjs
+.venv/bin/python scripts/build-word-publication.py
 ```
+
+Outputs are `output/pdf/HTST452_Publication.pdf` and `output/docx/HTST452_Publication.docx`. Generated publications and intermediate files are ignored. Run `node scripts/check-scroll-stories.mjs` with the same browser tooling to check desktop/mobile, scroll synchronization, accessibility fallbacks and print behaviour.
+
+## Rights and reuse
+
+The original software is available under the scoped [MIT software licence](LICENSE). The jointly authored academic writing, original schematic artwork and publication screenshots are **not** relicensed under MIT. Third-party historical images, quoted passages and geographic data retain their own rights and attribution.
+
+See [Licensing and attribution](LICENSING.md) for the scope, source records and image-specific rights. The source notes preserve the qualifications around historical ship identifications and reconstructed illustrations.
+
+## Development history
+
+The public history preserves the original commit authors, timestamps, sequence and messages. Private deployment material, internal working documents and withdrawn assets were removed from historical trees before publication, changing affected commit identifiers. The public repository contains the academic website and reproducible publication tooling.
