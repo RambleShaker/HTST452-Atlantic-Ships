@@ -177,7 +177,7 @@ h1, h2 { text-wrap: balance; overflow-wrap: anywhere; }
 .footer-title { font-weight: 700; color: var(--ink); }
 
 @media (min-width: 64rem) and (min-height: 44rem) {
-  .chapter-sticky .chapter-inner {
+  .chapter-sticky .chapter-sticky-body {
     display: grid;
     grid-template:
       "heading image" auto

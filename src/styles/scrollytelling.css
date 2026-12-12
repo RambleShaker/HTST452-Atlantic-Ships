@@ -183,7 +183,7 @@
   .ship-intro .ship-intro-art figcaption { font-size: .72rem; }
 }
 /* Documentary facsimile stays at its native size rather than becoming a blurry full-width banner. */
-#chapter-portuguese-exploration > .chapter-inner > .artifact { max-width: 31.25rem; }
+#chapter-portuguese-exploration .chapter-sticky-body > .artifact { max-width: 31.25rem; }
 
 /* Documentary scrollytelling: complete state frames are the baseline. */
 .visual-story .visual-story-layout { display: block; }

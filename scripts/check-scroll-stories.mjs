@@ -30,6 +30,19 @@ for (const [engine, browserType] of Object.entries({ chromium, webkit })) {
         if(result.visibleScenes.length)assert.deepEqual(result.visibleScenes,[result.index]);
         assert(result.stageTop>=55,JSON.stringify({viewport,...result}));
       }
+      // Sticky historical images and complete captions must stop before chapter notes.
+      for (const chapter of await page.locator('.chapter-sticky').all()) {
+        const notes=chapter.locator('.section-notes');
+        if(!await notes.count())continue;
+        for(const line of [.7,.4,.15]) {
+          await notes.evaluate((el,line)=>scrollTo(0,scrollY+el.getBoundingClientRect().top-innerHeight*line),line);
+          const bounds=await chapter.evaluate(el=>({
+            figureBottom:el.querySelector('.chapter-sticky-body > .artifact').getBoundingClientRect().bottom,
+            notesTop:el.querySelector('.section-notes').getBoundingClientRect().top,
+          }));
+          assert(bounds.figureBottom<=bounds.notesTop,JSON.stringify(bounds));
+        }
+      }
       // Resize while down-page, then return from print without losing synchronization.
       await page.setViewportSize({width:390,height:844});
       assert.equal(await page.locator('[data-enhanced]').count(),0);

@@ -25,6 +25,19 @@ const Heading = nested ? 'h3' : 'h2';
 
 <article id={id} class:list={['chapter', { 'chapter-sticky': sticky, 'chapter-nested': nested, 'chapter-ship-intro': intro }]} aria-labelledby={`${id}-title`}>
   <div class="wrap chapter-inner">
+    {sticky ? (
+      <div class="chapter-sticky-body">
+        <header class="chapter-heading reveal">
+          <Heading id={`${id}-title`}>{data.title}</Heading>
+          <p class="chapter-lede">{data.summary}</p>
+        </header>
+        <ArtifactFigure figure={data.figure!} anchor={data.anchor} />
+        <div class="prose">
+          {data.quote && data.quote.kind !== 'placeholder' && <PrimarySourceQuote quote={data.quote} anchor={data.anchor} citations={data.citations} />}
+          <Content />
+        </div>
+      </div>
+    ) : <>
     {intro ? (
       <ShipIntroduction figure={intro} anchor={data.anchor}>
 
@@ -43,6 +56,7 @@ const Heading = nested ? 'h3' : 'h2';
       {data.quote && data.quote.kind !== 'placeholder' && <PrimarySourceQuote quote={data.quote} anchor={data.anchor} citations={data.citations} />}
       <Content />
     </div>
+    </>}
     {story && data.figure && <StickyExplanation story={story} figure={data.figure} anchor={data.anchor} citations={data.citations} />}
     {data.comparison && <ShipComparison comparison={data.comparison} anchor={data.anchor} citations={data.citations} />}
     {data.gallery.map((figure) => <ArtifactFigure figure={figure} anchor={data.anchor} />)}
