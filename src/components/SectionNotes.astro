@@ -1,4 +1,5 @@
 ---
+import InterfaceIcon from './InterfaceIcon.astro';
 import type { CollectionEntry } from 'astro:content';
 const { chapter } = Astro.props as { chapter: CollectionEntry<'chapters'> };
 const notes = chapter.data.citations.filter(c => c.noteNumber).sort((a,b) => a.noteNumber! - b.noteNumber!);
@@ -9,7 +10,7 @@ const format = (text: string) => text.replace(/&/g,'&amp;').replace(/</g,'&lt;')
   <ol start={notes[0].noteNumber}>
     {notes.map(c => <li id={`source-${chapter.data.anchor}--${c.id}`} value={c.noteNumber}>
       <span set:html={format(c.reference)} />{c.locator && <>, {c.locator}</>}
-      {' '}<a class="note-backlink" href={`#ref-${chapter.data.anchor}-${c.id}`} aria-label={`Return to footnote ${c.noteNumber}`}>↩</a>
+      {' '}<a class="note-backlink" href={`#ref-${chapter.data.anchor}-${c.id}`} aria-label={`Return to footnote ${c.noteNumber}`}><InterfaceIcon name="return" /></a>
     </li>)}
   </ol>
 </section>}

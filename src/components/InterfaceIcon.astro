@@ -1,0 +1,6 @@
+---
+interface Props { name: 'return' | 'external' | 'up' | 'down' | 'left' | 'right' | 'plus' | 'minus' | 'close' }
+const { name } = Astro.props;
+const paths = {'return': 'M9 10 4 15l5 5 M4 15h11a5 5 0 0 0 5-5V4', 'external': 'M7 17 17 7 M7 7h10v10', 'up': 'M12 19V5 M5 12l7-7 7 7', 'down': 'M12 5v14 M5 12l7 7 7-7', 'left': 'M19 12H5 M12 5l-7 7 7 7', 'right': 'M5 12h14 M12 5l7 7-7 7', 'plus': 'M12 5v14 M5 12h14', 'minus': 'M5 12h14', 'close': 'M6 6l12 12 M18 6 6 18'};
+---
+<svg class="interface-icon" data-interface-icon={name} xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d={paths[name]} /></svg>

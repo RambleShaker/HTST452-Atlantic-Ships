@@ -355,3 +355,7 @@ sup + sup::before { content: ","; padding-inline: .12em; }
   .site-header .print-extra { display: none; }
   .header-inner { gap: .75rem; }
 }
+
+/* Interface icons inherit the site's link/button colour and remain typographic in size. */
+.interface-icon { display: inline-block; width: 1em; height: 1em; vertical-align: -.125em; flex-shrink: 0; pointer-events: none; text-decoration: none; }
+.note-backlink, .note-backlink:hover, [data-footnote-backref], [data-footnote-backref]:hover { text-decoration: none; }

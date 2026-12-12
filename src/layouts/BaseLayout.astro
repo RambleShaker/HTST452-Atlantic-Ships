@@ -1,4 +1,5 @@
 ---
+import InterfaceIcon from '../components/InterfaceIcon.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { exhibition } from '../config/exhibition';
 import '../styles/global.css';
@@ -26,7 +27,7 @@ import '../styles/print.css';
           <p class="footer-title">{exhibition.shortName ?? exhibition.name}</p>
           <p>{exhibition.series}</p>
         </div>
-        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        <a href="#top">Back to top <InterfaceIcon name="up" /></a>
       </div>
     </footer>
   </body>
