@@ -236,7 +236,7 @@
   [data-enhanced] .visual-stage { display: block; position: sticky; top: calc(var(--header-height) + .8rem); }
   [data-enhanced] .visual-static { display: none; }
   [data-enhanced] .visual-step { min-height: 42svh; padding-block: 1.5rem; }
-  [data-enhanced] .visual-step:last-child { min-height: 74svh; }
+  [data-enhanced] .visual-step:last-child { min-height: max(0px, calc(var(--visual-stage-height, 55svh) - 25svh + var(--header-height) + 1.5rem)); padding-block-end: 1.5rem; }
   [data-enhanced] .visual-stage-label { display: block; margin-block: .6rem .3rem; font-size: 1.35rem; }
   [data-enhanced] .narrative-svg { max-height: 55svh; }
 }

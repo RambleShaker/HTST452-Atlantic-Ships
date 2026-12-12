@@ -61,11 +61,37 @@ const Diagram = isMap ? AtlanticMap : ShipAnatomy;
           selectedPaths.forEach(path=>{const length=path.getTotalLength();gsap.fromTo(path,{strokeDasharray:length,strokeDashoffset:length},{strokeDashoffset:0,duration:.85,ease:'power1.out',overwrite:true});});
         }
         select(0);
-        const triggers=steps.map((step,index)=>ScrollTrigger.create({trigger:step,start:'top 55%',end:'bottom 55%',onEnter:()=>select(index),onEnterBack:()=>select(index),invalidateOnRefresh:true}));
+        // Select from the actual reading position, including after jumps and refreshes.
+        // A midpoint trigger advanced the diagram before its heading reached the reader.
+        function syncStep(){
+          const readingLine=window.innerHeight*.3;
+          let index=0;
+          steps.forEach((step,i)=>{if(step.getBoundingClientRect().top<=readingLine)index=i;});
+          select(index);
+          if(active===1)winds?.play();else winds?.pause();
+        }
+
         const windPaths=diagram.querySelectorAll('[data-wind]');
         const winds=windPaths.length ? gsap.to(windPaths,{strokeDashoffset:-36,duration:1.6,ease:'none',repeat:-1,paused:true}) : undefined;
-        const windTrigger=winds ? ScrollTrigger.create({trigger:steps[1],start:'top 65%',end:'bottom 25%',onToggle:self=>{if(self.isActive)winds?.play();else winds?.pause();}}) : undefined;
-        return ()=>{triggers.forEach(t=>t.kill());windTrigger?.kill();winds?.kill();gsap.killTweensOf([...scenes,...features]);diagram.querySelectorAll('[data-draw]').forEach(path=>gsap.killTweensOf(path));delete story.dataset.enhanced;steps.forEach(s=>s.classList.remove('is-current'));};
+        // Reserve only the space the sticky figure actually needs at the final step.
+        let stageHeight=0;
+        const sizeStage=()=>{
+          const height=Math.ceil(stage.getBoundingClientRect().height);
+          if(height===stageHeight)return;
+          stageHeight=height;
+          story.style.setProperty('--visual-stage-height',`${height}px`);
+          ScrollTrigger.refresh();
+        };
+        sizeStage();
+        const resizeObserver=new ResizeObserver(sizeStage);
+        resizeObserver.observe(stage);
+        const trigger=ScrollTrigger.create({
+          trigger:story,start:'top bottom',end:'bottom top',
+          onUpdate:syncStep,onRefresh:syncStep,invalidateOnRefresh:true,
+          onToggle:self=>{if(!self.isActive)winds?.pause();else syncStep();},
+        });
+        syncStep();
+        return ()=>{resizeObserver.disconnect();story.style.removeProperty('--visual-stage-height');trigger.kill();winds?.kill();gsap.killTweensOf([...scenes,...features]);diagram.querySelectorAll('[data-draw]').forEach(path=>gsap.killTweensOf(path));delete story.dataset.enhanced;steps.forEach(s=>s.classList.remove('is-current'));};
       });
       // Mobile uses complete local frames; animate only the current frame, never hide its content.
       media.add('(max-width: 959px) and (prefers-reduced-motion: no-preference)',()=>{
