@@ -8,6 +8,7 @@ interface Props { story: NonNullable<Data['visualStory']>; figure: NonNullable<D
 const { story, figure, anchor, citations } = Astro.props;
 const isMap = story.kind === 'map';
 const Diagram = isMap ? AtlanticMap : ShipAnatomy;
+const formatDescription = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\*([^*]+)\*/g, '<em>$1</em>');
 ---
 <section class:list={['visual-story', {'visual-story-map':isMap}]} aria-labelledby={`${anchor}-visual-title`} data-visual-story>
   <header class="visual-story-heading">
@@ -25,7 +26,7 @@ const Diagram = isMap ? AtlanticMap : ShipAnatomy;
         <li id={`${anchor}-step-${index+1}`} class="visual-step" data-visual-step data-caption={caption}>
           <h4>{label}</h4>
           <div class="visual-static"><Diagram state={index} uid={`${anchor}-static-${index}`} /></div>
-          <p>{description}{sourceId && (citations.find(c=>c.id===sourceId)?.noteNumber ? <FootnoteLink anchor={anchor} citation={citations.find(c=>c.id===sourceId)!} /> : <a href={`#source-${anchor}--${sourceId}`}>Visual evidence for {label.toLowerCase()}</a>)}</p>
+          <p><Fragment set:html={formatDescription(description)} />{sourceId && (citations.find(c=>c.id===sourceId)?.noteNumber ? <FootnoteLink anchor={anchor} citation={citations.find(c=>c.id===sourceId)!} /> : <>{' '}<a href={`#source-${anchor}--${sourceId}`}>Visual evidence for {label.toLowerCase()}</a></>)}</p>
           {caption && <p class="visual-step-caption">{caption}</p>}
         </li>
       ))}

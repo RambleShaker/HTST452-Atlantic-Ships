@@ -17,19 +17,19 @@ visualStory:
   kind: design
   steps:
     - label: Sails
-      description: "Lateen sails helped crews sail to windward. Square and mixed rigs could meet the demands of passages with favourable winds, and caravels were sometimes re-rigged for different voyages."
+      description: "Adaptable rigging helped mariners navigate the changing winds of the Atlantic. Lateen sails improved windward sailing, while square sails took advantage of favourable winds during ocean crossings. This flexibility supported the expansion of exploration and maritime commerce."
       sourceId: rigging-visual
       caption: "Gold: example sails, masts and yards."
     - label: Hull
-      description: "The compact form of a coastal vessel, the fuller hull of a merchant ship and the hull of an armed ocean-going vessel illustrate different construction priorities."
+      description: "Hull construction shaped the commercial and military capabilities of sailing vessels. Compact caravels supported coastal exploration, while the deeper hulls of carracks accommodated the goods and provisions required for long-distance trade. Armed galleons incorporated the structural requirements of naval warfare."
       sourceId: hull-context
       caption: "Blue: simplified hull envelopes."
     - label: Cargo capacity
-      description: "Merchant holds carried goods and provisions, including the spices and textiles recorded aboard the Madre de Deus. Specialized galleons needed space for sailors, soldiers and their equipment."
+      description: "Greater carrying capacity allowed merchants to transport substantial quantities of valuable merchandise across oceans. Concentrating this wealth aboard individual vessels also created opportunities for privateering, as demonstrated by the capture of the *Madre de Deus* in 1592."
       sourceId: cargo-context
       caption: "Blue: conceptual holds; gold: symbolic goods."
     - label: Armament
-      description: "Builders of armed galleons had to consider the height of gunports in relation to the loaded draught. Ports close to the waterline could make the main-deck artillery unusable in rough conditions."
+      description: "Protecting maritime commerce placed additional demands on shipbuilders. The relationship between loaded draught and gunport height influenced whether artillery could be used effectively at sea. These design considerations demonstrate how maritime warfare and the defence of commercial networks shaped naval construction."
       sourceId: armament-context
       caption: "Gold: illustrative artillery positions."
 citations:
@@ -57,7 +57,9 @@ citations:
     url: https://www.metmuseum.org/art/collection/search/338708
   - id: hull-context
     category: image
-    reference: "Comparative hull silhouettes: historically informed visual conventions based on
+    reference: "Hull construction and roles: Schwarz, “History and Development of Caravels,” 50–55;
+      Law, “Methods of Long Distance Control,” online version, 3–4; Casabán Banaclocha,
+      “Twelve Apostles,” 350–54. Comparative hull silhouettes: visual conventions based on
       Portuguese Carracks off a Rocky Coast (c. 1540), National Maritime Museum BHC0705, and Huys’s
       period ship engravings, The Met 28.4(10) and 28.4(3). The shapes are illustrative; dimensions,
       draught, construction sequence, and performance are not measured."
@@ -65,7 +67,7 @@ citations:
   - id: cargo-context
     category: image
     reference: "Storage and commercial roles: Law, “Methods of Long Distance Control,” online version,
-      3–4; van Kessel, “Inventories of the Madre de Deus,” accepted manuscript, 11; Casabán
+      3–4; van Kessel, “Inventories of the Madre de Deus,” accepted manuscript, 6–7, 11; Casabán
       Banaclocha, “Twelve Apostles,” 352–54. Shapes are conceptual."
     url: https://doi.org/10.1093/jhc/fhz015
   - id: armament-context
